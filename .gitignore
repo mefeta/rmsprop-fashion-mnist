@@ -1,0 +1,33 @@
+# Python environments and caches
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Downloaded data and third-party material (not redistributed)
+data/
+external/
+references/*.pdf
+
+# Model checkpoints (only models/ is tracked: the final selected model)
+checkpoints/
+
+# Transient outputs
+experiments/smoke/
+dist/
+
+# LaTeX build artifacts (the final PDFs are tracked)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.fls
+*.synctex.gz
