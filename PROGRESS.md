@@ -2,32 +2,41 @@
 
 Last updated: 2026-11-27.
 
-## Current status
-P0–P5 are done.
+## Current status (2026-11-27, 20:30 — work paused)
 
-**Running now** (background, started 20:08 local time):
-- All stages are training on MPS: `DEVICE=mps bash scripts/run_experiments.sh all`.
-  - Core stages C, D and E are finished. Stage D's automatic best α = 0.99.
-  - Extensions X1–X5 are in progress. Log: `experiments/runner_log.txt`.
-- Also in progress:
-  - pre-flight independent review (read-only);
-  - study guide (`docs/study_guide.md`);
-  - report draft phase 1 (`report/report.tex`, sections that do not depend on results).
+**Experiments.** They were still running in the background on MPS: `DEVICE=mps bash scripts/run_experiments.sh all`.
+- Finished at the stop: C, D, E and X1 (all runs completed, none diverged). Stage D's automatic best α = 0.99.
+- X2 (batch size 8) had started. X3, X4 and X5 come after it.
+- If the process was interrupted, rerun the same command: finished runs are skipped.
+- Check progress with `.venv/bin/python -m src.experiment_runner --status`.
 
-**Written and tested, waiting for final data:**
-- `src/analysis.py`, `src/plotting.py` (fig01–fig20), `src/evaluate.py`;
-- `demo/app.py`, `src/demo_cli.py`;
-- the notebooks;
-- `scripts/verify_results.py`, `scripts/generate_results.sh`, `scripts/build_docs.sh`.
+**Work paused before these were finished**, so their output files may be missing or incomplete:
+- pre-flight review: no report was saved;
+- `docs/study_guide.md`;
+- `report/report.tex`.
 
-**Next, after the runs finish:**
-1. `bash scripts/generate_results.sh`
-2. `python scripts/verify_results.py`
-3. Write `docs/results_analysis.md`.
-4. `python -m src.analysis select`, then commit.
-5. `python -m src.evaluate` (the test set).
-6. Report phase 2, slides, speaker notes, demo script.
-7. Final review and verification report.
+**Next steps, in order:**
+1. Wait for all stages. Then run `bash scripts/generate_results.sh` and `.venv/bin/python scripts/verify_results.py`.
+2. Write `docs/results_analysis.md`, answering RQ1–5 and H1–4 from the tables.
+3. Select the final model:
+   - `.venv/bin/python -m src.analysis select`
+   - commit `results/summaries/model_selection.json`
+   - `.venv/bin/python -m src.evaluate` (uses the test set)
+   - commit
+4. Documents:
+   - Report: phase 1 sections, then results. Use `\input` of `results/tables` and `macros.tex`, and build with `bash scripts/build_docs.sh`.
+   - Slides (Beamer, 12 slides), `presentation/speaker_notes.md` and `presentation/demo_script.md`.
+5. Study guide (at least 30 Q&A, plus result-specific questions). Fill in the README results section.
+6. Final independent review, then `docs/verification_report.md`, then the final smoke test and the final commit.
+
+**Preliminary observations** (core stages only; still to be checked in the analysis; not yet reported):
+- No run diverged.
+- **Batch size 32:**
+  - Training loss falls as β2 rises from 0.8 to 0.99 (0.222 → 0.118).
+  - One β2 = 0.999 run (seed 42) had a loss spike at epoch 8: probe loss 0.177 → 0.364, validation accuracy 85.2%. It then recovered.
+- **Batch size 128:** β2 from 0.8 to 0.99 is flat, and 0.999 is worst (90.93%).
+- **RMSprop vs Adam β1=0:** RMSprop's final training loss is higher in all 3 matched seeds at every β2, and the gap grows with β2.
+- **SGD:** 76.25% at learning rate 1e-3, an untuned comparison.
 
 ## Checklist
 Acceptance criteria for each phase are in PROJECT_PLAN.md.
