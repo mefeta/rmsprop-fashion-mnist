@@ -197,11 +197,14 @@ def prediction() -> None:
     images, labels = test_images()
     if "test_index" not in st.session_state:
         st.session_state.test_index = 0
+
+    def pick_random_image() -> None:
+        # Runs before the next rerun draws the widget; changing a widget's value after it is drawn is not allowed.
+        st.session_state.test_index = int(np.random.default_rng().integers(len(images)))
+
     col_a, col_b = st.columns([3, 1])
     index = col_a.number_input("test image index (0–9,999)", 0, len(images) - 1, key="test_index")
-    if col_b.button("random image"):
-        st.session_state.test_index = int(np.random.default_rng().integers(len(images)))
-        st.rerun()
+    col_b.button("random image", on_click=pick_random_image)
     x = normalize(torch.from_numpy(images[index:index + 1]), meta["normalization"]["mean"], meta["normalization"]["std"])
     with torch.no_grad():
         probs = model(x).softmax(dim=1)[0].numpy()
