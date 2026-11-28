@@ -8,7 +8,7 @@ P0 and P2–P5 are done. The research (P1) is still in progress. Next: run every
 ## Checklist
 Acceptance criteria for each phase are in PROJECT_PLAN.md.
 - [x] P0 Scaffold: folders, git, plan, progress and decisions files
-- [ ] P1 Research: docs/paper_analysis.md, docs/original_code_analysis.md, report/references.bib
+- [x] P1 Research: docs/paper_analysis.md (about 1,000 lines), docs/original_code_analysis.md (about 850 lines), report/references.bib (16 checked entries)
 - [x] P2 Environment and data: .venv (Python 3.13.2, torch 2.15.0), requirements.txt, dataset, split fmnist-50k10k-seed0-0ed7f23a, dataset figures (fig01, fig02), data tests
 - [x] P3 Model, optimizers and manual RMSprop, with tests (52 tests pass)
 - [x] P4 Training, metrics and runner, with tests (evaluate.py follows in P8)
