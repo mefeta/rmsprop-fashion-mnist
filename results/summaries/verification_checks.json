@@ -30,6 +30,11 @@
       "detail": {
         "mps": 111
       }
+    },
+    {
+      "check": "test set used only after the selection commit",
+      "ok": true,
+      "detail": "selection first committed 2026-11-28T00:54:35-05:00, test evaluation 2026-11-28T05:54:56+00:00"
     }
   ],
   "failures": []
