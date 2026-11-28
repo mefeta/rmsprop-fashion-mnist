@@ -10,6 +10,7 @@ command -v pdflatex >/dev/null || { echo "pdflatex not found: install a TeX dist
 
 build() {  # $1 = folder, $2 = file name without .tex, $3 = yes|no (run bibtex)
   local dir="$1" name="$2"
+  if [ ! -f "$dir/$name.tex" ]; then echo "skipping $dir/$name.tex (not written yet)"; return 0; fi
   ( cd "$dir"
     pdflatex -interaction=nonstopmode -halt-on-error "$name.tex" > "$name.build.log"
     if [ "$3" = yes ]; then bibtex "$name" >> "$name.build.log"; fi
