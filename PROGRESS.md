@@ -48,7 +48,7 @@ Acceptance criteria for each phase are in PROJECT_PLAN.md.
 - [x] P5 Smoke test passed (CPU and MPS); benchmark (MPS about 6x faster than CPU); pilot (5 runs, 2 epochs); docs/methodology.md committed before the main runs
 - [ ] P6 Pre-flight independent review. Colab notebook is now optional (D-022)
 - [x] P7 All stages run locally on MPS (finished 2026-11-27; see the status table)
-- [ ] P8 Analysis: tables, figures, results_analysis.md, model selection, then test evaluation
+- [x] P8 Analysis: 111 runs; tables and figures regenerated; verify_results 6/6; docs/results_analysis.md; selection committed (b6492d1), then test evaluation (8009876)
 - [ ] P9 Demo: Streamlit app, CLI fallback, notebook
 - [ ] P10 Report, slides, speaker notes and demo script
 - [ ] P11 Study guide with at least 30 Q&A
