@@ -6,7 +6,7 @@ Terminology: the paper's beta2 is called `alpha` in torch.optim.RMSprop.
   adam            torch.optim.Adam(betas=(0.9, 0.999), weight_decay=0, eps=1e-8): standard baseline
   adam_b1zero     torch.optim.Adam(betas=(0, beta2)): "paper-code style" Adam without first-moment
                   momentum, as in the original code. It equals RMSprop with zero-initialized v plus bias
-                  correction, i.e. the paper's Algorithm 2 (supplementary p. 15), not Algorithm 1.
+                  correction, i.e. the paper's Algorithm 2 (supplementary printed p. 15 = PDF p. 5), not Algorithm 1.
   sgd             torch.optim.SGD(momentum=0, weight_decay=0): plain mini-batch SGD
   manual_rmsprop  src/manual_rmsprop.py, the educational re-implementation
 """

@@ -825,7 +825,7 @@ What remains unfair: SGD's chosen rate (0.1) is again at the edge of what was tr
 #### A18. What happens if the results disagree with the original paper?
 We report the disagreement as it is: the protocol was fixed in advance, so we cannot change the analysis to make it agree (`docs/methodology.md`, change log).
 A disagreement is a result: it tells us where the paper's empirical pattern carries over and where it does not.
-In our case the β2 intervals agree with Table 2, but there is no collapse: our small-β2 runs at batch size 8 still reach 88–89% best validation accuracy, while the paper's stayed at 10% (results_analysis §9).
+In our case the β2 intervals agree with Table 2, but there is no collapse: our small-β2 runs at batch size 8 end at 84.30% and 85.77% final validation accuracy after 10 epochs (and are still getting worse), while the paper's stayed at 10% (results_analysis §9).
 We list possible reasons without claiming them as proven: an easier dataset, a small CNN without batch normalization against ResNet-18 with batch normalization frozen in eval mode, 10 against 100 epochs, a constant against a decaying learning rate, and torch RMSprop against Adam β1 = 0.
 Also, Table 2 is itself an empirical result (a coarse grid, a few runs), so a different outcome on another problem does not contradict any theorem.
 
@@ -950,10 +950,10 @@ So a number can be followed back: report → macro or table → `results/summari
 ### 6C. Questions about our results
 
 #### C1. What happens at batch size 8 when β2 ≤ 0.95?
-The epoch training loss is lowest around epoch 2 and then *rises*; the probe loss went up in 4–6 of the 10 epochs per seed, and over the last three epochs it rose by about 10–15% (mean plateau ratio −0.10 to −0.15; results_analysis §2).
+The epoch training loss is lowest at epoch 2 (β2 = 0.8), 2–3 (0.9) or 4–5 (0.95) and then *rises*; the probe loss went up in 4–6 of the 10 epochs per seed, and over the last three epochs it rose by about 10–15% on average over seeds (2–33% in single runs) (mean plateau ratio −0.10 to −0.15; results_analysis §2).
 The full-batch gradient norm at the end is large and grows as β2 shrinks: geometric means 12.8 (β2 = 0.8), 5.5 (0.9) and 2.1 (0.95), against 0.52 (0.99) and 0.46 (0.999) (results_analysis §2, fig11).
 The final training loss is 0.516, 0.400 and 0.296, against 0.145 at β2 = 0.99 `[table_rmsprop_beta2_batch]`.
-With β2 ≥ 0.99, the loss and the gradient norm keep falling.
+With β2 ≥ 0.99, the training loss keeps falling and the gradient norm stays near its initial value (about 0.3–0.6).
 A possible explanation (not proven): with a short memory (about 5 updates, or 40 images, at β2 = 0.8), each weight's step size follows the mini-batch noise, which may keep the weights moving inside a large region instead of settling.
 This is qualitatively like the paper's bounded region that shrinks as β2 → 1, but it is an analogy, not a test of the theorem.
 No run diverged.
@@ -978,9 +978,9 @@ A possible explanation: each update averages 128 images, so the gradients are le
 We cannot say what happens below 0.8, or with much longer training at β2 values other than 0.9 and 0.99 (X5 used only those two).
 
 #### C5. Do your results match the paper's Table 2? What is different?
-The intervals match: at batch size 8 the behaviour changes between β2 = 0.95 and 0.99, and at batch size 32 between 0.8 and 0.9, the same intervals as in the paper's CIFAR-10 Table 2 (results_analysis §9; the paper's misprinted "batch size 16" must be read as 32, `docs/paper_analysis.md` §9.3).
+The intervals coincide, but the quantities differ: at batch size 8 our late-training loss trend changes between β2 = 0.95 and 0.99, and at batch size 32 between 0.8 and 0.9 (in 2 of 3 seeds), the same intervals in which the paper's CIFAR-10 accuracy jumps (Table 2; results_analysis §9; the paper's misprinted "batch size 16" must be read as 32, `docs/paper_analysis.md` §9.3). Our accuracy changes gradually, so we saw no phase transition in the paper's sense; with only four shared grid points the coincidence is weak evidence.
 The direction also matches: smaller batches need a larger β2.
-What is different: (1) no collapse — the paper's small-β2 runs at batch size 8 stayed at 10% (chance level), while ours still reach 88–89% best validation accuracy and instead get worse over time; (2) β2 = 0.999 and batch size 128 were not in the paper's grid; for us, 0.999 is slightly worse and batch size 128 shows no β2 effect.
+What is different: (1) no collapse — the paper's small-β2 runs at batch size 8 stayed at 10% (chance level), while ours end at 84.30–85.77% final validation accuracy after 10 epochs, still getting worse, and instead get worse over time; (2) β2 = 0.999 and batch size 128 were not in the paper's grid; for us, 0.999 is slightly worse and batch size 128 shows no β2 effect.
 Be careful: a five-value grid only gives coarse intervals, the paper's setting differs (Adam β1 = 0, ResNet-18 with eval-mode batch normalization, 100 epochs, a decaying learning rate), and a matching interval is a qualitative agreement, not a confirmation of a theorem.
 Also, our Adam-β1 = 0 comparison (X1) was only run at batch size 128, so we did not test whether the paper's optimizer would collapse at batch size 8 on our data.
 

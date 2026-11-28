@@ -326,6 +326,7 @@ def make_tables(df: pd.DataFrame, keys: KeyNumbers) -> dict[str, pd.DataFrame]:
         tag = f"bs{int(r['batch_size'])}-b{r['beta2']:g}"
         keys.add(f"C-{tag}-bestval", pct(r["best_val_acc_mean"], r["best_val_acc_sd"]))
         keys.add(f"C-{tag}-bestval-mean", pct(r["best_val_acc_mean"]))
+        keys.add(f"C-{tag}-finalval-mean", pct(r["final_val_acc_mean"]))
         keys.add(f"C-{tag}-trainloss", num(r["final_train_loss_mean"], r["final_train_loss_sd"]))
         keys.add(f"C-{tag}-gradnorm", num(r["final_probe_grad_norm_mean"], r["final_probe_grad_norm_sd"]))
 
@@ -569,6 +570,7 @@ def run_all(make_figures: bool = True) -> None:
     for status in ("completed", "diverged", "failed", "incomplete"):
         keys.add(f"runs-{status}", str(status_counts.get(status, 0)))
     keys.add("runs-total", str(len(df)))
+    keys.add("runs-unstable", str(int(df["unstable"].fillna(False).astype(bool).sum())))
     keys.add("devices", ", ".join(sorted(set(",".join(df["devices"].dropna()).split(",")) - {""})))
     make_tables(df, keys)
     if SELECTION_PATH.exists():
@@ -577,7 +579,10 @@ def run_all(make_figures: bool = True) -> None:
         keys.add("selected-bestval", pct(selection["selected"]["best_val_acc_mean"], selection["selected"]["best_val_acc_sd"]))
     test_path = SUMMARIES_DIR / "test_results.json"
     if test_path.exists():
-        for i, group in enumerate(read_json(test_path)["groups"]):
+        test_info = read_json(test_path)
+        if test_info.get("selection_commit"):  # the commit that froze the selection, not the current HEAD
+            keys.add("selection-commit", test_info["selection_commit"][:7])
+        for i, group in enumerate(test_info["groups"]):
             keys.add(f"test-{i}-acc", pct(group["test_acc_mean"], group["test_acc_sd"]))
             keys.add(f"test-{i}-label", group["label"].replace("_", "-").replace("%", "pct"))
     keys.add("git-commit", git_commit())

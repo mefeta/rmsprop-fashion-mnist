@@ -21,11 +21,12 @@ There were 111 runs, all on an Apple M2 Pro GPU (MPS). Every run finished and **
 | 32 | 91.11 ± 0.24 | 91.56 ± 0.22 | 91.85 ± 0.25 | 91.86 ± 0.34 | 91.63 ± 0.04 |
 | 128 | 91.55 ± 0.45 | 91.45 ± 0.20 | 91.63 ± 0.27 | 91.66 ± 0.20 | 90.93 ± 0.29 |
 
-- **Batch size 8:** with β2 ≤ 0.95 the training loss rises after epoch 2 and the full-batch gradient norm grows. With β2 ≥ 0.99 both keep falling. So the behaviour changes between 0.95 and 0.99.
-- **Batch size 32:** the change is between 0.8 and 0.9.
+- **Batch size 8:** with β2 ≤ 0.95 the training loss is lowest at epoch 2–5 and then rises, and the full-batch gradient norm grows. With β2 ≥ 0.99 the training loss keeps falling and the gradient norm stays near its starting value (about 0.3–0.6). So the late-training trend changes between 0.95 and 0.99.
+- **Batch size 32:** β2 = 0.8 levels off (in 2 of 3 seeds); from 0.9 up the loss keeps falling.
 - **Batch size 128:** there is no change within this grid.
-- **Comparison with the paper:** these are the same intervals as the paper's CIFAR-10 Table 2, but here training gets worse instead of collapsing.
+- **Comparison with the paper:** the β2 interval where our loss trend changes coincides with the interval of the paper's CIFAR-10 accuracy jump. But our accuracy changes gradually: we saw **no phase transition** in the paper's sense and no collapse within 10 epochs (the paper trained 100).
 - **β2 = 0.999** is slightly worse than 0.99 at every batch size.
+- **Stability:** no run diverged. 7 of 111 runs were flagged unstable by the pre-registered spike rule; 4 of them are 40-epoch runs whose spikes happen at very small losses.
 
 **Optimizers** (batch size 128):
 - With the same learning rate of 1e-3, RMSprop, Adam and Adam with β1 = 0 reach 91.5–91.7%, and SGD reaches 76.3%.

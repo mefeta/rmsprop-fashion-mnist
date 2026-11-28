@@ -90,7 +90,7 @@ Every optimizer sees the same initial weights for the same seed. A hash of the i
 | Name | Implementation |
 |---|---|
 | `rmsprop` | `torch.optim.RMSprop(lr, alpha=β2, eps=1e-8, momentum=0, centered=False, weight_decay=0)` |
-| `adam_b1zero` | `torch.optim.Adam(lr, betas=(0, β2), eps=1e-8, weight_decay=0)`. This is the paper-code style: RMSprop with zero-initialized v plus bias correction, i.e. the paper's Algorithm 2 (supp. p. 15). It is not Algorithm 1, which uses a special initialization. Equivalently, it is torch RMSprop whose learning rate and ε are multiplied by √(1−β2^t). |
+| `adam_b1zero` | `torch.optim.Adam(lr, betas=(0, β2), eps=1e-8, weight_decay=0)`. This is the paper-code style: RMSprop with zero-initialized v plus bias correction, i.e. the paper's Algorithm 2 (supp. printed p. 15 = PDF p. 5). It is not Algorithm 1, which uses a special initialization. Equivalently, it is torch RMSprop whose learning rate and ε are multiplied by √(1−β2^t). |
 | `adam` | `torch.optim.Adam(lr, betas=(0.9, 0.999), eps=1e-8, weight_decay=0)` |
 | `sgd` | `torch.optim.SGD(lr, momentum=0, weight_decay=0)` |
 | `manual_rmsprop` | Educational re-implementation. Tests verify it equals `rmsprop` (and, with bias correction, equals `adam_b1zero`). It is not used in the experiments. |

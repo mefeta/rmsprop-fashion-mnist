@@ -195,7 +195,7 @@ Each student speaks for about 5.5 minutes.
 **Say:**
 > This is our main result. Each panel is one batch size. Each line is one beta two. Lower is better.
 >
-> Look at batch size 8, on the left. With beta two of 0.95 or less, the loss first goes down. But after epoch 2 to 4, it goes up again. With 0.99 and 0.999, it keeps going down. At the end, the loss is about 0.52 for beta two 0.8, and 0.15 for 0.99.
+> Look at batch size 8, on the left. With beta two of 0.95 or less, the loss first goes down. But after epoch 2 to 5, it goes up again. With 0.99 and 0.999, it keeps going down. At the end, the loss is about 0.52 for beta two 0.8, and 0.15 for 0.99.
 >
 > At batch size 32, only 0.8 levels off. At batch size 128, the lines are almost the same, up to 0.99.
 >
@@ -203,7 +203,7 @@ Each student speaks for about 5.5 minutes.
 
 **Likely questions:**
 - *Is the rising loss overfitting?* No. Overfitting means the training loss falls while validation gets worse. Here the training loss itself goes up.
-- *Is this the paper's failure?* Not quite. The paper's runs stayed at 10%. Ours still reach 88–89% best validation accuracy at β2 = 0.8–0.9, but training gets worse over time [results_analysis §9].
+- *Is this the paper's failure?* Not quite. The paper's runs stayed at 10%. Ours end at about 84–86% final validation accuracy at β2 = 0.8–0.9 after 10 epochs, and training gets worse over time [results_analysis §9].
 - *Why could a small β2 hurt with small batches?* A possible reason, not proven: with a short memory, the step sizes follow the noise of the last few small batches, so the weights keep moving in a larger region [results_analysis §2].
 - *Why is 0.999 slightly worse?* We did not test this. Two possible reasons. First, there is no bias correction: the first update is about 31.6 times Adam(β1 = 0)'s, and the updates stay more than 1.1 times larger for about 1,750 updates. Second, a long memory reacts slowly when the gradient sizes change. Our study does not separate the two [results_analysis §2].
 - *Did the gradient norm also grow?* Yes. At batch size 8 with β2 ≤ 0.95, the full-batch gradient norm grows. With β2 ≥ 0.99 it stays low. At the end it is 12.8 at β2 = 0.8 and 0.52 at 0.99; these are **geometric means** over seeds, as in `fig11`. (`macros.tex` gives **arithmetic means** ± SD instead: 13.0 ± 2.6 and 0.52 ± 0.04.) [results_analysis §2]
@@ -221,7 +221,7 @@ Each student speaks for about 5.5 minutes.
 **Say:**
 > Thank you. Now batch size and learning rate. The numbers show the best validation accuracy.
 >
-> On the left: smaller batches need a larger beta two. At batch size 8, the behaviour changes between 0.95 and 0.99. At batch size 32, it changes between 0.8 and 0.9. These are the same intervals as in the paper. At batch size 128, there is no clear effect up to 0.99.
+> On the left: smaller batches need a larger beta two. At batch size 8, the behaviour changes between 0.95 and 0.99. At batch size 32, it changes between 0.8 and 0.9. These are the intervals where the paper's accuracy jumps. But our accuracy changes slowly, so we did not see a sudden jump, a phase transition. At batch size 128, there is no clear effect up to 0.99.
 >
 > On the right: the learning rate matters more. It changes the accuracy by about 4 points, and beta two by only about 0.2 points. Ten to the minus three was best.
 >
@@ -288,13 +288,13 @@ The **random image** button in section E works (fixed on 2026-11-28 and covered 
 **Goal:** the main findings, said modestly, and honest limits.
 
 **Say:**
-> **[Student B]:** To conclude. Beta two matters more when batches are small. At batch size 8, only beta two of 0.99 or more kept the training loss falling. We saw the same intervals as the paper, but no collapse to chance level. And 0.999 was a little worse than 0.99. Our selected model reached about 91.3 percent test accuracy.
+> **[Student B]:** To conclude. Beta two matters more when batches are small. At batch size 8, only beta two of 0.99 or more kept the training loss falling. The change happens where the paper's accuracy jumps, but our accuracy changes slowly: no phase transition, and no collapse within 10 epochs. And 0.999 was a little worse than 0.99. Our selected model reached about 91.3 percent test accuracy.
 >
 > **[Student A]:** Our study has limits: one dataset, one small network, three seeds and ten epochs. We used a constant learning rate, but the theory assumes a decaying one. And finite training curves cannot prove convergence. Next: more seeds, a finer beta two grid, and harder datasets. Thank you. We are happy to take your questions.
 
 **Likely questions:**
 - *Did you prove convergence?* No. A finite experiment cannot prove it. Our full-batch gradient norms did not get close to zero: the smallest geometric means over seeds were about 0.4–0.5 [results_analysis §10].
-- *Why did you not see the paper's collapse?* We did not test this. Possible reasons: an easier dataset, a small CNN without BatchNorm instead of ResNet-18, and 10 instead of 100 epochs. At batch size 128, the optimizer version (Adam with β1 = 0) and the learning-rate schedule changed our accuracy very little. Both are untested at batch size 8, where the difference is largest, so we cannot rule them out. The problem itself (dataset and model) is a plausible main reason, but that is a hypothesis [results_analysis §9].
+- *Why did you not see the paper's collapse?* We did not test this. Possible reasons: an easier dataset, a small CNN without BatchNorm instead of ResNet-18, and 10 instead of 100 epochs. At batch size 128, the optimizer version (Adam with β1 = 0) and the learning-rate schedule changed our accuracy very little. None of these factors was tested at batch size 8, where the difference is largest, so we cannot say which matters. Our small-β2 runs were still getting worse at epoch 10, so with 100 epochs they might collapse too [results_analysis §9].
 - *What is your practical advice?* For our setting: avoid a small β2 with small batches. β2 = 0.99 worked well at every batch size we tried.
 - *How sure are you?* We only claim differences where all 3 seeds agree. There are no significance tests, one dataset and one model [results_analysis §11].
 - *Why was batch size 32 selected?* The pre-set rule picks the highest mean best validation accuracy: 91.86 ± 0.34% for β2 = 0.99 at batch size 32. It was practically tied with β2 = 0.95 (91.85 ± 0.25%) [results_analysis §8].

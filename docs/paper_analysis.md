@@ -4,6 +4,8 @@ These are research notes for the project *Investigating RMSprop Hyperparameter C
 
 ## How to read this document
 
+**Page numbers.** "supp. p.X" in this file is the PDF page of the supplementary file. The printed page number is 10 higher: for example, supp. p.5 is printed p.15. Other project files cite printed numbers.
+
 **Sources**
 - The paper: `references/shi2021_rmsprop_iclr.pdf` (camera-ready version, 10 pages).
 - The appendix: `references/shi2021_rmsprop_supplementary.pdf` (32 pages).

@@ -219,7 +219,7 @@
     \item Same seed $\Rightarrow$ same initial weights and same batch order. So runs can be compared in pairs.
     \item The plan, the metrics and the selection rules were fixed before the main runs.
           The test set was used only at the end, after the model choice.
-    \item \res{runs-total} runs: all finished, \res{runs-diverged} diverged.
+    \item \res{runs-total} runs: all finished, \res{runs-diverged} diverged, \res{runs-unstable} flagged unstable.
           We report mean $\pm$ SD over 3 seeds. ``Consistent'' means that all 3 seeds agree.
   \end{itemize}
 \end{frame}
@@ -236,9 +236,9 @@
   \begin{itemize}
     \small
     \setlength{\itemsep}{0.25em}
-    \item Batch size 8, $\beta_2 \le 0.95$: the training loss goes \emph{up} after epoch 2--4
+    \item Batch size 8, $\beta_2 \le 0.95$: the training loss goes \emph{up} after epoch 2--5
           (final: \res{C-bs8-b0.8-trainloss} at 0.8, \res{C-bs8-b0.99-trainloss} at 0.99).
-    \item Batch size 32: only $\beta_2 = 0.8$ levels off. Batch size 128: no clear difference up to 0.99.
+    \item Batch size 32: only $\beta_2 = 0.8$ levels off (2 of 3 seeds). Batch size 128: no clear difference up to 0.99.
     \item No run diverged. $\beta_2 = 0.999$ ends slightly above 0.99 at every batch size.
   \end{itemize}
 \end{frame}
@@ -265,8 +265,8 @@
   \begin{itemize}
     \small
     \setlength{\itemsep}{0.2em}
-    \item Smaller batches need a larger $\beta_2$. The behaviour changes between 0.95 and 0.99 at batch size 8,
-          and between 0.8 and 0.9 at batch size 32: the same intervals as in the paper.
+    \item Smaller batches need a larger $\beta_2$. Our loss trend changes between 0.95 and 0.99 at batch size 8,
+          and between 0.8 and 0.9 at batch size 32: where the paper's accuracy jumps. Our accuracy changes gradually: no phase transition.
     \item The learning rate matters more than $\beta_2$: about 4 points against about 0.2 points (batch size 128).
   \end{itemize}
 \end{frame}
@@ -336,8 +336,8 @@
         \setlength{\itemsep}{0.4em}
         \item $\beta_2$ matters more when batches are small. At batch size 8, only $\beta_2 \ge 0.99$
               kept the training loss falling.
-        \item Same $\beta_2$ intervals as the paper, but no collapse to chance level.
-        \item $\beta_2 = 0.999$ ended with a slightly higher training loss than 0.99. No run diverged.
+        \item Loss trend changes where the paper's accuracy jumps, but no sudden jump and no collapse (10 epochs).
+        \item $\beta_2 = 0.999$ ended with a slightly higher training loss than 0.99. No run diverged (\res{runs-unstable} flagged unstable).
         \item Selected model (RMSprop, $\beta_2 = 0.99$, batch size 32):
               test accuracy \res{test-0-acc}\,\%.
       \end{itemize}

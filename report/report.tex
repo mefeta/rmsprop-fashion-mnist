@@ -88,10 +88,10 @@
 \begin{abstract}
 RMSprop divides each gradient coordinate by the square root of a moving average of its recent squared values, with averaging weight $\beta_2$.
 \citet{shi2021rmsprop} proved that RMSprop does not diverge when $\beta_2$ is close enough to~1, and conjectured a practical threshold for $\beta_2$, which in their experiments moves towards~1 as the batch size decreases.
-We test this empirical picture on Fashion-MNIST with a small convolutional network in a pre-registered design (\res{runs-completed} runs, three matched seeds each).
+We test this empirical picture on Fashion-MNIST with a small convolutional network in a pre-registered design (\res{runs-completed} runs: 35 configurations with three matched seeds each, plus six single-seed tuning runs).
 No run diverged.
-At batch size~8, $\beta_2\le0.95$ gives a training loss that rises after epoch~2 and a growing gradient norm, while $\beta_2\ge0.99$ keeps both falling; at batch size~128, $\beta_2$ between 0.8 and 0.99 makes no clear difference.
-These transition intervals match the paper's CIFAR-10 results, but training worsens instead of collapsing.
+At batch size~8, with $\beta_2\le0.95$ the training loss is lowest at epoch 2--5 and then rises while the full-batch gradient norm grows, whereas with $\beta_2\ge0.99$ the training loss keeps falling and the gradient norm stays near its initial value; at batch size~128, $\beta_2$ between 0.8 and 0.99 makes no clear difference.
+The $\beta_2$ interval in which this loss trend changes coincides with the interval of the paper's CIFAR-10 accuracy jump, but our accuracy changes gradually: we saw no phase transition in the paper's sense and no collapse within 10 epochs (the paper trained for 100).
 At batch size 128, Adam with $\beta_1=0$, the optimizer of the paper's code, behaves almost like PyTorch's RMSprop, and tuned SGD comes close to both.
 The configuration selected on validation data reaches \res{test-0-acc}\% test accuracy.
 All results are finite-time observations, not proofs of convergence.
@@ -111,7 +111,7 @@ Our finite runs do not meet the theorems' assumptions, so they describe training
 Our contributions are:
 \begin{itemize}
   \item a pre-registered experiment with \res{runs-completed} runs and matched seeds;
-  \item evidence that the effect of $\beta_2$ depends on the batch size as the paper predicts, with the same transition intervals as its CIFAR-10 table but a milder failure;
+  \item evidence that the effect of $\beta_2$ depends on the batch size in the direction the paper predicts; the interval in which our loss trend changes coincides with the interval of the paper's accuracy jump, but we observed no sudden jump (no phase transition in the paper's sense);
   \item an exact comparison of PyTorch's RMSprop with \adamz{}, an equal-budget comparison with Adam and SGD, and a test evaluation made after the selection was fixed.
 \end{itemize}
 
@@ -142,7 +142,7 @@ It assumes that $f$ is bounded below, that every $\nabla f_j$ is $L$-Lipschitz (
 Here $D_1$ bounds the mini-batch gradients relative to the full gradient, and $D_0$ how much the mini-batches disagree where $\nabla f=0$.
 A problem is \emph{realizable} (the \emph{interpolation} regime) if $D_0=0$, as when a model can fit every training example at once, so that every $\nabla f_j$ vanishes wherever $\nabla f$ does; it is \emph{non-realizable} if $D_0>0$, when each mini-batch still pulls the weights in its own direction at the best compromise.
 The step size is $\eta_t=\eta_1/\sqrt t$, $\beta_2$ is constant and $\epsilon\ge0$.
-Gradients are not assumed bounded, so the analysis can separate \emph{divergence} (the gradient norm grows to infinity), convergence to a \emph{bounded region} (it eventually stays below a level that is not close to zero) and convergence to \emph{stationary points} ($\nabla f(x)=0$; possibly saddle points, not necessarily good models).
+Gradients are not assumed bounded, so the analysis can separate \emph{divergence} (the gradient norm grows to infinity), convergence to a \emph{bounded region} (the gradient norm falls below a level that is not close to zero) and convergence to \emph{stationary points} ($\nabla f(x)=0$; possibly saddle points, not necessarily good models).
 
 \paragraph{Main results} (paraphrased; the paper gives the constants).
 Let $\nabla f_{nt}$ be the full gradient at the start of epoch $t$ and $\lVert\cdot\rVert_1$ the sum of absolute values.
@@ -312,7 +312,7 @@ Fixed in advance:
 (b)~in X3, seed~42 tries lr $\in\{10^{-4},10^{-3},10^{-2}\}$, plus one factor-10 step beyond an edge if the best value is there, and the other seeds then use the chosen lr;
 (c)~the final configuration is the 10-epoch configuration with the highest mean best validation accuracy (ties: lower SD);
 (d)~the demonstration model is its seed-42 checkpoint.
-The test set was loaded only after the selection was committed to git (commit \texttt{\res{git-commit}}); the best-validation checkpoints were then evaluated once, and no choice used test results.
+The test set was loaded only after the selection was committed to git (commit \texttt{\res{selection-commit}}); the best-validation checkpoints were then evaluated once, and no choice used test results.
 
 \paragraph{Statistics.}
 We report the mean $\pm$ sample standard deviation (SD) over three seeds, without p-values.
@@ -350,10 +350,10 @@ Seven were flagged unstable: one each at batch size~8 ($\beta_2=0.8$), at batch 
 \subsection{RQ1: the effect of \texorpdfstring{$\beta_2$}{beta2}}\label{sec:rq1}
 
 At batch size~8, $\beta_2$ changes the outcome (\cref{tab:beta2}): the best validation accuracy rises from \res{C-bs8-b0.8-bestval}\% ($\beta_2=0.8$) to \res{C-bs8-b0.99-bestval}\% (0.99), and the final training loss falls from \res{C-bs8-b0.8-trainloss} to \res{C-bs8-b0.99-trainloss}.
-For $\beta_2\le0.95$, the training loss is lowest near epoch~2 and then rises (\cref{fig:curves}, top; the probe loss rose by 10--15\% over the last three epochs), and the gradient norm grows (bottom) to \res{C-bs8-b0.8-gradnorm} at $\beta_2=0.8$, against \res{C-bs8-b0.99-gradnorm} at 0.99 (arithmetic mean $\pm$ SD).
-For $\beta_2\ge0.99$, both keep falling, and the best validation epoch comes late (epochs 4--10, against 1--2 for $\beta_2=0.8$).
+For $\beta_2\le0.95$, the training loss is lowest at epoch~2 ($\beta_2=0.8$), 2--3 (0.9) or 4--5 (0.95) and then rises (\cref{fig:curves}, top; over the last three epochs the probe loss rose by 10--15\% on average over seeds, 2--33\% in single runs), and the gradient norm grows (bottom) to \res{C-bs8-b0.8-gradnorm} at $\beta_2=0.8$, against \res{C-bs8-b0.99-gradnorm} at 0.99 (arithmetic mean $\pm$ SD).
+For $\beta_2\ge0.99$, the training loss keeps falling, the gradient norm stays near its initial value (about 0.3--0.6), and the best validation epoch comes late (epochs 4--10, against 1--2 for $\beta_2=0.8$).
 Compared with 0.95, $\beta_2=0.99$ has a final training loss lower by 0.145--0.155 and a best (final) validation accuracy higher by 0.59--1.05 (1.95--3.25) points, in each matched seed.
-At batch size~32, only $\beta_2=0.8$ plateaus (final training loss \res{C-bs32-b0.8-trainloss}, against \res{C-bs32-b0.9-trainloss} at $\beta_2=0.9$), and 0.9 beats 0.8 consistently in training loss, gradient norm, and best and final validation accuracy.
+At batch size~32, only $\beta_2=0.8$ plateaus (in 2 of 3 seeds; final training loss \res{C-bs32-b0.8-trainloss}, against \res{C-bs32-b0.9-trainloss} at $\beta_2=0.9$), and 0.9 beats 0.8 consistently in training loss, gradient norm, and best and final validation accuracy.
 At batch size~128, $\beta_2$ between 0.8 and 0.99 makes no clear difference (best validation accuracy \res{C-bs128-b0.9-bestval-mean}--\res{C-bs128-b0.99-bestval-mean}\%, final training loss 0.163--0.164); only the gradient norm is consistently lower at 0.99 than at 0.8.
 $\beta_2=0.999$ has a consistently higher final training loss than 0.99 at every batch size and, at batch size~128, a consistently lower best validation accuracy (\res{C-bs128-b0.999-bestval}\%).
 So hypothesis \emph{H1} (``a larger $\beta_2$ may give more stable optimization'') holds from 0.8 to 0.99 at batch sizes 8 and 32, fails beyond 0.99, and shows no effect at batch size~128.
@@ -459,14 +459,14 @@ For $\beta_2=0.999$, two mechanisms could explain the slightly worse fit, and we
 The identity also fits RQ5: larger early steps match RMSprop's faster start, and the longer warm-up at large $\beta_2$ matches its growing final-loss gap.
 
 \paragraph{Comparison with the paper.}
-As in \citet{shi2021rmsprop}, a larger $\beta_2$ helps more when the batches are smaller, the transition intervals ($[0.95,0.99]$ at batch size~8, $[0.8,0.9]$ at~32) equal those of their Table~2, and adaptive methods lead SGD after 10 epochs (their Table~3), though with equal tuning our gap is much smaller.
-Three results differ: (i)~there is no collapse, since their small-$\beta_2$ runs at batch size~8 stayed at 10\%, whereas ours reach 88--89\% best validation accuracy and instead get worse over time; (ii)~$\beta_2=0.999$, outside their grid, is slightly worse than 0.99 for PyTorch RMSprop at a constant lr; (iii)~at batch size~128, which they did not test, $\beta_2$ between 0.8 and 0.99 has no clear effect.
+As in \citet{shi2021rmsprop}, a larger $\beta_2$ helps more when the batches are smaller, the $\beta_2$ intervals in which our late-training loss trend changes ($[0.95,0.99]$ at batch size~8; $[0.8,0.9]$ at~32, in 2 of 3 seeds) coincide with the intervals of their accuracy jump in Table~2---a different quantity, and with only four shared grid points the match may be a coincidence---and adaptive methods lead SGD after 10 epochs (their Table~3), though with equal tuning our gap is much smaller.
+Three results differ: (i)~there is no sudden jump and no collapse within 10 epochs: their small-$\beta_2$ runs at batch size~8 ended at 10\% after 100 epochs, whereas ours end at \res{C-bs8-b0.8-finalval-mean} and \res{C-bs8-b0.9-finalval-mean}\% final validation accuracy ($\beta_2=0.8$, 0.9) and are still getting worse at epoch~10, so a collapse with longer training is not excluded; (ii)~$\beta_2=0.999$, outside their grid, is slightly worse than 0.99 for PyTorch RMSprop at a constant lr; (iii)~at batch size~128, which they did not test, $\beta_2$ between 0.8 and 0.99 has no clear effect.
 Possible, untested reasons are an easier dataset; a small CNN without batch normalization, against a ResNet-18 that, in the released code, keeps batch normalization in evaluation mode during training and has a 1000-way output layer; 10 against 100 epochs; the optimizer variant; the schedule; and hardware and seeds.
-At batch size 128, X1 and X4 show that the optimizer variant and the schedule change our accuracy very little, but neither was tested at batch size~8, where the difference from the paper is largest; the dataset and architecture are therefore a plausible main reason, but this is a hypothesis.
+At batch size 128, X1 and X4 show that the optimizer variant and the schedule change our accuracy very little, but none of these factors was tested at batch size~8, where the difference from the paper is largest, so we cannot say which of them matters.
 
 \paragraph{Empirical behaviour versus theoretical convergence.}
-No 10-epoch run approached a stationary point: the smallest final gradient norms are about 0.4--0.5.
-No 10-epoch run reached the interpolation regime either: the probe (training-subset) accuracy is at most 96.4\% for RMSprop at lr $10^{-3}$ and 84--90\% at batch size~8 with $\beta_2\le0.95$; only the 40-epoch runs come close (99.3--99.6\%).
+No 10-epoch run approached a stationary point: the smallest seed-mean final gradient norms are about 0.4--0.5 (smallest single run 0.23).
+No 10-epoch run reached the interpolation regime either: the probe (training-subset) accuracy is at most 96.4\% as a seed mean (96.9\% in the best single run) for RMSprop at lr $10^{-3}$ and 84--90\% at batch size~8 with $\beta_2\le0.95$; only the 40-epoch runs come close (99.3--99.6\%).
 A growing gradient norm for a small $\beta_2$ at small batch sizes is \emph{consistent} with convergence to a larger region only; finite runs cannot prove convergence or divergence.
 
 %======================================================================
@@ -482,7 +482,7 @@ A growing gradient norm for a small $\beta_2$ at small batch sizes is \emph{cons
 \section{Conclusion}\label{sec:conclusion}
 
 On Fashion-MNIST with a small CNN, $\beta_2$ matters mainly for small batches: at batch size~8, $\beta_2\le0.95$ gives a rising training loss and a growing gradient norm, while $\beta_2\ge0.99$ trains well; at batch size~128, $\beta_2$ between 0.8 and 0.99 hardly matters.
-The transition intervals agree with the paper's CIFAR-10 results, but the failure is milder.
+The interval in which our loss trend changes coincides with the paper's CIFAR-10 accuracy-jump interval, but our accuracy changes gradually: we observed no phase transition in the paper's sense and no collapse within 10 epochs.
 \adamz{}, the optimizer of the paper's code, is PyTorch RMSprop with a built-in warm-up and reaches practically the same accuracy at batch size 128; tuned SGD comes within about one point.
 The selected configuration reaches \res{test-0-acc}\% test accuracy.
 These finite-time results are consistent with the paper's qualitative picture but do not test its theorems.

@@ -125,7 +125,7 @@ Pixel values are scaled to [0, 1]. Their mean and standard deviation are compute
 - A Colab notebook stays an optional way to reproduce the runs on other hardware. It is not needed for the results.
 
 ## D-023: Learning-rate schedule labels and the X4 per-update arm (2026-11-27, before any X4 run)
-- **What the paper says.** The code analysis (`docs/original_code_analysis.md` §10, N1–N2) found that the paper's mini-batch algorithms use a step size η_{k·n}, constant within each epoch (p. 3; supp. pp. 15–16). The per-update η1/√t appears only in the full-batch theorems.
+- **What the paper says.** The code analysis (`docs/original_code_analysis.md` §10, N1–N2) found that the paper's mini-batch algorithms use a step size η_{k·n}, constant within each epoch (p. 3; supp. printed pp. 15–16 = PDF pp. 5–6). The per-update η1/√t appears only in the full-batch theorems.
 - **Upstream schedule.** It has the same per-epoch 1/√k shape, delayed by one epoch.
 - **Decisions:**
   - `iter_invsqrt` is relabelled "a per-update reading of η1/√t" with η1 = 1e-3.

@@ -11,10 +11,10 @@ This document answers RQ1–RQ5 and checks H1–H4 from `docs/methodology.md`, u
 ## 0. Summary
 1. **No run diverged.** All 111 runs completed and produced finite values: 3 seeds, 10 epochs, or 40 epochs in X5 `[table_coverage]`.
 2. **β2 matters more when batches are smaller.** This is the clearest result.
-   - **Batch size 8:** with β2 ≤ 0.95 the training loss *rises* from epoch 2 onward and the full-batch gradient norm grows. With β2 ≥ 0.99 both keep falling.
-   - **Batch size 32:** only β2 = 0.8 plateaus.
+   - **Batch size 8:** with β2 ≤ 0.95 the epoch training loss is lowest at epoch 2 (β2 = 0.8), 2–3 (0.9) or 4–5 (0.95) and then *rises*, and the full-batch gradient norm grows. With β2 ≥ 0.99 the training loss keeps falling and the gradient norm stays near its initial value (about 0.3–0.6).
+   - **Batch size 32:** only β2 = 0.8 plateaus (in 2 of 3 seeds).
    - **Batch size 128:** no β2 in 0.8–0.99 is clearly better than another.
-3. **The intervals match the paper.** The behaviour changes between 0.95 and 0.99 at batch size 8, and between 0.8 and 0.9 at batch size 32. These are the same intervals as the paper's CIFAR-10 Table 2. On our task, though, small β2 gives *worse and non-decreasing* training, not total failure.
+3. **No phase transition in the paper's sense.** The interval where our late-training loss trend changes (0.95–0.99 at batch size 8; 0.8–0.9 at batch size 32, in 2 of 3 seeds) coincides with the interval where the paper's CIFAR-10 accuracy jumps (Table 2). But that is a different quantity: our accuracy changes gradually (at batch size 8, best validation accuracy rises by about 1 point per grid step), and with only four shared grid points the coincidence is weak evidence. Small β2 gives *worse and non-decreasing* training within 10 epochs, not the paper's collapse to chance level (the paper trained 100 epochs).
 4. **β2 = 0.999 is slightly worse than 0.99** in final training loss at every batch size (consistent in all seeds). This goes against H1 at the top of the grid.
 5. **RMSprop vs paper-code-style Adam (β1 = 0).** They reach nearly the same accuracy. RMSprop's final training loss is consistently a little higher, and the gap grows with β2 (H4).
 6. **SGD.** At the shared learning rate of 1e-3 it is far behind (76.25%). With the same tuning budget it reaches 90.94%, close to the adaptive methods.
@@ -48,7 +48,7 @@ This document answers RQ1–RQ5 and checks H1–H4 from `docs/methodology.md`, u
 | final train loss, bs 128 | 0.164 ± 0.001 | 0.163 ± 0.001 | 0.163 ± 0.005 | 0.163 ± 0.000 | 0.200 ± 0.011 |
 
 - **Training-loss trend** (`fig03`; pre-registered trend indicators computed in `results/summaries/all_runs.csv`):
-  - **Batch size 8, β2 ≤ 0.95:** the epoch training loss is lowest around epoch 2 and then rises. The probe loss increased in 4–6 of the 10 epochs per seed. Over the last three epochs the probe loss went *up* by 10–15% (plateau ratio −0.10 to −0.15). The best validation epoch came early (epochs 1–2 for β2 = 0.8).
+  - **Batch size 8, β2 ≤ 0.95:** the epoch training loss is lowest at epoch 2 (β2 = 0.8, all seeds), 2–3 (0.9) or 4–5 (0.95), and then rises. The probe loss increased in 4–6 of the 10 epochs per seed. Over the last three epochs the probe loss went *up* by 10–15% on average over seeds (2–33% in single runs; plateau ratio −0.10 to −0.15). The best validation epoch came early (epochs 1–2 for β2 = 0.8).
   - **Batch size 8, β2 ≥ 0.99:** the loss falls almost every epoch, and the best epoch is late (4–10).
 - **Full-batch gradient norm at the end** (probe set, geometric mean over seeds; `fig11`). The tables and `macros.tex` give the arithmetic mean ± SD instead; for example 13.0 rather than 12.8 at batch size 8, β2 = 0.8:
   - batch size 8: 12.8 (β2 = 0.8), 5.5 (0.9), 2.1 (0.95), 0.52 (0.99), 0.46 (0.999);
@@ -178,11 +178,11 @@ Results at batch size 128 `[table_schedules]` (`fig19`):
 ## 9. Comparison with the original paper
 **Consistent with the paper (qualitatively):**
 - Larger β2 helps more when batches are smaller (more mini-batches per epoch).
-- The β2 intervals where the behaviour changes, [0.95, 0.99] at batch size 8 and [0.8, 0.9] at batch size 32, are the same as in the paper's Table 2.
+- The β2 intervals where our late-training loss trend changes, [0.95, 0.99] at batch size 8 and [0.8, 0.9] at batch size 32 (2 of 3 seeds), coincide with the intervals of the paper's accuracy jump in Table 2. This is a different quantity, and with four shared grid points the coincidence is weak evidence.
 - Adaptive methods are ahead of SGD at epoch 10.
 
 **Different:**
-1. **No collapse.** The paper's small-β2 runs at batch size 8 stayed at 10% (chance level). Ours still reach 88–89% best validation accuracy. Instead of collapsing, training gets *worse over time* (rising loss, growing gradient norm).
+1. **No sudden jump and no collapse within 10 epochs.** The paper's small-β2 runs at batch size 8 ended at 10% (chance level) after 100 epochs. Ours end at 84.30% (β2 = 0.8) and 85.77% (0.9) final validation accuracy and are still getting *worse* at epoch 10 (rising loss, growing gradient norm), so a collapse with longer training is not excluded. Across β2, our accuracy changes gradually.
 2. **β2 = 0.999,** which is not in the paper's grid, is slightly worse than 0.99 for torch RMSprop at a constant learning rate.
 3. **Batch size 128,** which is not in the paper, shows no β2 effect in 0.8–0.99.
 
@@ -194,11 +194,11 @@ Results at batch size 128 `[table_schedules]` (`fig19`):
 - a constant learning rate against per-epoch decay;
 - different batch sizes, hardware and seeds.
 
-At batch size 128, X1 and X4 show that the optimizer variant and the schedule change our accuracy very little. Neither was tested at batch size 8, where the difference from the paper is largest. So the problem itself (dataset and architecture) is a plausible main reason, but this is a hypothesis.
+At batch size 128, X1 and X4 show that the optimizer variant and the schedule change our accuracy very little. But none of the listed factors (dataset, architecture including the frozen BatchNorm, training length, optimizer variant, schedule) was tested at batch size 8, where the difference from the paper is largest, so we cannot say which of them matters.
 
 ## 10. Empirical vs theoretical convergence
-- **Not a stationary point.** In no configuration did the full-batch gradient norm approach zero within 10 epochs: the smallest geometric means are about 0.4–0.5. In the theorems' sense, our runs have not reached a stationary point.
-- **Not interpolation.** The training data are not fitted within 10 epochs. Final probe accuracy (on the training subset) is at most 96.4% for RMSprop at lr 1e-3, and 84–90% at batch size 8 with β2 ≤ 0.95. So the "realizable/interpolation" case is not reached either. Only the 40-epoch runs come close: probe accuracy 99.3–99.6%, training loss 0.020.
+- **Not a stationary point.** In no configuration did the full-batch gradient norm approach zero within 10 epochs: the smallest geometric means are about 0.4–0.5, and the smallest single run is 0.23. In the theorems' sense, our runs have not reached a stationary point.
+- **Not interpolation.** The training data are not fitted within 10 epochs. Final probe accuracy (on the training subset) is at most 96.4% as a seed mean for RMSprop at lr 1e-3 (96.9% in the best single run), and 84–90% at batch size 8 with β2 ≤ 0.95. So the "realizable/interpolation" case is not reached either. Only the 40-epoch runs come close: probe accuracy 99.3–99.6%, training loss 0.020.
 - **What we see.** A larger and growing gradient norm for small β2 at small batch sizes is *consistent* with convergence only to a larger region. A finite experiment cannot prove convergence or divergence.
 
 ## 11. Limitations

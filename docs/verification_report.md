@@ -6,7 +6,7 @@ Date: 2026-11-28. The checks were run in the final project state, on the local M
 
 ## 1. Automated tests
 - **Command:** `.venv/bin/python -m pytest -q`
-- **Result:** **67 passed** (about 16 s).
+- **Result:** **68 passed** (about 17 s). The 68th test, added after the review of the demo, clicks the dashboard's "random image" button.
 - **Coverage:**
 
 | Test file | What it checks |
@@ -87,11 +87,49 @@ Results are in `results/summaries/reproducibility_checks.json`.
 - **Paper PDFs:** git-ignored, in `references/`.
 - **Fashion-MNIST:** downloaded by torchvision (MIT license) and not committed.
 
-## 9. Independent review
-Pending; to be completed after the final independent review.
+## 9. Independent review (final, 2026-11-28)
+An independent, read-only review checked all 15 items of spec §19. Checksums taken before and after the review confirm that it modified no project file.
+
+**Verdict:** nothing blocks submission. It found 3 MAJOR wording problems and 9 MINOR issues; none of them needed a rerun.
+
+**What it confirmed independently:**
+- **The paper:** Algorithm 1, the Remark 2 arithmetic, all 30 numbers of Table 2 and Table 3, the proved vs conjectured split, and the authors and venue, all checked against the PDF.
+- **Data:** Fashion-MNIST is absent from the paper. The split is disjoint, and the train-only normalization statistics differ from the all-60k ones.
+- **Test isolation:** confirmed by the git timestamps and the code paths.
+- **Configurations:** all 111 match spec §9.
+- **Figures:** the sidecar CSVs of fig03, fig04, fig06, fig07, fig09, fig10, fig11 and fig17 match the raw records, with 0 mismatches.
+- **Numbers:** every quoted macro was recomputed. Rerunning the whole results pipeline on a scratch copy reproduced every CSV, MD and JSON byte for byte.
+- **Demo model:** tensor-equal to the selected seed-42 checkpoint.
+- **Provenance:** no upstream code in the project.
+
+| ID | Finding | Resolution |
+|---|---|---|
+| M1 | The batch-size-8 description was wrong in places: with β2 ≥ 0.99 the gradient norm returns to its initial level instead of "falling". The loss minimum is at epoch 2 / 2–3 / 4–5, not "after epoch 2". | Corrected in the report, README, results analysis, study guide, slides and speaker notes. |
+| M2 | "Same transition intervals as the paper" overstated a comparison of different quantities (our loss trend vs their accuracy jump), and the absence of a phase transition was not stated explicitly. | Everywhere now says "coincides with the interval of the paper's accuracy jump; different quantity; weak evidence with four grid points; **no phase transition in the paper's sense**". |
+| M3 | The explanation of the difference from the paper went beyond the data. X1 and X4 ran only at batch size 128; training was 10 vs 100 epochs; best-epoch accuracy was compared with the paper's final accuracy. | All factors are now listed as untested at batch size 8. "No collapse **within 10 epochs**." Final accuracies (84.30%, 85.77%) are quoted. |
+| m1 | The report cited `\res{git-commit}` (current HEAD) as the selection commit. | New key `selection-commit`, taken from `test_results.json` (b6492d1). |
+| m2 | Seed means were written as if they were extremes. | Labelled as seed means, with single-run ranges added. |
+| m3 | The batch-size-32 plateau at β2 = 0.8 holds in only 2 of 3 seeds. | "In 2 of 3 seeds" added everywhere. |
+| m4 | The abstract said "111 runs, three seeds each". | Now: 35 configurations × 3 seeds plus 6 single-seed tuning runs. |
+| m5 | The README and slides did not mention the 7 unstable runs. | Added, via the `runs-unstable` macro. |
+| m6 | PROGRESS.md was stale. | Updated to the final state. |
+| m7 | This report said 67 tests and §9 was pending. | Updated. |
+| m8 | The report's definition of "bounded region" said "eventually stays below". | Changed to "falls below", matching the paper's Table 1. |
+| m9 | Supplement page numbers used two conventions. | A note in paper_analysis.md (printed = PDF + 10); the other files now say "printed p. 15 = PDF p. 5". |
+
+**Checks outside the read-only review, and how they were done instead:**
+
+| Check | Why the review did not run it | Done instead |
+|---|---|---|
+| Training-type commands | The review was read-only and did not train | Final smoke test, 2026-11-28 06:09–06:10: passed, and identical numbers to the first smoke test |
+| `python -m src.data --create-split` | Not run in the review | Run on 2026-11-27; the split is verified by tests and by its SHA-256 |
+| Streamlit server | Not run | Headless health check `ok` |
+| Notebook | Not run | Executed: 0 errors |
+
+The paper's proofs were not re-derived by anyone.
 
 ## 10. Unresolved issues and limitations
-See `docs/results_analysis.md` §11. Verification-specific points:
+All review findings were resolved by rewording; no result changed. See `docs/results_analysis.md` §11. Verification-specific points:
 - **Benchmark timings:** the timings come from runs on a machine that was also doing other light work. They are descriptive only.
 - **"Unstable" rule:** the rule is relative. At very small losses (the X5 runs) it flags small absolute changes.
 - **Selection near-tie:** the final selection is a near-tie with β2 = 0.95, at batch size 32.
