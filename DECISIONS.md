@@ -7,7 +7,7 @@ Each entry records what was decided and why.
 - The path contains spaces, so every script quotes it.
 
 ## D-002: Main training on Google Colab (2026-11-27). Superseded by D-022
-- The original spec said "no Colab". We then chose to run training on Colab.
+- The original plan said "no Colab". We then chose to run training on Colab.
 - The work is split:
   - **Local machine:** implementation, tests, smoke tests, benchmark, tiny pilots, analysis, test evaluation, demo and documents.
   - **Colab:** the experiment matrix, run through `notebooks/colab_train.ipynb`, which writes its output to Google Drive.
@@ -15,7 +15,7 @@ Each entry records what was decided and why.
 - The runner works on any device, so any stage can still run locally.
 
 ## D-003: Batch size 8 as an optional extension (2026-11-27)
-- The paper found its β2 transition at batch sizes 8–32 on CIFAR-10. The spec's grid uses only 32 and 128.
+- The paper found its β2 transition at batch sizes 8–32 on CIFAR-10. The planned grid uses only 32 and 128.
 - Batch size 8 is therefore added as extension X2: RMSprop with all 5 β2 values × 3 seeds.
 - X2 runs after the core stages, with the same data and the same number of epochs.
 
@@ -31,7 +31,7 @@ Each entry records what was decided and why.
 - It removes per-sample PIL and transform overhead. That overhead would otherwise take most of a tiny CNN's run time.
 - No data augmentation is used.
 
-## D-006: Train/validation split (2026-11-27, following the spec)
+## D-006: Train/validation split (2026-11-27)
 - The official 60k training set is split into 50,000 training and 10,000 validation images.
 - The split is stratified: 1,000 validation images per class, chosen with numpy `default_rng(0)`.
 - The indices, their SHA-256 and the training-only normalization statistics are committed in `splits/`.

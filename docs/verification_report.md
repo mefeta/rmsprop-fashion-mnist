@@ -13,7 +13,7 @@ Date: 2026-11-28. The checks were run in the final project state, on the local M
 |---|---|
 | `test_data.py` | The split is disjoint, stratified and reproducible from its seed. Normalization uses training data only. The loaded tensors are standardized. Subsets are stratified. The batcher uses every sample once per epoch and resumes exactly. |
 | `test_model.py` | Output shape and raw logits. Exactly 105,866 parameters. The same seed gives the same weights. The global random state is untouched. Gradients reach every parameter. |
-| `test_optimizers.py` | The manual RMSprop equals `torch.optim.RMSprop` for 50 steps (β2 ∈ {0.8, 0.99, 0.999} × ε ∈ {1e-8, 0.1}). With bias correction it equals `Adam(betas=(0, β2))`. ε is outside the square root (with a negative control). First steps: lr/√(1−β2) for RMSprop, ≈ lr for Adam(β1 = 0). The factory hyperparameters match the spec. The upstream per-epoch schedule is reproduced. |
+| `test_optimizers.py` | The manual RMSprop equals `torch.optim.RMSprop` for 50 steps (β2 ∈ {0.8, 0.99, 0.999} × ε ∈ {1e-8, 0.1}). With bias correction it equals `Adam(betas=(0, β2))`. ε is outside the square root (with a negative control). First steps: lr/√(1−β2) for RMSprop, ≈ lr for Adam(β1 = 0). The factory hyperparameters match the plan (`docs/methodology.md` §5). The upstream per-epoch schedule is reproduced. |
 | `test_training.py` | Every record is written. Resume equals uninterrupted training bitwise. The same seed gives identical runs. All optimizers start from the same weights and the same first batch. Non-finite values are detected and recorded. MPS matches CPU within 1e-3. |
 | `test_runner.py` | Run identity ignores stage and measurement settings. Unused hyperparameters do not change identity. The stage files expand to the planned counts. Selection rules (a) and (b) work, including the one-step edge extension. Finished runs are skipped. |
 | `test_metrics.py` | Accuracy and loss on known logits. The probe gradient equals the full-batch gradient and leaves no gradients behind. Indicator definitions on synthetic records. |
@@ -88,7 +88,7 @@ Results are in `results/summaries/reproducibility_checks.json`.
 - **Fashion-MNIST:** downloaded by torchvision (MIT license) and not committed.
 
 ## 9. Independent review (final, 2026-11-28)
-An independent, read-only review checked all 15 items of spec §19. Checksums taken before and after the review confirm that it modified no project file.
+An independent, read-only review checked the project against its verification checklist: citations, the paper's claims, the dataset and split, test-set isolation, the model and loss, the optimizers (including the manual RMSprop), seeds, devices, output files, plots, aggregates, failed runs, the claims in the report and slides, the demo model, the README commands and licensing. Checksums taken before and after the review confirm that it modified no project file.
 
 **Verdict:** nothing blocks submission. It found 3 MAJOR wording problems and 9 MINOR issues; none of them needed a rerun.
 
@@ -96,7 +96,7 @@ An independent, read-only review checked all 15 items of spec §19. Checksums ta
 - **The paper:** Algorithm 1, the Remark 2 arithmetic, all 30 numbers of Table 2 and Table 3, the proved vs conjectured split, and the authors and venue, all checked against the PDF.
 - **Data:** Fashion-MNIST is absent from the paper. The split is disjoint, and the train-only normalization statistics differ from the all-60k ones.
 - **Test isolation:** confirmed by the git timestamps and the code paths.
-- **Configurations:** all 111 match spec §9.
+- **Configurations:** all 111 match the planned experiment matrix (`docs/methodology.md` §7).
 - **Figures:** the sidecar CSVs of fig03, fig04, fig06, fig07, fig09, fig10, fig11 and fig17 match the raw records, with 0 mismatches.
 - **Numbers:** every quoted macro was recomputed. Rerunning the whole results pipeline on a scratch copy reproduced every CSV, MD and JSON byte for byte.
 - **Demo model:** tensor-equal to the selected seed-42 checkpoint.

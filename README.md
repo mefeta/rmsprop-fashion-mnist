@@ -1,6 +1,6 @@
 # Investigating RMSprop Hyperparameter Convergence on Fashion-MNIST
 
-This is an undergraduate machine-learning final project by Mustafa Efe Arslan and Taha Yagız Yılmaz for the course Machine Learning CS436/536 (instructor: Adnan Siraj Rakin).
+This is an undergraduate machine-learning final project by Mustafa Efe Arslan and Taha Yagız Yılmaz for the course Machine Learning CS436/536 at Binghamton University (instructor: Adnan Siraj Rakin).
 
 We apply the experimental idea of Shi, Li, Hong & Sun, *RMSprop Converges with Proper Hyper-Parameter* (ICLR 2021), to a dataset the paper did not use: **Fashion-MNIST**. We train a small CNN and ask four questions:
 - How does RMSprop's second-moment parameter **β2** affect training?
@@ -79,7 +79,7 @@ Notes:
 | `experiments/selections.json` | Automatic, pre-declared selections (best α, tuned learning rates) |
 | `results/` | Generated tables (CSV, Markdown, LaTeX, `macros.tex`), figures (PNG, PDF, sidecar CSV), summaries |
 | `models/` | The final selected model, used by the demo |
-| `docs/` | Requirements (`requirements_spec.md`), paper and code analysis, methodology, results analysis, study guide, verification report, Colab guide |
+| `docs/` | Paper and code analysis, methodology, results analysis, study guide, verification report, Colab guide |
 | `report/`, `presentation/` | LaTeX report, Beamer slides, speaker notes, demo script |
 | `demo/app.py` | Streamlit dashboard |
 | `notebooks/` | Results walkthrough (also the demo fallback) and the optional Colab notebook |

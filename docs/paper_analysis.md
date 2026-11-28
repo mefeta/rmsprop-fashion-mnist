@@ -34,7 +34,7 @@ These are research notes for the project *Investigating RMSprop Hyperparameter C
 | Affiliations | Shi: IOE, University of Michigan (part of the work was done as an intern with Ruoyu Sun). Li: ISE, University of Illinois at Urbana-Champaign. Hong: ECE, University of Minnesota – Twin Cities. Sun: University of Illinois at Urbana-Champaign, corresponding author. | paper p.1, footnotes |
 | Venue and year | International Conference on Learning Representations (ICLR), 2021. Every page carries the header "Published as a conference paper at ICLR 2021". The ICLR site lists it as a 2021 poster. | paper p.1; https://iclr.cc/virtual/2021/poster/3374 |
 | OpenReview id | `3UDSdyIcBDA` | The ICLR page links to https://openreview.net/forum?id=3UDSdyIcBDA |
-| Links | https://openreview.net/pdf?id=3UDSdyIcBDA , https://par.nsf.gov/biblio/10273075 , https://github.com/soundsinteresting/RMSprop | spec §1; the paper gives the GitHub link (paper p.8, Sec.5) |
+| Links | https://openreview.net/pdf?id=3UDSdyIcBDA , https://par.nsf.gov/biblio/10273075 , https://github.com/soundsinteresting/RMSprop | the paper gives the GitHub link (paper p.8, Sec.5) |
 | Code version analysed | Commit `d4eef8feb28afcbf79a8bb787834e08f04749e07`, dated 2021-01-25, message "updated parameter setting of toy model". The repository has no license file at this commit. | `git log` and file listing of `external/RMSprop-upstream` |
 | Funding | NSF grant CMMI-1727757 (M. Hong) | paper p.9, Sec.7 |
 
@@ -841,7 +841,7 @@ The upstream README and code fill in some of these. Some of what they say disagr
 | Data | finite sum of $n$ batch losses | CIFAR-10, 50,000 training images | Fashion-MNIST (Xiao et al., 2017). 50,000 training / 10,000 validation, stratified (DECISIONS.md D-006). |
 | Model | any $L$-smooth $f_j$ | ResNet-18 | small CNN, 105,866 parameters planned (PROJECT_PLAN.md P3) |
 | Optimizer | Alg. 1, β1 = 0 | Adam with β1 = 0, bias corrected (Section 3.5) | `torch.optim.RMSprop`, momentum 0: $v_0=0$, no bias correction, ε = 1e-8 outside the square root (`rmsprop.py:124-126`, `:317`, `:326-331`) |
-| β2 | satisfies (4) | 0.8, 0.9, 0.95, 0.99 | α = β2 ∈ {0.8, 0.9, 0.95, 0.99, 0.999} (spec §10, Stage C) |
+| β2 | satisfies (4) | 0.8, 0.9, 0.95, 0.99 | α = β2 ∈ {0.8, 0.9, 0.95, 0.99, 0.999} (our Stage C) |
 | Step size | $\eta_1/\sqrt t$ | decayed every epoch in the code (`cifar_resnet.py:96`) | mostly a constant $10^{-3}$. Stage F optionally tests an inverse-square-root schedule. |
 | Batch size → $n$ | any $n$ | 8, 16, 32 → 6250, 3125, 1563 | 32, 128 (and 8 as an extension) → 1563, 391 (6250) |
 | Length | $T\to\infty$ epochs | 100 epochs (156,300–625,000 steps) | 10 epochs (3,910 steps at bs 128; 15,630 at bs 32; 62,500 at bs 8) |

@@ -1,12 +1,12 @@
 # Plan — Investigating RMSprop Hyperparameter Convergence on Fashion-MNIST
 
 ## Context
-Two-student ML final project. Assignment option: apply a published algorithm or methodology to a new dataset. Paper: Shi, Li, Hong & Sun, *RMSprop Converges with Proper Hyper-Parameter*, ICLR 2021. The written requirements in `docs/requirements_spec.md` are the source of truth.
+Two-student ML final project. Assignment option: apply a published algorithm or methodology to a new dataset. Paper: Shi, Li, Hong & Sun, *RMSprop Converges with Proper Hyper-Parameter*, ICLR 2021.
 
 Three choices change the original requirements:
 - **Project root:** `~/Desktop/ML Final Project/`, an empty folder created for the project. Every script quotes paths because the name has spaces.
 - **Batch size 8:** an optional extension (X2 below). It uses the same data and epochs as the core runs.
-- **Main training runs on Google Colab** (later replaced by local training, D-022). This replaces the spec's "no Colab" rule, so the work splits into three parts:
+- **Main training runs on Google Colab** (later replaced by local training, D-022). This replaces the original "no Colab" plan, so the work splits into three parts:
   1. **Local:** build, test, smoke test, benchmark, pilot, and package a resumable Colab notebook.
   2. **Colab:** click "Run all", then download one results zip.
   3. **Local:** ingest and validate the results, then analysis, test evaluation, demo, report, slides, study guide, and independent verification.
@@ -104,9 +104,9 @@ Every run uses 50k train / 10k validation, the same CNN, 10 epochs, seeds {42, 1
 ## Phases (each ends with a PROGRESS.md update and a local git commit)
 0. **Scaffold:**
    - Folders, `git init`, and a `.gitignore` covering .venv, data, checkpoints (except the final model), `external/`, the paper PDFs and caches.
-   - `PROJECT_PLAN.md` (this plan plus acceptance criteria), `PROGRESS.md`, `DECISIONS.md`, `docs/requirements_spec.md`.
+   - `PROJECT_PLAN.md` (this plan plus acceptance criteria), `PROGRESS.md`, `DECISIONS.md`.
 1. **Research** (in parallel with the environment setup):
-   - `docs/paper_analysis.md`: covers everything in spec §6, citing pages and equations from the local PDF and supplementary.
+   - `docs/paper_analysis.md`: covers the paper's algorithms, theory, assumptions, experiments and limits, citing pages and equations from the local PDF and supplementary.
    - `docs/original_code_analysis.md`:
      - Maps the code to the paper.
      - Uses a fresh upstream clone in `external/`, pinned to `d4eef8f`.
@@ -115,7 +115,7 @@ Every run uses 50k train / 10k validation, the same CNN, 10 epochs, seeds {42, 1
 2. **Environment and data:** `.venv`, install and pin, MPS check, download the dataset, split and compute normalization stats, sample and class-distribution figures, the dataset section of the methodology, and data tests.
 3. **Model and optimizers:**
    - **CNN:** a test asserts exactly 105,866 parameters.
-   - **Optimizer factory:** options A–E from the spec.
+   - **Optimizer factory:** torch RMSprop, Adam, SGD, Adam with β1 = 0, and the manual RMSprop.
    - **`manual_rmsprop.py`:** has an optional bias-correction flag.
      - Tests check it against `torch.optim.RMSprop` over many steps, for several α including 0.999.
      - One test uses a large ε to prove ε is added outside the square root. Another checks that v starts at zero.
@@ -138,7 +138,7 @@ Every run uses 50k train / 10k validation, the same CNN, 10 epochs, seeds {42, 1
      - Has one cell per stage. Each writes to Drive and can be re-run after a disconnect.
      - Ends with a progress table and a results zip.
    - `scripts/make_colab_bundle.sh`, `docs/colab_guide.md` and `scripts/ingest_results.py`.
-   - An independent pre-flight review checks the code, configs and methodology against the spec before any Colab time is spent. Every finding is fixed.
+   - An independent pre-flight review checks the code, configs and methodology against the plan before any Colab time is spent. Every finding is fixed.
    - **Colab step:** upload the bundle to Drive, click "Run all", and download the results zip.
    - Meanwhile, the analysis, plotting and demo code is built on the pilot runs, plus skeletons for the report, slides and study guide.
 7. **Ingest:**
@@ -162,10 +162,10 @@ Every run uses 50k train / 10k validation, the same CNN, 10 epochs, seeds {42, 1
     - Both PDFs built with `scripts/build_docs.sh`, with no undefined references or citations.
 11. **Study guide:** `docs/study_guide.md` covers the concepts, a guide to each file and function, an explanation of every equation, and at least 30 Q&A. Some questions are about our own code and results.
 12. **Final verification:**
-    - An independent review checks every item in spec §19.
+    - An independent review checks the code, data, experiments, figures, claims and citations.
     - One completed config is rerun and compared with the recorded run.
     - A separate script recomputes summary values without using `src/analysis.py`.
-    - Then `docs/verification_report.md`, fixes, a final smoke run, a final commit, and the §21 status report.
+    - Then `docs/verification_report.md`, fixes, a final smoke run, a final commit, and a final status report.
 
 ## Verification
 - `.venv/bin/python -m pytest -q` passes. It covers data, model, optimizers, training, metrics and the demo's AppTest.
@@ -192,7 +192,7 @@ Every run uses 50k train / 10k validation, the same CNN, 10 epochs, seeds {42, 1
 | Phase | Accepted when |
 |---|---|
 | P0 Scaffold | All persistent files exist. The git repo has a first commit. |
-| P1 Research | `docs/paper_analysis.md` covers every topic in spec §6, with page citations, and separates proved from conjectured claims. `docs/original_code_analysis.md` maps code to paper with file:line at d4eef8f. Every `report/references.bib` entry is checked against a named source. |
+| P1 Research | `docs/paper_analysis.md` covers every planned topic, with page citations, and separates proved from conjectured claims. `docs/original_code_analysis.md` maps code to paper with file:line at d4eef8f. Every `report/references.bib` entry is checked against a named source. |
 | P2 Environment and data | `.venv` works and `requirements.txt` is pinned. The dataset is downloaded and checked. The split file is committed with its hash. The data tests pass. The sample and class-distribution figures exist. |
 | P3 Model and optimizers | The model and optimizer tests pass, including manual RMSprop ≡ torch RMSprop and bias-corrected ≡ Adam(β1=0). |
 | P4 Training and runner | The training and runner tests pass: exact resume equivalence, same-seed reproducibility, identical initial weights across optimizers, divergence handling. |
@@ -202,11 +202,11 @@ Every run uses 50k train / 10k validation, the same CNN, 10 epochs, seeds {42, 1
 | P8 Analysis | All tables and figures are regenerated from raw records. `results_analysis.md` answers RQ1–RQ5 and H1–H4. The selection was committed before the test evaluation. |
 | P9 Demo | The AppTest passes. The headless health check passes. The CLI fallback works offline. |
 | P10 Report and slides | Both PDFs compile with no undefined references or citations. Every number comes from the generated macros or tables. |
-| P11 Study guide | It covers all the spec §18 concepts and has at least 30 Q&A, including some about our own code and results. |
+| P11 Study guide | It covers all the key concepts and has at least 30 Q&A, including some about our own code and results. |
 | P12 Verification | `docs/verification_report.md` exists. All tests pass. The final smoke run passes. Every reviewer finding is resolved or documented. |
 
 ## Definition of done
-**Mandatory** (spec §20):
+**Mandatory:**
 - the paper and code are analysed;
 - the data pipeline works;
 - the CNN works;

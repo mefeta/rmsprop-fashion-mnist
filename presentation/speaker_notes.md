@@ -52,7 +52,7 @@ Each student speaks for about 5.5 minutes.
 > **Mustafa Efe Arslan:** Our project is about RMSprop, an optimizer for neural networks. We chose a paper from ICLR 2021. It studies one setting of RMSprop, called beta two. We applied its experiments to a new dataset, Fashion-MNIST. We will explain the idea, show our results, and give a short live demo.
 
 **Likely questions:**
-- *Which assignment option is this?* Apply a machine learning algorithm from a published paper to a new dataset [requirements_spec §1].
+- *Which assignment option is this?* Apply a machine learning algorithm from a published paper to a new dataset.
 
 ---
 

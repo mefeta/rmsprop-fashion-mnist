@@ -849,7 +849,7 @@ Even with a decaying rate, our runs would still not satisfy the theorems (zero i
 We list this gap as a limitation.
 
 #### A22. Why is your main optimizer torch RMSprop and not the paper code's Adam with β1 = 0?
-The project requirements ask for the primary experiments to use standard `torch.optim.RMSprop` with β2 mapped to `alpha` (`docs/requirements_spec.md` §9).
+Our plan uses standard `torch.optim.RMSprop` for the primary experiments, with β2 mapped to `alpha` (`docs/methodology.md` §5).
 This is the optimizer that PyTorch users get when they ask for "RMSprop", so the results are useful in practice.
 We did not ignore the paper's version: `adam_b1zero` is in Stage D and, in extension X1, at all five β2 values at batch size 128, paired seed by seed with the RMSprop runs.
 That comparison found nearly the same accuracy, but a consistently higher training loss for RMSprop (question C7).
@@ -935,7 +935,7 @@ In our experiments, no run diverged.
 
 #### B10. Why is there a `ManualRMSprop` if the experiments use `torch.optim.RMSprop`?
 `src/manual_rmsprop.py: ManualRMSprop` writes the RMSprop update in a few readable lines, so we can explain the algorithm without reading PyTorch's internal code.
-The project requirements ask for it (`docs/requirements_spec.md` §9, item E): a small, documented implementation, compared with `torch.optim.RMSprop` over several consecutive updates, with checks of the ε position and the zero start.
+Our plan asks for it: a small, documented implementation, compared with `torch.optim.RMSprop` over several consecutive updates, with checks of the ε position and the zero start.
 The tests also compare its bias-corrected version with `torch.optim.Adam(betas=(0, β2))`, so they confirm exactly what our two main optimizers compute (§3.7).
 It is registered as `manual_rmsprop` in `src/optimizers.py`, but no experiment uses it (methodology §5).
 It also rejects invalid settings, such as `alpha` ≥ 1.
@@ -1077,7 +1077,7 @@ Tick every item yourselves.
 - [ ] Every equation on the slides is in §4 of this guide, and you can explain each symbol.
 
 ### 7.3 Check the names and fill in the last placeholders
-- [ ] Your names, the course (Machine Learning CS436/536), the instructor (Adnan Siraj Rakin) and the date (5 December 2026) are correct in `README.md`, the report and the slides.
+- [ ] Your names, the course (Machine Learning CS436/536), the university (Binghamton University), the instructor (Adnan Siraj Rakin) and the date (5 December 2026) are correct in `README.md`, the report and the slides.
 - [ ] This guide: the "[Add your own reason here]" parts of A1 and A2, if you use them.
 
 ### 7.4 Be able to explain every decision in `DECISIONS.md`

@@ -1,6 +1,6 @@
 # Original code analysis: `soundsinteresting/RMSprop` at commit d4eef8f
 
-*Written on 2026-11-27 for spec §6 (Phase One). This file covers the upstream code and how it maps to the paper. The paper itself is analysed in `docs/paper_analysis.md`.*
+*Written on 2026-11-27. This file covers the upstream code and how it maps to the paper. The paper itself is analysed in `docs/paper_analysis.md`.*
 
 **Sources (all read-only):**
 - Upstream clone: `external/RMSprop-upstream/`, at commit `d4eef8feb28afcbf79a8bb787834e08f04749e07`.
@@ -492,7 +492,7 @@ L  = max(‖θ_S − θ_M‖, ‖θ_S − θ_E‖, ‖θ_M − θ_E‖)         
 
 ## 6. MATLAB and JS-GAN code (out of scope; brief)
 
-Spec §6 says not to spend time on these, so we only record facts that could matter for citations.
+They are outside the scope of this project, so we only record facts that could matter for citations.
 
 | File | What it does [code] | Paper item | Differences from the paper's text |
 |---|---|---|---|
@@ -728,7 +728,7 @@ Status values:
 | Augmentation | None | None | None (D-005) |
 | Model | torchvision ResNet-18 (v0.6.0), 1000-way head, 11,689,512 parameters | `CNNMnist`, 21,840 parameters, two dropout layers | `FashionCNN` (`src/model.py`), 105,866 parameters [run, by arithmetic], **no BatchNorm, no dropout** |
 | BatchNorm | 20 layers, **eval mode for the whole run** (§3.4) | None | **None**, so train/eval mode has no effect on our CNN |
-| Optimizers | Adam(β1 = 0, β2 ∈ {0.8, …, 0.99}); SGD with momentum 0 | Adam(β1 = 0, β2 ∈ {0.99, 0.8}) | **torch RMSprop** as primary, α ∈ {0.8, 0.9, 0.95, 0.99, 0.999}. Also Adam(0, β2) ("paper-style"), Adam(0.9, 0.999), SGD with momentum 0, and a manual RMSprop used only to check understanding (spec §9; `src/optimizers.py`) |
+| Optimizers | Adam(β1 = 0, β2 ∈ {0.8, …, 0.99}); SGD with momentum 0 | Adam(β1 = 0, β2 ∈ {0.99, 0.8}) | **torch RMSprop** as primary, α ∈ {0.8, 0.9, 0.95, 0.99, 0.999}. Also Adam(0, β2) ("paper-style"), Adam(0.9, 0.999), SGD with momentum 0, and a manual RMSprop used only to check understanding (`src/optimizers.py`) |
 | ε | 1e-8 | 1e-8 | 1e-8 (D-011) |
 | Learning rate | Starts at 1e-3, then 1e-3/√max(1, e) per epoch | Same | **Constant 1e-3** in Stages C and D. Stage E uses {1e-4, 1e-3, 1e-2}. The upstream per-epoch schedule (and a per-update one) appear **only in optional extension X4**. |
 | Epochs | 100 (300 for Supp. Figure A1) | 50 | 10 (X5: 40) |

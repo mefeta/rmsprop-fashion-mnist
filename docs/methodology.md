@@ -5,7 +5,6 @@ This protocol was written and committed to git **before any main experiment was 
 - **What it fixes:** the research questions, the design, the measurements, the stability indicators and their thresholds, the selection rules and the reporting rules.
 - **Changes after that commit** are allowed only with a dated entry in the change log at the end of this file.
 - **Related files:**
-  - `docs/requirements_spec.md`: the project requirements;
   - `DECISIONS.md`: every decision and its reason;
   - `docs/paper_analysis.md`: the paper.
 
@@ -219,7 +218,7 @@ Projected wall-clock time on MPS, using upper bounds of the run counts:
 | Core stages C + D + E | about 18 min |
 | All stages | about 49 min |
 
-That is well inside the spec's 90-minute budget for the main experiments, so no subset is needed (D-008). CPU with 4 threads would take about 91 min (core) and 245 min (all).
+That is well inside the planned 90-minute budget for the main experiments, so no subset is needed (D-008). CPU with 4 threads would take about 91 min (core) and 245 min (all).
 
 ## 12. Known limitations, stated in advance
 - **Scope:** one dataset, one small architecture, 3 seeds, 10 epochs, and a five-value β2 grid.
