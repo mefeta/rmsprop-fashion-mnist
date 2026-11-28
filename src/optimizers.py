@@ -4,8 +4,9 @@ Terminology: the paper's beta2 is called `alpha` in torch.optim.RMSprop.
 
   rmsprop         torch.optim.RMSprop(alpha=beta2, momentum=0, centered=False, weight_decay=0, eps=1e-8)
   adam            torch.optim.Adam(betas=(0.9, 0.999), weight_decay=0, eps=1e-8): standard baseline
-  adam_b1zero     torch.optim.Adam(betas=(0, beta2)): "paper-style" Adam without first-moment
-                  momentum, as in the original code. It equals RMSprop plus bias correction.
+  adam_b1zero     torch.optim.Adam(betas=(0, beta2)): "paper-code style" Adam without first-moment
+                  momentum, as in the original code. It equals RMSprop with zero-initialized v plus bias
+                  correction, i.e. the paper's Algorithm 2 (supplementary p. 15), not Algorithm 1.
   sgd             torch.optim.SGD(momentum=0, weight_decay=0): plain mini-batch SGD
   manual_rmsprop  src/manual_rmsprop.py, the educational re-implementation
 """
@@ -53,8 +54,11 @@ def learning_rate(schedule: str, base_lr: float, epoch: int, step: int) -> float
                               d4eef8f): after epoch e it sets lr = base_lr / sqrt(1 + e), so
                               epoch e trains with base_lr / sqrt(max(1, e)), and epochs 0 and 1
                               both use base_lr.
-      iter_invsqrt            the schedule in the paper's theorems: eta_t = eta_1 / sqrt(t), where
-                              t counts optimizer updates.
+      iter_invsqrt            a per-update reading of eta_t = eta_1 / sqrt(t), where t counts optimizer
+                              updates. The paper uses this form only for full-batch RMSprop (Theorems 4.1
+                              and 4.2, n = 1). Its mini-batch algorithms use eta_{k*n}, which is constant
+                              within each epoch k: the same per-epoch 1/sqrt(k) shape as
+                              upstream_epoch_invsqrt, apart from a constant factor and a one-epoch shift.
     """
     if schedule == "constant":
         return base_lr

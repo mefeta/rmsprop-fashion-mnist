@@ -1,8 +1,11 @@
 stage: X4_schedules
 description: >
   Extension X4, priority 4 (Stage F): learning-rate schedules at batch size 128, base learning rate 1e-3.
-  upstream_epoch_invsqrt = the per-epoch schedule the original code actually uses;
-  iter_invsqrt = the per-update schedule of the paper's theorems. The constant runs are reused.
+  upstream_epoch_invsqrt = the per-epoch schedule the original code actually uses. It has the per-epoch
+  1/sqrt(k) shape of the paper's Algorithm 1 step size eta_{k*n}, delayed by one epoch.
+  iter_invsqrt = a per-update reading of eta_1/sqrt(t) with eta_1 = 1e-3. The paper uses this form only for the
+  full-batch theorems. Its average step is 18-32x smaller, so its effect is mainly a step-size scale effect
+  (DECISIONS.md D-023). The constant runs are reused.
   Paper-style Adam with the upstream schedule is the closest match to the original code's optimizer setup.
   This alone does not reproduce the theoretical setting.
 base:

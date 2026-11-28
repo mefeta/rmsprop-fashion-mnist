@@ -36,7 +36,7 @@ AXIS = "#c3c2b7"
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 OPTIMIZER_COLORS = {"rmsprop": SERIES[0], "adam_b1zero": SERIES[1], "adam": SERIES[2], "sgd": SERIES[3],
                     "rmsprop_best": SERIES[4]}
-OPTIMIZER_LABELS = {"rmsprop": "RMSprop (torch)", "adam_b1zero": "Adam, β1 = 0 (paper-style)",
+OPTIMIZER_LABELS = {"rmsprop": "RMSprop (torch)", "adam_b1zero": "Adam, β1 = 0 (paper-code style)",
                     "adam": "Adam (0.9, 0.999)", "sgd": "SGD (no momentum)"}
 # Ordinal ramp for the ordered beta2 values (validated with --ordinal against white).
 BETA2_COLORS = {0.8: "#86b6ef", 0.9: "#5598e7", 0.95: "#2a78d6", 0.99: "#1c5cab", 0.999: "#0d366b"}

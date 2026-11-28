@@ -90,7 +90,7 @@ Every optimizer sees the same initial weights for the same seed. A hash of the i
 | Name | Implementation |
 |---|---|
 | `rmsprop` | `torch.optim.RMSprop(lr, alpha=β2, eps=1e-8, momentum=0, centered=False, weight_decay=0)` |
-| `adam_b1zero` | `torch.optim.Adam(lr, betas=(0, β2), eps=1e-8, weight_decay=0)`. This is the paper-code style: RMSprop + bias correction. |
+| `adam_b1zero` | `torch.optim.Adam(lr, betas=(0, β2), eps=1e-8, weight_decay=0)`. This is the paper-code style: RMSprop with zero-initialized v plus bias correction, i.e. the paper's Algorithm 2 (supp. p. 15). It is not Algorithm 1, which uses a special initialization. Equivalently, it is torch RMSprop whose learning rate and ε are multiplied by √(1−β2^t). |
 | `adam` | `torch.optim.Adam(lr, betas=(0.9, 0.999), eps=1e-8, weight_decay=0)` |
 | `sgd` | `torch.optim.SGD(lr, momentum=0, weight_decay=0)` |
 | `manual_rmsprop` | Educational re-implementation. Tests verify it equals `rmsprop` (and, with bias correction, equals `adam_b1zero`). It is not used in the experiments. |
@@ -98,7 +98,9 @@ Every optimizer sees the same initial weights for the same seed. A hash of the i
 Learning-rate schedules (`src/optimizers.py`):
 - **constant** (default).
 - **upstream_epoch_invsqrt:** the schedule the original code actually uses (verified at commit d4eef8f). Epoch e, counting from 0, uses lr/√max(1, e).
-- **iter_invsqrt:** the theorems' η_t = η1/√t, where t counts updates.
+- **iter_invsqrt:** a per-update reading of η_t = η1/√t with η1 = 1e-3, where t counts updates.
+  - The paper uses this form only for the full-batch Theorems 4.1 and 4.2.
+  - Its mini-batch Algorithms 1 and 2 use η_{k·n}, which is constant within epoch k. That is the per-epoch 1/√k shape of the upstream schedule, apart from a constant factor and a one-epoch shift.
 
 ## 6. Training protocol
 | Setting | Value |
@@ -228,3 +230,7 @@ That is well inside the spec's 90-minute budget for the main experiments, so no 
 
 ## Change log
 - 2026-11-27: first version, committed before any main run. The 90% threshold was added after the pilot, before this commit.
+- 2026-11-27, before any X4 run (source: `docs/original_code_analysis.md` §10, N1–N4):
+  - **Corrected:** the description of `iter_invsqrt` is not "the theorems' schedule" but a per-update reading of η1/√t. The run plan is unchanged.
+  - **Pre-declared:** because its average step size is 18–32× smaller than the other schedules, X4's per-update arm will be reported as mainly a step-size scale effect (DECISIONS.md D-023).
+  - **Clarified:** `adam_b1zero` corresponds to the paper's Algorithm 2.

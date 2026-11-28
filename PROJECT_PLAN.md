@@ -19,7 +19,7 @@ Three choices change the original requirements:
   - Experiments use only MNIST and CIFAR-10, plus a GAN on CIFAR-10. Fashion-MNIST is not among them.
   - Table 2: Adam with ResNet-18 on CIFAR-10, β2 ∈ {0.8, 0.9, 0.95, 0.99}, batch sizes {8, 16, 32}, 100 epochs.
   - The transition point moves toward 1 as batch size shrinks: bs 8 in [0.95, 0.99], bs 16 in [0.9, 0.95], bs 32 in [0.8, 0.9]. The paper misprints the bs 32 case as "16".
-  - Theory: η_t = η₁/√t per iteration. The worst-case condition is 1−β2 ≤ O(n^-3.5), where n is the number of mini-batches per epoch.
+  - Theory: η_t = η₁/√t, where t counts updates, but only for the full-batch theorems. The mini-batch Algorithms 1 and 2 use η_{k·n}, which is constant within each epoch (corrected after the code analysis, see D-023). The worst-case condition is 1−β2 ≤ O(n^-3.5), where n is the number of mini-batches per epoch.
 - **Upstream code:** `soundsinteresting/RMSprop` at commit `d4eef8f` (2021-01-25).
   - It has **no license**, so we write our own implementation and copy no upstream code.
   - `~/RMSprop` is an existing local clone at this same commit. It is left unchanged.

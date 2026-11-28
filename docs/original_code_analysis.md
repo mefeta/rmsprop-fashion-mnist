@@ -259,7 +259,7 @@ What the table shows:
 - `check_interval = 1000`, and a check runs when `i % 1000 == 999`, that is, at every 1000th mini-batch *within* an epoch.
 - `running_loss` is reset at the start of each epoch (line 63) and after each check (line 93).
 - At each check, the code records three things:
-  - the mean of the mini-batch losses since the last reset, divided by 1000 (line 85);
+  - the sum of the 1,000 mini-batch losses since the last reset, divided by 1000, which is their mean (line 85). This is a running average taken while the weights change, not a full-dataset loss;
   - the accuracy on **all 50,000 training images** (`train_accuracy`, lines 86 and 127–137);
   - the accuracy on **all 10,000 test images** (`test_accuracy`, lines 88 and 139–149).
 - Both accuracies are computed under `torch.no_grad()` with the network still in eval mode (§3.4). Each value is appended as one line to its text file (lines 90–92).
@@ -557,7 +557,7 @@ for t = 1, 2, …   (t counts every update since the start; adam.py:414)
 Mini-batches: DataLoader(shuffle=True), which draws a new sample-level permutation each epoch (cifar_resnet.py:168–169)
 ```
 
-- **m_t = g_t is exact, not approximate.** In float32, for both PyTorch code paths (single-tensor and `foreach`), `exp_avg` equalled the gradient bit for bit at every step [run]. On CUDA, PyTorch uses the `foreach` path by default (`optimizer.py:170–195`; `adam.py:704–798`), which implements the same equations.
+- **m_t = g_t is exact, not approximate.** In float32, for both PyTorch code paths (single-tensor and `foreach`), `exp_avg` equalled the gradient bit for bit at every step [run]. On CUDA, PyTorch uses the `foreach` path by default: the choice is made at `adam.py:938` through `optimizer.py:170–195`, and `cuda` is a foreach-capable device (`torch/utils/_foreach_utils.py:8–10`). That path (`adam.py:704–798`) implements the same equations.
 - **(b) is Algorithm 2 with β1 = 0, except for three things:**
   1. the learning-rate schedule;
   2. the exponent convention (t vs nk + i);
@@ -643,7 +643,7 @@ At the first update, both (b) and (c) have v_1 = (1−β2)·g_1², because v_0 =
   Δθ_1 = −η·g_1 / ( |g_1| + ε )  ≈  −η · sign(g_1),   when ε ≪ |g_1|
   ```
 
-- **(a) Algorithm 1 as typeset**, assuming every |∇f_j(x₀)| equals the same |g|: v_{1,0} = β2·g²/(1−β2) + (1−β2)·g², so
+- **(a) Algorithm 1 as typeset**, assuming every |∇f_j(x₀)| equals the same |g|. Here η_n = η₁/√n is the step size of the first epoch (k = 1). Then v_{1,0} = β2·g²/(1−β2) + (1−β2)·g², so
 
   ```
   Δ = −η_n · sign(g) / √( β2/(1−β2) + 1 − β2 )  ≈  −η_n · √((1−β2)/β2) · sign(g)   for β2 near 1
@@ -675,7 +675,7 @@ How to read the table:
 2. **How long the transient lasts.** The ratio is still about 1.26 after 1/(1−β2) steps, because β2^{1/(1−β2)} ≈ e⁻¹. It falls within 10% of 1 only after about 1.75/(1−β2) steps. Exactly, torch RMSprop's ratio reaches ≤ 1.1 after 8, 17, 35, 175 and 1,751 steps for β2 = 0.8, 0.9, 0.95, 0.99 and 0.999 [run].
 3. **In our epochs**, at batch size 128 (391 steps per epoch) and 32 (1,563), β2 = 0.999 keeps the ratio above 1.1 for about 4.5 epochs at bs 128 and 1.1 epochs at bs 32. For β2 ≤ 0.99 it lasts at most 0.45 epochs [run].
 4. **Algorithm 1 as typeset does the opposite of torch RMSprop.** Its first steps are *smaller* than η. Neither torch optimizer implements it.
-5. **When ε matters.** ε affects the first step only when |g| is comparable to ε/√(1−β2). For β2 = 0.999 that is about 3.2e-7, far below typical gradient magnitudes. It still matters for weights whose gradient is exactly 0: they do not move in any variant.
+5. **When ε matters.** At the first step, ε is negligible for torch RMSprop when |g| ≫ ε/√(1−β2), which is about 3.2e-7 for β2 = 0.999 and ε = 1e-8. For Adam(β1 = 0) it is negligible when |g| ≫ ε. ε also guarantees that a weight whose gradients have so far all been exactly 0 gets a zero update instead of 0/0.
 
 ---
 
