@@ -1,0 +1,101 @@
+true,predicted,count,fraction_of_true_class
+T-shirt/top,T-shirt/top,885,0.885
+T-shirt/top,Trouser,0,0.0
+T-shirt/top,Pullover,13,0.013
+T-shirt/top,Dress,18,0.018
+T-shirt/top,Coat,2,0.002
+T-shirt/top,Sandal,3,0.003
+T-shirt/top,Shirt,75,0.075
+T-shirt/top,Sneaker,0,0.0
+T-shirt/top,Bag,4,0.004
+T-shirt/top,Ankle boot,0,0.0
+Trouser,T-shirt/top,0,0.0
+Trouser,Trouser,980,0.98
+Trouser,Pullover,0,0.0
+Trouser,Dress,13,0.013
+Trouser,Coat,3,0.003
+Trouser,Sandal,0,0.0
+Trouser,Shirt,4,0.004
+Trouser,Sneaker,0,0.0
+Trouser,Bag,0,0.0
+Trouser,Ankle boot,0,0.0
+Pullover,T-shirt/top,22,0.022
+Pullover,Trouser,1,0.001
+Pullover,Pullover,843,0.843
+Pullover,Dress,11,0.011
+Pullover,Coat,54,0.054
+Pullover,Sandal,0,0.0
+Pullover,Shirt,69,0.069
+Pullover,Sneaker,0,0.0
+Pullover,Bag,0,0.0
+Pullover,Ankle boot,0,0.0
+Dress,T-shirt/top,19,0.019
+Dress,Trouser,3,0.003
+Dress,Pullover,7,0.007
+Dress,Dress,924,0.924
+Dress,Coat,28,0.028
+Dress,Sandal,0,0.0
+Dress,Shirt,19,0.019
+Dress,Sneaker,0,0.0
+Dress,Bag,0,0.0
+Dress,Ankle boot,0,0.0
+Coat,T-shirt/top,1,0.001
+Coat,Trouser,0,0.0
+Coat,Pullover,49,0.049
+Coat,Dress,24,0.024
+Coat,Coat,867,0.867
+Coat,Sandal,0,0.0
+Coat,Shirt,59,0.059
+Coat,Sneaker,0,0.0
+Coat,Bag,0,0.0
+Coat,Ankle boot,0,0.0
+Sandal,T-shirt/top,0,0.0
+Sandal,Trouser,0,0.0
+Sandal,Pullover,0,0.0
+Sandal,Dress,0,0.0
+Sandal,Coat,0,0.0
+Sandal,Sandal,980,0.98
+Sandal,Shirt,0,0.0
+Sandal,Sneaker,17,0.017
+Sandal,Bag,0,0.0
+Sandal,Ankle boot,3,0.003
+Shirt,T-shirt/top,117,0.117
+Shirt,Trouser,1,0.001
+Shirt,Pullover,35,0.035
+Shirt,Dress,24,0.024
+Shirt,Coat,72,0.072
+Shirt,Sandal,0,0.0
+Shirt,Shirt,747,0.747
+Shirt,Sneaker,0,0.0
+Shirt,Bag,4,0.004
+Shirt,Ankle boot,0,0.0
+Sneaker,T-shirt/top,0,0.0
+Sneaker,Trouser,0,0.0
+Sneaker,Pullover,0,0.0
+Sneaker,Dress,0,0.0
+Sneaker,Coat,0,0.0
+Sneaker,Sandal,7,0.007
+Sneaker,Shirt,0,0.0
+Sneaker,Sneaker,977,0.977
+Sneaker,Bag,1,0.001
+Sneaker,Ankle boot,15,0.015
+Bag,T-shirt/top,5,0.005
+Bag,Trouser,1,0.001
+Bag,Pullover,2,0.002
+Bag,Dress,4,0.004
+Bag,Coat,3,0.003
+Bag,Sandal,4,0.004
+Bag,Shirt,13,0.013
+Bag,Sneaker,2,0.002
+Bag,Bag,966,0.966
+Bag,Ankle boot,0,0.0
+Ankle boot,T-shirt/top,0,0.0
+Ankle boot,Trouser,0,0.0
+Ankle boot,Pullover,0,0.0
+Ankle boot,Dress,0,0.0
+Ankle boot,Coat,0,0.0
+Ankle boot,Sandal,6,0.006
+Ankle boot,Shirt,1,0.001
+Ankle boot,Sneaker,36,0.036
+Ankle boot,Bag,0,0.0
+Ankle boot,Ankle boot,957,0.957

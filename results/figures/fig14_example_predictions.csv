@@ -1,0 +1,17 @@
+row,test_index,true,predicted,probability
+correct,8502,Sneaker,Sneaker,0.9692726731300354
+correct,747,Sneaker,Sneaker,0.9302548170089722
+correct,167,Sneaker,Sneaker,0.9924088716506958
+correct,5138,Coat,Coat,0.9891343712806702
+correct,3078,Sandal,Sandal,0.9999978542327881
+correct,2688,Dress,Dress,0.9100276827812195
+correct,406,Shirt,Shirt,0.8422691226005554
+correct,6397,Sneaker,Sneaker,0.9999829530715942
+incorrect,5248,Shirt,Dress,0.8104498386383057
+incorrect,5853,Pullover,Shirt,0.7228162288665771
+incorrect,9171,Pullover,Coat,0.7886806130409241
+incorrect,6377,Dress,Coat,0.630740761756897
+incorrect,8031,T-shirt/top,Shirt,0.8744280934333801
+incorrect,2842,Shirt,Coat,0.8854855298995972
+incorrect,5082,Sandal,Ankle boot,0.7587177753448486
+incorrect,7002,Dress,Coat,0.731168806552887

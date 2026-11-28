@@ -1,0 +1,32 @@
+{
+  "run_id": "rmsprop_b2-0.99_bs32_lr0.001_const_e10_s42-37f24cb9",
+  "config_key": "rmsprop b2=0.99 bs=32 lr=0.001 constant e=10",
+  "best_epoch": 7,
+  "val_acc": 0.9217,
+  "test_acc": 0.9126,
+  "class_names": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "normalization": {
+    "mean": 0.2864430717286915,
+    "std": 0.35337298868256833,
+    "computed_on": "training split only (50,000 images); pixels scaled to [0, 1]; population std"
+  },
+  "split_id": "fmnist-50k10k-seed0-0ed7f23a",
+  "optimizer": "rmsprop",
+  "beta2": 0.99,
+  "batch_size": 32,
+  "lr": 0.001,
+  "seed": 42,
+  "created": "2026-11-28T05:54:56+00:00",
+  "note": "Best-validation checkpoint of seed 42 of the configuration chosen by rule D-012 (c, d)."
+}

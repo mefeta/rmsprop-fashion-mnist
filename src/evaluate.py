@@ -78,7 +78,12 @@ def confusion_matrix(preds: np.ndarray, labels: np.ndarray, num_classes: int = l
 def evaluate_groups(selection: dict, x: torch.Tensor, y: torch.Tensor, runs_root: Path, device: torch.device):
     """Evaluate every run of every group; returns (per-run rows, per-group rows, logits of the demo run)."""
     run_rows, group_rows, demo_logits = [], [], None
+    seen: dict[tuple, dict] = {}
     for group in selection["evaluate"]:
+        key = tuple(sorted(group["run_ids"]))
+        if key in seen:  # e.g. a tuned learning rate equal to the fixed one: same runs, report them once
+            seen[key]["label"] += f" (= {group['label']})"
+            continue
         accs, losses = [], []
         for run_id in group["run_ids"]:
             model, state = load_checkpoint(runs_root / "checkpoints" / run_id / "best.pt", device)
@@ -97,6 +102,7 @@ def evaluate_groups(selection: dict, x: torch.Tensor, y: torch.Tensor, runs_root
                            "test_acc_mean": float(np.mean(accs)),
                            "test_acc_sd": float(np.std(accs, ddof=1)) if len(accs) > 1 else None,
                            "test_loss_mean": float(np.mean(losses))})
+        seen[key] = group_rows[-1]
     return run_rows, group_rows, demo_logits
 
 
