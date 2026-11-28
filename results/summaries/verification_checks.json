@@ -3,17 +3,17 @@
     {
       "check": "summaries match metrics.csv",
       "ok": true,
-      "detail": "57 completed runs consistent"
+      "detail": "111 completed runs consistent"
     },
     {
       "check": "table cells recomputed independently",
       "ok": true,
-      "detail": "10 cells compared"
+      "detail": "15 cells compared"
     },
     {
       "check": "heatmap data matches the raw records",
       "ok": true,
-      "detail": "10 cells compared"
+      "detail": "15 cells compared"
     },
     {
       "check": "same seed -> identical initial weights",
@@ -28,7 +28,7 @@
       "check": "one device type for all runs",
       "ok": true,
       "detail": {
-        "mps": 58
+        "mps": 111
       }
     }
   ],

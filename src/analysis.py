@@ -389,6 +389,80 @@ def make_tables(df: pd.DataFrame, keys: KeyNumbers) -> dict[str, pd.DataFrame]:
         write_table(t4, "table_rmsprop_vs_adam_b1zero", "Paired differences RMSprop − Adam(β1 = 0) at batch size 128, "
                     "lr 1e-3 (matched seeds: same initial weights and batch order).")
 
+    # T6: tuned learning rate (X3): same tuning budget for every optimizer (rule D-012 b)
+    selections_path = EXPERIMENTS_DIR / "selections.json"
+    tuned_rows = []
+    if selections_path.exists():
+        names = {"rmsprop": "RMSprop β2=0.99", "adam": "Adam (0.9, 0.999)", "sgd": "SGD (momentum 0)",
+                 "adam_b1zero": "Adam β1=0, β2=0.99"}
+        for name, sel in read_json(selections_path).items():
+            if not name.startswith("tuned_lr:"):
+                continue
+            arm = sel["arm"]
+            cond = {k: v for k, v in arm.items() if k in ("optimizer", "beta2", "momentum") and
+                    not (arm["optimizer"] == "adam" and k == "beta2")}
+            base = dict(schedule="constant", epochs=10, batch_size=128, train_subset=None, **cond)
+            fixed = pick(df, lr=0.001, **base)
+            tuned = pick(df, lr=sel["selected"], **base)
+            grid = ", ".join(f"{lr}: {pct(v['best_val_acc'])}" for lr, v in sel["per_lr"].items() if v)
+            f_acc, t_acc = fixed[fixed["status"] == "completed"]["best_val_acc"], tuned[tuned["status"] == "completed"]["best_val_acc"]
+            tuned_rows.append({"optimizer": names[arm["optimizer"]], "seed-42 grid (best val acc %)": grid,
+                               "chosen lr": f"{sel['selected']:g}",
+                               "fixed lr 1e-3 (%)": pct(f_acc.mean(), sd(f_acc.tolist())),
+                               "tuned lr (%)": pct(t_acc.mean(), sd(t_acc.tolist())),
+                               "chosen lr at grid edge": "yes" if sel["selected"] in (min(sel["lr_tried"]), max(sel["lr_tried"])) else "no"})
+            tag = arm["optimizer"].replace("_", "")
+            keys.add(f"X3-{tag}-lr", f"{sel['selected']:g}")
+            keys.add(f"X3-{tag}-tuned", pct(t_acc.mean(), sd(t_acc.tolist())))
+            keys.add(f"X3-{tag}-fixed", pct(f_acc.mean(), sd(f_acc.tolist())))
+    if tuned_rows:
+        t6 = pd.DataFrame(tuned_rows)
+        tables["tuned_lr"] = t6
+        write_table(t6, "table_tuned_lr", "Same learning-rate tuning budget for every optimizer (extension X3, "
+                    "batch size 128): grid with seed 42, then 3 seeds at the chosen rate.")
+
+    # T7: learning-rate schedules (X4)
+    sched = pick(df, epochs=10, batch_size=128, lr=0.001, train_subset=None, beta2=[0.9, 0.99],
+                 optimizer=["rmsprop", "adam_b1zero"])
+    agg7 = aggregate(sched, ["optimizer", "beta2", "schedule"], ACC_METRICS)
+    agg7 = agg7[agg7.apply(lambda r: r["optimizer"] == "rmsprop" or r["schedule"] != "iter_invsqrt", axis=1)]
+    if len(agg7["schedule"].unique()) > 1:
+        labels = {"constant": "constant", "upstream_epoch_invsqrt": "per-epoch 1/√e (original code)",
+                  "iter_invsqrt": "per-update 1/√t"}
+        t7 = pd.DataFrame({
+            "optimizer": ["RMSprop" if o == "rmsprop" else "Adam β1=0" for o in agg7["optimizer"]],
+            "β2": agg7["beta2"].map(lambda v: f"{v:g}"), "schedule": agg7["schedule"].map(labels),
+            "best val acc (%)": [pct(m, s) for m, s in zip(agg7["best_val_acc_mean"], agg7["best_val_acc_sd"])],
+            "final train loss": [num(m, s) for m, s in zip(agg7["final_train_loss_mean"], agg7["final_train_loss_sd"])],
+            "max loss spike": [num(m, s, 2) for m, s in zip(agg7["max_loss_spike_ratio_mean"], agg7["max_loss_spike_ratio_sd"])],
+            "notes": [status_note(r) for _, r in agg7.iterrows()]})
+        tables["schedules"] = t7
+        write_table(t7, "table_schedules", "Learning-rate schedules at batch size 128, base lr 1e-3, 10 epochs "
+                    "(extension X4). The per-update schedule has an 18-32x smaller average step (D-023).")
+        for _, r in agg7.iterrows():
+            keys.add(f"X4-{r['optimizer'].replace('_', '')}-b{r['beta2']:g}-{r['schedule'].replace('_', '')}",
+                     pct(r["best_val_acc_mean"], r["best_val_acc_sd"]))
+
+    # T8: equal numbers of updates by longer training (X5)
+    long = pick(df, optimizer="rmsprop", schedule="constant", lr=0.001, beta2=[0.9, 0.99], train_subset=None)
+    long = long[((long["batch_size"] == 128) & long["epochs"].isin([10, 40])) |
+                ((long["batch_size"] == 32) & (long["epochs"] == 10))]
+    agg8 = aggregate(long, ["beta2", "batch_size", "epochs"], ACC_METRICS)
+    if (agg8["epochs"] == 40).any():
+        t8 = pd.DataFrame({
+            "β2": agg8["beta2"].map(lambda v: f"{v:g}"), "batch size": agg8["batch_size"].astype(int),
+            "epochs": agg8["epochs"].astype(int), "updates": [f"{int(s):,}" for s in agg8["steps_mean"]],
+            "best val acc (%)": [pct(m, s) for m, s in zip(agg8["best_val_acc_mean"], agg8["best_val_acc_sd"])],
+            "final val acc (%)": [pct(m, s) for m, s in zip(agg8["final_val_acc_mean"], agg8["final_val_acc_sd"])],
+            "final train loss": [num(m, s) for m, s in zip(agg8["final_train_loss_mean"], agg8["final_train_loss_sd"])],
+            "notes": [status_note(r) for _, r in agg8.iterrows()]})
+        tables["matched_updates"] = t8
+        write_table(t8, "table_matched_updates", "Equal numbers of updates (extension X5): batch size 128 for 40 epochs "
+                    "vs batch size 32 for 10 epochs (RMSprop, lr 1e-3).")
+        for _, r in agg8.iterrows():
+            keys.add(f"X5-b{r['beta2']:g}-bs{int(r['batch_size'])}-e{int(r['epochs'])}",
+                     pct(r["best_val_acc_mean"], r["best_val_acc_sd"]))
+
     # T5: equal numbers of updates (milestones) across batch sizes
     rows = []
     for (bs, beta2), group in rmsprop_bs_grid(df).groupby(["batch_size", "beta2"]):

@@ -1,0 +1,258 @@
+{
+  "rule": "highest mean best-epoch validation accuracy over 3 completed seeds among 10-epoch configurations; tie -> lower SD (DECISIONS.md D-012 c); demo model = seed 42 best-validation checkpoint (D-012 d)",
+  "created": "2026-11-28T05:54:34+00:00",
+  "selected": {
+    "config_key": "rmsprop b2=0.99 bs=32 lr=0.001 constant e=10",
+    "best_val_acc_mean": 0.9186333333333333,
+    "best_val_acc_sd": 0.00338575447032609,
+    "run_ids": [
+      "rmsprop_b2-0.99_bs32_lr0.001_const_e10_s123-f677d063",
+      "rmsprop_b2-0.99_bs32_lr0.001_const_e10_s2026-bba7c9d2",
+      "rmsprop_b2-0.99_bs32_lr0.001_const_e10_s42-37f24cb9"
+    ],
+    "per_seed": "123:0.9192 2026:0.915 42:0.9217"
+  },
+  "demo_run_id": "rmsprop_b2-0.99_bs32_lr0.001_const_e10_s42-37f24cb9",
+  "candidates": [
+    {
+      "config_key": "rmsprop b2=0.99 bs=32 lr=0.001 constant e=10",
+      "mean": 0.9186333333333333,
+      "sd": 0.00338575447032609
+    },
+    {
+      "config_key": "rmsprop b2=0.95 bs=32 lr=0.001 constant e=10",
+      "mean": 0.9184666666666667,
+      "sd": 0.0025106440076867547
+    },
+    {
+      "config_key": "rmsprop b2=0.99 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9166333333333333,
+      "sd": 0.0020428737928059465
+    },
+    {
+      "config_key": "adam_b1zero b2=0.9 bs=128 lr=0.001 upstream_epoch_invsqrt e=10",
+      "mean": 0.9164333333333333,
+      "sd": 0.001715614564327734
+    },
+    {
+      "config_key": "rmsprop b2=0.999 bs=32 lr=0.001 constant e=10",
+      "mean": 0.9163,
+      "sd": 0.00039999999999995595
+    },
+    {
+      "config_key": "rmsprop b2=0.95 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9163,
+      "sd": 0.002722131517763234
+    },
+    {
+      "config_key": "adam_b1zero b2=0.99 bs=128 lr=0.001 upstream_epoch_invsqrt e=10",
+      "mean": 0.9161999999999999,
+      "sd": 0.0016462077633154436
+    },
+    {
+      "config_key": "adam_b1zero b2=0.99 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9161333333333334,
+      "sd": 0.0015307950004273614
+    },
+    {
+      "config_key": "rmsprop b2=0.99 bs=128 lr=0.001 upstream_epoch_invsqrt e=10",
+      "mean": 0.9160666666666667,
+      "sd": 0.0015275252316519481
+    },
+    {
+      "config_key": "rmsprop b2=0.9 bs=128 lr=0.001 upstream_epoch_invsqrt e=10",
+      "mean": 0.9159666666666667,
+      "sd": 0.0018717193521822185
+    },
+    {
+      "config_key": "adam_b1zero b2=0.9 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9158666666666666,
+      "sd": 0.002466441431158107
+    },
+    {
+      "config_key": "rmsprop b2=0.9 bs=32 lr=0.001 constant e=10",
+      "mean": 0.9156333333333334,
+      "sd": 0.0021962088546705356
+    },
+    {
+      "config_key": "adam_b1zero b2=0.95 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9155333333333333,
+      "sd": 0.003837099599089608
+    },
+    {
+      "config_key": "rmsprop b2=0.8 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9155000000000001,
+      "sd": 0.004517742799230571
+    },
+    {
+      "config_key": "adam_b1zero b2=0.8 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9149666666666668,
+      "sd": 0.0031501322723551098
+    },
+    {
+      "config_key": "adam b1=0.9,b2=0.999 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9148666666666667,
+      "sd": 0.0015695009822658027
+    },
+    {
+      "config_key": "rmsprop b2=0.9 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9145,
+      "sd": 0.002007485989988443
+    },
+    {
+      "config_key": "adam_b1zero b2=0.999 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9142333333333333,
+      "sd": 0.0038109491381194674
+    },
+    {
+      "config_key": "rmsprop b2=0.99 bs=8 lr=0.001 constant e=10",
+      "mean": 0.9134666666666668,
+      "sd": 0.0002516611478423306
+    },
+    {
+      "config_key": "rmsprop b2=0.8 bs=32 lr=0.001 constant e=10",
+      "mean": 0.9110999999999999,
+      "sd": 0.002426932219902283
+    },
+    {
+      "config_key": "rmsprop b2=0.999 bs=8 lr=0.001 constant e=10",
+      "mean": 0.9108,
+      "sd": 0.0032695565448543594
+    },
+    {
+      "config_key": "sgd m=0 bs=128 lr=0.1 constant e=10",
+      "mean": 0.9093666666666667,
+      "sd": 0.004908496035786694
+    },
+    {
+      "config_key": "rmsprop b2=0.999 bs=128 lr=0.001 constant e=10",
+      "mean": 0.9092666666666668,
+      "sd": 0.002914332399252596
+    },
+    {
+      "config_key": "rmsprop b2=0.95 bs=8 lr=0.001 constant e=10",
+      "mean": 0.9048666666666666,
+      "sd": 0.0026350205565296046
+    },
+    {
+      "config_key": "rmsprop b2=0.9 bs=128 lr=0.01 constant e=10",
+      "mean": 0.8976666666666667,
+      "sd": 0.002494660965608977
+    },
+    {
+      "config_key": "rmsprop b2=0.99 bs=128 lr=0.01 constant e=10",
+      "mean": 0.8957,
+      "sd": 0.0046572524088779954
+    },
+    {
+      "config_key": "rmsprop b2=0.9 bs=8 lr=0.001 constant e=10",
+      "mean": 0.8936666666666667,
+      "sd": 0.005052062285179522
+    },
+    {
+      "config_key": "rmsprop b2=0.8 bs=8 lr=0.001 constant e=10",
+      "mean": 0.8837666666666667,
+      "sd": 0.003547299442298742
+    },
+    {
+      "config_key": "rmsprop b2=0.99 bs=128 lr=0.0001 constant e=10",
+      "mean": 0.8761000000000001,
+      "sd": 0.003988734135035849
+    },
+    {
+      "config_key": "rmsprop b2=0.9 bs=128 lr=0.0001 constant e=10",
+      "mean": 0.8739333333333333,
+      "sd": 0.004933896364267611
+    },
+    {
+      "config_key": "rmsprop b2=0.99 bs=128 lr=0.001 iter_invsqrt e=10",
+      "mean": 0.8503333333333334,
+      "sd": 0.0015307950004272975
+    },
+    {
+      "config_key": "rmsprop b2=0.9 bs=128 lr=0.001 iter_invsqrt e=10",
+      "mean": 0.8455333333333334,
+      "sd": 0.0009451631252505429
+    },
+    {
+      "config_key": "sgd m=0 bs=128 lr=0.001 constant e=10",
+      "mean": 0.7625333333333334,
+      "sd": 0.004911551010967247
+    }
+  ],
+  "evaluate": [
+    {
+      "label": "selected: rmsprop b2=0.99 bs=32 lr=0.001 constant e=10",
+      "run_ids": [
+        "rmsprop_b2-0.99_bs32_lr0.001_const_e10_s123-f677d063",
+        "rmsprop_b2-0.99_bs32_lr0.001_const_e10_s2026-bba7c9d2",
+        "rmsprop_b2-0.99_bs32_lr0.001_const_e10_s42-37f24cb9"
+      ]
+    },
+    {
+      "label": "RMSprop \u03b22=0.99, lr 1e-3",
+      "run_ids": [
+        "rmsprop_b2-0.99_bs128_lr0.001_const_e10_s123-13278134",
+        "rmsprop_b2-0.99_bs128_lr0.001_const_e10_s2026-3c490423",
+        "rmsprop_b2-0.99_bs128_lr0.001_const_e10_s42-2b6ea301"
+      ]
+    },
+    {
+      "label": "Adam (0.9, 0.999), lr 1e-3",
+      "run_ids": [
+        "adam_b1-0.9-b2-0.999_bs128_lr0.001_const_e10_s123-c4c565fb",
+        "adam_b1-0.9-b2-0.999_bs128_lr0.001_const_e10_s2026-3ede48ca",
+        "adam_b1-0.9-b2-0.999_bs128_lr0.001_const_e10_s42-321a7a9c"
+      ]
+    },
+    {
+      "label": "SGD (momentum 0), lr 1e-3",
+      "run_ids": [
+        "sgd_m-0_bs128_lr0.001_const_e10_s123-581c8526",
+        "sgd_m-0_bs128_lr0.001_const_e10_s2026-b4db8195",
+        "sgd_m-0_bs128_lr0.001_const_e10_s42-b5aff055"
+      ]
+    },
+    {
+      "label": "Adam \u03b21=0, \u03b22=0.99, lr 1e-3",
+      "run_ids": [
+        "adam_b1zero_b2-0.99_bs128_lr0.001_const_e10_s123-fdb7a0ff",
+        "adam_b1zero_b2-0.99_bs128_lr0.001_const_e10_s2026-67f865fa",
+        "adam_b1zero_b2-0.99_bs128_lr0.001_const_e10_s42-0d36bb90"
+      ]
+    },
+    {
+      "label": "rmsprop_b2-0.99_bs128 tuned lr=0.001",
+      "run_ids": [
+        "rmsprop_b2-0.99_bs128_lr0.001_const_e10_s123-13278134",
+        "rmsprop_b2-0.99_bs128_lr0.001_const_e10_s2026-3c490423",
+        "rmsprop_b2-0.99_bs128_lr0.001_const_e10_s42-2b6ea301"
+      ]
+    },
+    {
+      "label": "adam_b1-0.9-b2-0.999_bs128 tuned lr=0.001",
+      "run_ids": [
+        "adam_b1-0.9-b2-0.999_bs128_lr0.001_const_e10_s123-c4c565fb",
+        "adam_b1-0.9-b2-0.999_bs128_lr0.001_const_e10_s2026-3ede48ca",
+        "adam_b1-0.9-b2-0.999_bs128_lr0.001_const_e10_s42-321a7a9c"
+      ]
+    },
+    {
+      "label": "sgd_m-0_bs128 tuned lr=0.1",
+      "run_ids": [
+        "sgd_m-0_bs128_lr0.1_const_e10_s123-8ac939a2",
+        "sgd_m-0_bs128_lr0.1_const_e10_s2026-90500e0b",
+        "sgd_m-0_bs128_lr0.1_const_e10_s42-e9946933"
+      ]
+    },
+    {
+      "label": "adam_b1zero_b2-0.99_bs128 tuned lr=0.001",
+      "run_ids": [
+        "adam_b1zero_b2-0.99_bs128_lr0.001_const_e10_s123-fdb7a0ff",
+        "adam_b1zero_b2-0.99_bs128_lr0.001_const_e10_s2026-67f865fa",
+        "adam_b1zero_b2-0.99_bs128_lr0.001_const_e10_s42-0d36bb90"
+      ]
+    }
+  ],
+  "note": "Chosen from validation accuracy only. The test set is evaluated afterwards by src/evaluate.py."
+}
