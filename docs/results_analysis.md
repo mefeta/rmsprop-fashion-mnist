@@ -50,7 +50,7 @@ This document answers RQ1–RQ5 and checks H1–H4 from `docs/methodology.md`, u
 - **Training-loss trend** (`fig03`; pre-registered trend indicators computed in `results/summaries/all_runs.csv`):
   - **Batch size 8, β2 ≤ 0.95:** the epoch training loss is lowest around epoch 2 and then rises. The probe loss increased in 4–6 of the 10 epochs per seed. Over the last three epochs the probe loss went *up* by 10–15% (plateau ratio −0.10 to −0.15). The best validation epoch came early (epochs 1–2 for β2 = 0.8).
   - **Batch size 8, β2 ≥ 0.99:** the loss falls almost every epoch, and the best epoch is late (4–10).
-- **Full-batch gradient norm at the end** (probe set, geometric mean over seeds; `fig11`):
+- **Full-batch gradient norm at the end** (probe set, geometric mean over seeds; `fig11`). The tables and `macros.tex` give the arithmetic mean ± SD instead; for example 13.0 rather than 12.8 at batch size 8, β2 = 0.8:
   - batch size 8: 12.8 (β2 = 0.8), 5.5 (0.9), 2.1 (0.95), 0.52 (0.99), 0.46 (0.999);
   - batch size 32: 1.5 at β2 = 0.8, and 0.39–0.71 otherwise;
   - batch size 128: 0.66–0.99 for every β2.
@@ -63,7 +63,7 @@ This document answers RQ1–RQ5 and checks H1–H4 from `docs/methodology.md`, u
 
 **Possible explanations** (not proven):
 - A small β2 makes v track only the last few mini-batches, roughly 1/(1−β2) = 5 updates at β2 = 0.8. Each weight's step size then follows the noise of individual mini-batches. With many small, noisy batches (batch size 8) this seems to keep the iterates moving inside a relatively large region instead of settling. That fits the paper's picture that RMSprop with small β2 converges only to a *bounded region* whose size shrinks as β2 → 1 (Thm 4.3; see `docs/paper_analysis.md` §7). It is a qualitative analogy, not a test of the theorem: our constant learning rate and finite training do not meet its assumptions.
-- β2 = 0.999 averages over about 1,000 updates. Torch RMSprop has no bias correction, so the first updates are about 31.6× lr and stay above lr for roughly 1,750 updates (`docs/original_code_analysis.md` §10, N4). A long memory also reacts slowly when gradient sizes change. Either mechanism could explain the slightly worse fit; this study does not separate them.
+- β2 = 0.999 averages over about 1,000 updates. Torch RMSprop has no bias correction, so its first update is about 31.6× larger than Adam(β1 = 0)'s, and its updates stay more than 1.1× larger for roughly 1,750 updates (`docs/original_code_analysis.md` §10, N4). A long memory also reacts slowly when gradient sizes change. Either mechanism could explain the slightly worse fit; this study does not separate them.
 
 **H1** ("larger β2 may give more stable optimization"):
 - *Supported* from 0.8 up to 0.99 at batch sizes 8 and 32.
@@ -145,7 +145,7 @@ SGD never reaches 88% within 10 epochs.
 - The two algorithms become identical as t grows, so any late difference comes from the different early trajectory.
 - The early speed-up in `fig16` fits the larger early steps. The consistently higher final loss, growing with β2, fits the longer warm-up period at large β2 (`fig18`): about 1,750 updates above 1.1× at β2 = 0.999, against at most 175 updates for β2 ≤ 0.99.
 
-**H4** ("they may behave differently despite their similarity"): *supported for training loss* (small but consistent, growing with β2), and *mostly not supported for accuracy* (differences within noise except at β2 = 0.999). This also means the original code's choice of Adam(β1 = 0) is not what makes our results differ from the paper's.
+**H4** ("they may behave differently despite their similarity"): *supported for training loss* (small but consistent, growing with β2), and *mostly not supported for accuracy* (differences within noise except at β2 = 0.999). At batch size 128, the original code's choice of Adam(β1 = 0) therefore changes our results very little. We did not run Adam(β1 = 0) at batch size 8, where our main difference from the paper (no collapse) appears, so this experiment cannot rule out the optimizer variant as part of that difference.
 
 ## 7. Learning-rate schedules (extension X4, Stage F)
 Results at batch size 128 `[table_schedules]` (`fig19`):
@@ -194,7 +194,7 @@ Results at batch size 128 `[table_schedules]` (`fig19`):
 - a constant learning rate against per-epoch decay;
 - different batch sizes, hardware and seeds.
 
-X1 and X4 show that the optimizer variant and the schedule change our accuracy very little. So the problem itself (dataset and architecture) is the most plausible main reason, but this is a hypothesis.
+At batch size 128, X1 and X4 show that the optimizer variant and the schedule change our accuracy very little. Neither was tested at batch size 8, where the difference from the paper is largest. So the problem itself (dataset and architecture) is a plausible main reason, but this is a hypothesis.
 
 ## 10. Empirical vs theoretical convergence
 - **Not a stationary point.** In no configuration did the full-batch gradient norm approach zero within 10 epochs: the smallest geometric means are about 0.4–0.5. In the theorems' sense, our runs have not reached a stationary point.

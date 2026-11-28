@@ -51,7 +51,7 @@ Acceptance criteria for each phase are in PROJECT_PLAN.md.
 - [x] P8 Analysis: 111 runs; tables and figures regenerated; verify_results 6/6; docs/results_analysis.md; selection committed (b6492d1), then test evaluation (8009876)
 - [x] P9 Demo: Streamlit (AppTest passes for all 6 sections, headless health check ok), CLI fallback works offline, notebook runs headlessly with 0 errors
 - [ ] P10 Report, slides, speaker notes and demo script
-- [ ] P11 Study guide with at least 30 Q&A
+- [x] P11 Study guide: 1,125 lines, 49 Q&A (23 general, 11 code, 15 results), checklist
 - [ ] P12 Final independent review and verification report
 
 ## Blockers
