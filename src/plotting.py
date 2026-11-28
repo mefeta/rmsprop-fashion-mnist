@@ -171,8 +171,11 @@ def _completed(df):
     return df[df["status"] == "completed"]
 
 
-def _curve(df_runs, column: str, kind: str = "epoch", min_epoch: float = 1) -> pd.DataFrame | None:
-    """Mean, SD and number of completed runs per evaluation point."""
+def _curve(df_runs, column: str, kind: str = "epoch", min_epoch: float = 1, geometric: bool = False) -> pd.DataFrame | None:
+    """Mean, SD and number of completed runs per evaluation point.
+
+    With geometric=True (for positive, skewed quantities on a log axis) the statistics are computed
+    on log10 of the values; the returned "low"/"high" columns are 10^(mean ± SD) of the logs."""
     from src.analysis import load_metrics
     frames = []
     for run_id in _completed(df_runs)["run_id"]:
@@ -182,10 +185,18 @@ def _curve(df_runs, column: str, kind: str = "epoch", min_epoch: float = 1) -> p
     if not frames:
         return None
     data = pd.concat(frames)
+    if geometric:
+        data = data[data[column] > 0].assign(**{column: np.log10(data[column])})
     grouped = data.groupby("epoch")
-    return pd.DataFrame({"epoch": grouped["epoch"].first().values, "step": grouped["step"].first().values,
-                         "mean": grouped[column].mean().values, "sd": grouped[column].std(ddof=1).values,
-                         "n": grouped[column].count().values})
+    out = pd.DataFrame({"epoch": grouped["epoch"].first().values, "step": grouped["step"].first().values,
+                        "mean": grouped[column].mean().values, "sd": grouped[column].std(ddof=1).values,
+                        "n": grouped[column].count().values})
+    if geometric:
+        sd_log = out["sd"].fillna(0.0)
+        out["low"], out["high"] = 10 ** (out["mean"] - sd_log), 10 ** (out["mean"] + sd_log)
+        out["mean"] = 10 ** out["mean"]
+        out = out.rename(columns={"sd": "sd_log10"})
+    return out
 
 
 def _band(ax, x, mean, sdev, color, label, **kwargs):
@@ -210,7 +221,7 @@ def _batch_sizes(df):
 
 
 def figure_beta2_curves(df, column: str, name: str, ylabel: str, title: str, min_epoch: float = 1,
-                        logy: bool = False):
+                        logy: bool = False, scale: float = 1.0):
     """One panel per batch size, one line per beta2 (mean ± SD over seeds), RMSprop lr 1e-3."""
     from src.analysis import rmsprop_bs_grid
     grid = rmsprop_bs_grid(df)
@@ -221,20 +232,26 @@ def figure_beta2_curves(df, column: str, name: str, ylabel: str, title: str, min
     rows = []
     for ax, bs in zip(axes[0], sizes):
         for beta2 in BETA2_TICKS:
-            c = _curve(grid[(grid["batch_size"] == bs) & (grid["beta2"] == beta2)], column, min_epoch=min_epoch)
+            c = _curve(grid[(grid["batch_size"] == bs) & (grid["beta2"] == beta2)], column, min_epoch=min_epoch,
+                       geometric=logy)
             if c is None:
                 continue
-            _band(ax, c["epoch"], c["mean"], c["sd"], BETA2_COLORS[beta2], f"β2 = {beta2:g}")
+            if logy:
+                ax.plot(c["epoch"], c["mean"], color=BETA2_COLORS[beta2], label=f"β2 = {beta2:g}")
+                ax.fill_between(c["epoch"], c["low"], c["high"], color=BETA2_COLORS[beta2], alpha=0.12, linewidth=0)
+            else:
+                _band(ax, c["epoch"], scale * c["mean"], scale * c["sd"], BETA2_COLORS[beta2], f"β2 = {beta2:g}")
             rows += [{"batch_size": bs, "beta2": beta2, **r} for r in c.to_dict("records")]
-        ax.set_title(f"batch size {bs}  ({math.ceil(50_000 / bs):,} updates / epoch)")
+        ax.set_title(f"batch size {bs}\n{math.ceil(50_000 / bs):,} updates per epoch")
         ax.set_xlabel("epoch")
         if logy:
             ax.set_yscale("log")
     axes[0][0].set_ylabel(ylabel)
     axes[0][-1].legend(loc="best")
-    fig.suptitle(title, y=1.03)
-    return save_figure(fig, name, pd.DataFrame(rows),
-                       note="RMSprop (torch), lr 1e-3, constant; lines = mean over seeds, bands = ± 1 SD.")
+    fig.suptitle(title, y=1.1)
+    stats = ("geometric mean over seeds, bands = ×/÷ 1 geometric SD" if logy
+             else "mean over seeds, bands = ± 1 SD")
+    return save_figure(fig, name, pd.DataFrame(rows), note=f"RMSprop (torch), lr 1e-3, constant; lines = {stats}.")
 
 
 def figure_final_acc_vs_beta2(df):
@@ -306,7 +323,7 @@ def _heatmap(ax, matrix, sds, row_labels, col_labels, status_notes):
     vmin, vmax = (finite.min(), finite.max()) if finite.size else (0, 1)
     if vmin == vmax:
         vmin, vmax = vmin - 0.5, vmax + 0.5
-    ax.imshow(np.where(np.isfinite(matrix), matrix, np.nan), cmap=cmap, vmin=vmin, vmax=vmax, aspect="auto")
+    image = ax.imshow(np.where(np.isfinite(matrix), matrix, np.nan), cmap=cmap, vmin=vmin, vmax=vmax, aspect="auto")
     for i in range(matrix.shape[0]):
         for j in range(matrix.shape[1]):
             if np.isfinite(matrix[i, j]):
@@ -324,6 +341,10 @@ def _heatmap(ax, matrix, sds, row_labels, col_labels, status_notes):
     ax.grid(False)
     for spine in ax.spines.values():
         spine.set_visible(False)
+    bar = ax.figure.colorbar(image, ax=ax, fraction=0.035, pad=0.02)
+    bar.outline.set_visible(False)
+    bar.ax.tick_params(labelsize=7, colors=MUTED)
+    bar.set_label("color scale spans only the range shown (%)", fontsize=7, color=MUTED)
     return vmin, vmax
 
 
@@ -365,7 +386,8 @@ def figure_heatmap_batch_beta2(df):
     ax.set_ylabel("batch size")
     ax.set_title("Best validation accuracy (%): batch size × β2 (RMSprop, lr 1e-3)")
     return save_figure(fig, "fig08_heatmap_batch_beta2", pd.DataFrame(table),
-                       note="Cells: mean ± SD over seeds. Darker = higher. Hatched = not run.")
+                       note="Cells: mean ± SD over seeds. The color scale covers only the observed range, so small "
+                            "differences look large; read the numbers. Hatched = not run.")
 
 
 def figure_heatmap_lr_beta2(df):
@@ -406,7 +428,7 @@ def figure_optimizer_comparison(df):
     order = ["rmsprop", "adam_b1zero", "adam", "sgd"]
     for opt in order:
         part = fixed[fixed["optimizer"] == opt]
-        c = _curve(part, "val_acc", min_epoch=0)
+        c = _curve(part, "val_acc", min_epoch=1)
         if c is None:
             continue
         label = _optimizer_label(part.iloc[0])
@@ -686,13 +708,68 @@ def figure_equal_updates(df):
                        note="Points = end of each epoch; mean over seeds. Dashed = batch size 128 trained for 40 epochs (X5).")
 
 
+def figure_confusion_matrix(matrix, class_names, run_id: str, accuracy: float):
+    """Test-set confusion matrix of the final (demo) model; colors = fraction of each true class."""
+    from matplotlib.colors import LinearSegmentedColormap
+    matrix = np.asarray(matrix)
+    cmap = LinearSegmentedColormap.from_list("seq_blue0", ["#ffffff"] + SEQUENTIAL_BLUE)
+    fraction = matrix / matrix.sum(axis=1, keepdims=True)
+    fig, ax = plt.subplots(figsize=(6.2, 5.4))
+    image = ax.imshow(fraction, cmap=cmap, vmin=0, vmax=1)
+    rows = []
+    for i in range(len(class_names)):
+        for j in range(len(class_names)):
+            if matrix[i, j]:
+                ax.text(j, i, f"{matrix[i, j]}", ha="center", va="center", fontsize=7,
+                        color=SURFACE if fraction[i, j] > 0.55 else INK)
+            rows.append({"true": class_names[i], "predicted": class_names[j], "count": int(matrix[i, j]),
+                         "fraction_of_true_class": float(fraction[i, j])})
+    ax.set_xticks(range(len(class_names)), class_names, rotation=45, ha="right")
+    ax.set_yticks(range(len(class_names)), class_names)
+    ax.set_xlabel("predicted class")
+    ax.set_ylabel("true class")
+    ax.grid(False)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    bar = fig.colorbar(image, ax=ax, fraction=0.04, pad=0.02)
+    bar.outline.set_visible(False)
+    bar.ax.tick_params(labelsize=7, colors=MUTED)
+    bar.set_label("fraction of the true class", fontsize=8, color=MUTED)
+    ax.set_title(f"Test-set confusion matrix of the final model (accuracy {100 * accuracy:.2f}%)")
+    return save_figure(fig, "fig13_confusion_matrix", pd.DataFrame(rows),
+                       note=f"Model: {run_id}, best-validation checkpoint. Numbers = test images (1,000 per class).")
+
+
+def figure_example_predictions(images, labels, preds, probs, class_names, n_each: int = 8, seed: int = 0):
+    """Randomly chosen correct and incorrect test predictions of the final model (no cherry-picking)."""
+    rng = np.random.default_rng(seed)
+    correct, wrong = np.flatnonzero(preds == labels), np.flatnonzero(preds != labels)
+    fig, axes = plt.subplots(2, n_each, figsize=(7.4, 2.9), gridspec_kw={"hspace": 0.9, "wspace": 0.15})
+    rows = []
+    for row, (kind, pool) in enumerate((("correct", correct), ("incorrect", wrong))):
+        chosen = rng.choice(pool, size=min(n_each, len(pool)), replace=False) if len(pool) else []
+        for ax in axes[row]:
+            ax.axis("off")
+        for ax, i in zip(axes[row], chosen):
+            ax.imshow(images[i], cmap="gray", vmin=0, vmax=255, interpolation="nearest")
+            ax.set_title(f"true: {class_names[labels[i]]}\npred: {class_names[preds[i]]}\np = {probs[i, preds[i]]:.2f}",
+                         fontsize=6.3, color=INK)
+            rows.append({"row": kind, "test_index": int(i), "true": class_names[labels[i]],
+                         "predicted": class_names[preds[i]], "probability": float(probs[i, preds[i]])})
+        axes[row][0].text(-0.35, 0.5, kind.capitalize(), transform=axes[row][0].transAxes, rotation=90,
+                          ha="center", va="center", fontsize=9, color=INK_SECONDARY)
+    fig.suptitle("Final model on test images: random correct (top) and random incorrect (bottom) predictions", y=1.08)
+    return save_figure(fig, "fig14_example_predictions", pd.DataFrame(rows),
+                       note="Examples drawn at random (seed 0) from all correct / incorrect test predictions.")
+
+
 def make_result_figures(df) -> list[Path]:
     """All experiment figures that the available records support (test-set figures are made by src/evaluate.py)."""
     makers = [
         lambda: figure_beta2_curves(df, "train_loss", "fig03_train_loss_vs_epoch", "training loss (epoch mean)",
                                     "Training loss vs epoch for different β2"),
-        lambda: figure_beta2_curves(df, "val_acc", "fig04_val_acc_vs_epoch", "validation accuracy",
-                                    "Validation accuracy vs epoch for different β2"),
+        lambda: figure_beta2_curves(df, "val_acc", "fig04_val_acc_vs_epoch", "validation accuracy (%)",
+                                    "Validation accuracy vs epoch for different β2", scale=100),
         lambda: figure_beta2_curves(df, "val_loss", "fig05_val_loss_vs_epoch", "validation loss",
                                     "Validation loss vs epoch for different β2"),
         lambda: figure_final_acc_vs_beta2(df),
