@@ -274,7 +274,7 @@ Each student speaks for about 5.5 minutes.
 
 **If the demo fails:** say "The live demo is not working, so we show the same saved results in the terminal." [Student A] then runs the fallback from `demo_script.md`. If nothing works, say "The demo shows the same saved results as our slides," and go on to slide 12.
 
-**Do not click "random image"** in section E unless you checked in rehearsal that it works (see the known issue in `demo_script.md`).
+The **random image** button in section E works (fixed on 2026-11-28 and covered by a test). Check it once in rehearsal.
 
 **Likely questions:**
 - *Is anything trained during the demo?* No. The app reads the saved run records and the saved model.
