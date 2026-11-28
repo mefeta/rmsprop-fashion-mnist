@@ -999,5 +999,5 @@ These are suggestions only. They do not change the methodology.
 6. **Bibliography style.** The `.bib` uses `url` and `doi` fields, which classic `plain` silently drops.
    - `natbib.sty`, `plainnat.bst` and `unsrtnat.bst` are installed in the BasicTeX 2026 tree (checked with `kpsewhich`).
    - A scratch test document citing all 16 keys compiled with no BibTeX or LaTeX warnings under both `plain` and `plainnat`. `plainnat` printed the URLs and DOIs.
-7. **Library version.** The PyTorch line numbers in this document come from torch 2.15.0 in `.venv`. D-004 mentions torch 2.14 in the students' older environment. Line numbers may differ between versions; the behaviour (zero start, ε outside the square root, no bias correction) does not.
+7. **Library version.** The PyTorch line numbers in this document come from torch 2.15.0 in `.venv`. D-004 mentions torch 2.14 in an older local environment. Line numbers may differ between versions; the behaviour (zero start, ε outside the square root, no bias correction) does not.
 8. **Possible exam questions.** The inconsistencies in Section 13.2 (especially items 3, 4 and 6) are good material for the study guide. Students may be asked about the $O(n^{-3.5})$ bound and why it is so far from practice.

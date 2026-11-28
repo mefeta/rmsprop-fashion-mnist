@@ -6,7 +6,7 @@
 - Upstream clone: `external/RMSprop-upstream/`, at commit `d4eef8feb28afcbf79a8bb787834e08f04749e07`.
 - The paper: `references/shi2021_rmsprop_iclr.pdf` (10 pages), cited as "p. N".
 - The supplementary appendix: `references/shi2021_rmsprop_supplementary.pdf` (32 PDF pages), cited as "Supp. p. N". Its pages are numbered 11–42, so the printed number is the PDF page + 10. We cite the printed number.
-- PyTorch 2.14.1 sources in the students' venv (`torch/optim/rmsprop.py`, `torch/optim/adam.py` and others), cited as `rmsprop.py:L`, `adam.py:L`, and so on.
+- PyTorch 2.14.1 sources in an existing local venv (`torch/optim/rmsprop.py`, `torch/optim/adam.py` and others), cited as `rmsprop.py:L`, `adam.py:L`, and so on.
 - The PyTorch documentation pages for RMSprop and Adam. The "stable" URL now redirects to the 2.15 docs.
 
 **Labels used in this file:**

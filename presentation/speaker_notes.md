@@ -10,22 +10,22 @@ These are notes for `presentation/slides.pdf` (12 slides). Build the slides with
 - **Numbers.** The numbers on the slides come from `results/tables/macros.tex`. The numbers in these notes come from the files named under each slide. Do not change a number without checking that file.
 
 ## Suggested speaker split
-This split only decides **who speaks**. It does not say who did which part of the project. Change it as you like.
+This split only decides **who speaks**. Change it as you like.
 
 | # | Slide | Speaker | Time | Clock |
 |---|---|---|---|---|
-| 1 | Title | [Student A] and [Student B] | 0:30 | 0:30 |
-| 2 | Problem and motivation | [Student A] | 0:45 | 1:15 |
-| 3 | The paper | [Student A] | 1:05 | 2:20 |
-| 4 | RMSprop and the role of β2 | [Student A] | 1:00 | 3:20 |
-| 5 | Fashion-MNIST | [Student B] | 0:35 | 3:55 |
-| 6 | A small CNN | [Student B] | 0:30 | 4:25 |
-| 7 | Experimental methodology | [Student B] | 0:50 | 5:15 |
-| 8 | Effect of β2 on training | [Student B] | 1:10 | 6:25 |
-| 9 | Batch size and learning rate | [Student A] | 0:55 | 7:20 |
-| 10 | Optimizer comparison | [Student A] | 0:50 | 8:10 |
-| 11 | Live demo | [Student B] talks and clicks; [Student A] keeps the fallback terminal ready | 2:00 | 10:10 |
-| 12 | Conclusions and limitations | [Student B], then [Student A] | 1:00 | 11:10 |
+| 1 | Title | Mustafa Efe Arslan and Taha Yagız Yılmaz | 0:30 | 0:30 |
+| 2 | Problem and motivation | Mustafa Efe Arslan | 0:45 | 1:15 |
+| 3 | The paper | Mustafa Efe Arslan | 1:05 | 2:20 |
+| 4 | RMSprop and the role of β2 | Mustafa Efe Arslan | 1:00 | 3:20 |
+| 5 | Fashion-MNIST | Taha Yagız Yılmaz | 0:35 | 3:55 |
+| 6 | A small CNN | Taha Yagız Yılmaz | 0:30 | 4:25 |
+| 7 | Experimental methodology | Taha Yagız Yılmaz | 0:50 | 5:15 |
+| 8 | Effect of β2 on training | Taha Yagız Yılmaz | 1:10 | 6:25 |
+| 9 | Batch size and learning rate | Mustafa Efe Arslan | 0:55 | 7:20 |
+| 10 | Optimizer comparison | Mustafa Efe Arslan | 0:50 | 8:10 |
+| 11 | Live demo | Taha Yagız Yılmaz talks and clicks; Mustafa Efe Arslan keeps the fallback terminal ready | 2:00 | 10:10 |
+| 12 | Conclusions and limitations | Taha Yagız Yılmaz, then Mustafa Efe Arslan | 1:00 | 11:10 |
 
 Each student speaks for about 5.5 minutes.
 
@@ -41,22 +41,22 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 1: Title (0:30) [Student A] and [Student B]
+## Slide 1: Title (0:30) Mustafa Efe Arslan and Taha Yagız Yılmaz
 **Goal:** introduce yourselves and the topic in one breath.
 
 **Say:**
-> **[Student A]:** Good morning. My name is [Student A].
+> **Mustafa Efe Arslan:** Good morning. My name is Mustafa Efe Arslan.
 >
-> **[Student B]:** And my name is [Student B].
+> **Taha Yagız Yılmaz:** And my name is Taha Yagız Yılmaz.
 >
-> **[Student A]:** Our project is about RMSprop, an optimizer for neural networks. We chose a paper from ICLR 2021. It studies one setting of RMSprop, called beta two. We applied its experiments to a new dataset, Fashion-MNIST. We will explain the idea, show our results, and give a short live demo.
+> **Mustafa Efe Arslan:** Our project is about RMSprop, an optimizer for neural networks. We chose a paper from ICLR 2021. It studies one setting of RMSprop, called beta two. We applied its experiments to a new dataset, Fashion-MNIST. We will explain the idea, show our results, and give a short live demo.
 
 **Likely questions:**
 - *Which assignment option is this?* Apply a machine learning algorithm from a published paper to a new dataset [requirements_spec §1].
 
 ---
 
-## Slide 2: Problem and motivation (0:45) [Student A]
+## Slide 2: Problem and motivation (0:45) Mustafa Efe Arslan
 **Goal:** theory says RMSprop can fail; practice says it works. Why?
 
 **Say:**
@@ -78,7 +78,7 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 3: The paper (1:05) [Student A]
+## Slide 3: The paper (1:05) Mustafa Efe Arslan
 **Goal:** the main theorem in plain words, the experiment table, and its limits.
 
 **Say:**
@@ -105,7 +105,7 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 4: RMSprop and the role of β2 (1:00) [Student A]
+## Slide 4: RMSprop and the role of β2 (1:00) Mustafa Efe Arslan
 **Goal:** the update rule, what β2 does, and the bias-correction detail. The figure is **not data**.
 
 **Say:**
@@ -126,7 +126,7 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 5: Fashion-MNIST (0:35) [Student B]
+## Slide 5: Fashion-MNIST (0:35) Taha Yagız Yılmaz
 **Goal:** the dataset and the clean split.
 
 **Say:**
@@ -147,7 +147,7 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 6: A small CNN (0:30) [Student B]
+## Slide 6: A small CNN (0:30) Taha Yagız Yılmaz
 **Goal:** a simple model, the same for every run.
 
 **Say:**
@@ -166,7 +166,7 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 7: Experimental methodology (0:50) [Student B]
+## Slide 7: Experimental methodology (0:50) Taha Yagız Yılmaz
 **Goal:** a fair, pre-planned design.
 
 **Say:**
@@ -189,7 +189,7 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 8: Effect of β2 on training (1:10) [Student B]
+## Slide 8: Effect of β2 on training (1:10) Taha Yagız Yılmaz
 **Goal:** the key result. Point at the left panel.
 
 **Say:**
@@ -215,7 +215,7 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 9: Batch size and learning rate (0:55) [Student A]
+## Slide 9: Batch size and learning rate (0:55) Mustafa Efe Arslan
 **Goal:** the β2 effect depends on batch size; the learning rate matters more.
 
 **Say:**
@@ -238,7 +238,7 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 10: Optimizer comparison (0:50) [Student A]
+## Slide 10: Optimizer comparison (0:50) Mustafa Efe Arslan
 **Goal:** a fair comparison needs tuning. RMSprop ≈ Adam(β1 = 0).
 
 **Say:**
@@ -250,7 +250,7 @@ Each student speaks for about 5.5 minutes.
 >
 > So no optimizer is best in every case.
 
-*(Handover:)* "[Student B] will now show the live demo."
+*(Handover:)* "Taha Yagız Yılmaz will now show the live demo."
 
 **Likely questions:**
 - *Could SGD do even better?* Maybe. Its best rate, 0.1, was at the edge of what we tried, and our rule allowed only one extra step. We also used no momentum [results_analysis §5].
@@ -263,7 +263,7 @@ Each student speaks for about 5.5 minutes.
 
 ---
 
-## Slide 11: Live demo (2:00) [Student B] talks and clicks; [Student A] keeps the fallback terminal ready
+## Slide 11: Live demo (2:00) Taha Yagız Yılmaz talks and clicks; Mustafa Efe Arslan keeps the fallback terminal ready
 **Goal:** show that the results are real and recorded. Follow the **2-minute version** in `presentation/demo_script.md`.
 
 **Say (start):**
@@ -272,7 +272,7 @@ Each student speaks for about 5.5 minutes.
 **Say (end):**
 > That was the demo. Now our conclusions.
 
-**If the demo fails:** say "The live demo is not working, so we show the same saved results in the terminal." [Student A] then runs the fallback from `demo_script.md`. If nothing works, say "The demo shows the same saved results as our slides," and go on to slide 12.
+**If the demo fails:** say "The live demo is not working, so we show the same saved results in the terminal." Mustafa Efe Arslan then runs the fallback from `demo_script.md`. If nothing works, say "The demo shows the same saved results as our slides," and go on to slide 12.
 
 The **random image** button in section E works (fixed on 2026-11-28 and covered by a test). Check it once in rehearsal.
 
@@ -284,13 +284,13 @@ The **random image** button in section E works (fixed on 2026-11-28 and covered 
 
 ---
 
-## Slide 12: Conclusions and limitations (1:00) [Student B], then [Student A]
+## Slide 12: Conclusions and limitations (1:00) Taha Yagız Yılmaz, then Mustafa Efe Arslan
 **Goal:** the main findings, said modestly, and honest limits.
 
 **Say:**
-> **[Student B]:** To conclude. Beta two matters more when batches are small. At batch size 8, only beta two of 0.99 or more kept the training loss falling. The change happens where the paper's accuracy jumps, but our accuracy changes slowly: no phase transition, and no collapse within 10 epochs. And 0.999 was a little worse than 0.99. Our selected model reached about 91.3 percent test accuracy.
+> **Taha Yagız Yılmaz:** To conclude. Beta two matters more when batches are small. At batch size 8, only beta two of 0.99 or more kept the training loss falling. The change happens where the paper's accuracy jumps, but our accuracy changes slowly: no phase transition, and no collapse within 10 epochs. And 0.999 was a little worse than 0.99. Our selected model reached about 91.3 percent test accuracy.
 >
-> **[Student A]:** Our study has limits: one dataset, one small network, three seeds and ten epochs. We used a constant learning rate, but the theory assumes a decaying one. And finite training curves cannot prove convergence. Next: more seeds, a finer beta two grid, and harder datasets. Thank you. We are happy to take your questions.
+> **Mustafa Efe Arslan:** Our study has limits: one dataset, one small network, three seeds and ten epochs. We used a constant learning rate, but the theory assumes a decaying one. And finite training curves cannot prove convergence. Next: more seeds, a finer beta two grid, and harder datasets. Thank you. We are happy to take your questions.
 
 **Likely questions:**
 - *Did you prove convergence?* No. A finite experiment cannot prove it. Our full-batch gradient norms did not get close to zero: the smallest geometric means over seeds were about 0.4–0.5 [results_analysis §10].
@@ -310,7 +310,7 @@ The **random image** button in section E works (fixed on 2026-11-28 and covered 
 - **Slide 11:** use only sections C and E of the demo (about 1 minute).
 
 ## Handover lines
-- After slide 4, [Student A]: "[Student B] will now explain our setup."
-- After slide 8, [Student B]: "[Student A] will show the other results."
-- After slide 10, [Student A]: "[Student B] will now show the live demo."
-- On slide 12, [Student B] starts and [Student A] finishes.
+- After slide 4, Mustafa Efe Arslan: "Taha Yagız Yılmaz will now explain our setup."
+- After slide 8, Taha Yagız Yılmaz: "Mustafa Efe Arslan will show the other results."
+- After slide 10, Mustafa Efe Arslan: "Taha Yagız Yılmaz will now show the live demo."
+- On slide 12, Taha Yagız Yılmaz starts and Mustafa Efe Arslan finishes.

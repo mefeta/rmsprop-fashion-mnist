@@ -1,6 +1,6 @@
 # Study guide: RMSprop β2 on Fashion-MNIST
 
-*For [Student A] and [Student B]. Use this guide to learn the ideas, the code and the results of the project, and to prepare for the instructor's questions.*
+*For Mustafa Efe Arslan and Taha Yagız Yılmaz. Use this guide to learn the ideas, the code and the results of the project, and to prepare for the instructor's questions.*
 
 ## Contents
 1. How to use this guide
@@ -1076,13 +1076,16 @@ Tick every item yourselves.
 - [ ] Figure 18 and the dashboard's β2 section are labelled as mathematical illustrations.
 - [ ] Every equation on the slides is in §4 of this guide, and you can explain each symbol.
 
-### 7.3 Replace the placeholders
-- [ ] `[Student A]`, `[Student B]`, the course name, the instructor and the dates in `README.md`, the report and the slides.
+### 7.3 Check the names and fill in the last placeholders
+- [ ] Your names, the course (Machine Learning CS436/536), the instructor (Adnan Siraj Rakin) and the date (5 December 2026) are correct in `README.md`, the report and the slides.
 - [ ] This guide: the "[Add your own reason here]" parts of A1 and A2, if you use them.
 
 ### 7.4 Be able to explain every decision in `DECISIONS.md`
 | Decision | What to say in one sentence |
 |---|---|
+| D-001 Project location | `~/Desktop/ML Final Project`; every script quotes the path because it contains spaces. |
+| D-002 Training on Colab (replaced by D-022) | The first plan; it was dropped when the benchmark showed that the Mac's GPU runs everything in under an hour. |
+| D-003 Batch size 8 as an extension | The paper saw its β2 transition at batch sizes 8–32 on CIFAR-10, so batch size 8 tests that regime. |
 | D-004 Python 3.13 venv | It was the newest interpreter on the machine; exact versions are pinned in `requirements.txt`. |
 | D-005 In-memory data pipeline | The data are small, so they stay on the GPU as tensors; the batcher behaves like a shuffling `DataLoader` without its per-image overhead. |
 | D-006 Train/validation split | 50,000/10,000, stratified with seed 0, hash-checked; a probe subset for full-batch measurements; the test set only after selection. |
@@ -1100,6 +1103,7 @@ Tick every item yourselves.
 | D-019 Local tool caches | All caches stay inside the project folder (`scripts/env.sh`). |
 | D-020 Paper files | The PDFs are kept locally, not redistributed, with their SHA-256 recorded. |
 | D-021 Device for the main experiments | The benchmark showed MPS is fast and reproducible on this machine; devices are never mixed in one comparison. |
+| D-022 Train locally | The whole plan takes under an hour on the Mac's GPU, so Colab was not needed; it remains an optional way to reproduce the runs. |
 | D-023 Schedule labels and X4's per-update arm | The per-update $\eta_1/\sqrt t$ is not the paper's mini-batch schedule; its result was pre-declared as a scale effect; `adam_b1zero` is "Algorithm 2 style". |
 
 ### 7.5 Final preparation

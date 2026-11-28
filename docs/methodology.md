@@ -5,7 +5,7 @@ This protocol was written and committed to git **before any main experiment was 
 - **What it fixes:** the research questions, the design, the measurements, the stability indicators and their thresholds, the selection rules and the reporting rules.
 - **Changes after that commit** are allowed only with a dated entry in the change log at the end of this file.
 - **Related files:**
-  - `docs/requirements_spec.md`: the students' requirements;
+  - `docs/requirements_spec.md`: the project requirements;
   - `DECISIONS.md`: every decision and its reason;
   - `docs/paper_analysis.md`: the paper.
 

@@ -7,7 +7,7 @@ Each entry records what was decided and why.
 - The path contains spaces, so every script quotes it.
 
 ## D-002: Main training on Google Colab (2026-11-27). Superseded by D-022
-- The original spec said "no Colab". The students then chose to run training on Colab.
+- The original spec said "no Colab". We then chose to run training on Colab.
 - The work is split:
   - **Local machine:** implementation, tests, smoke tests, benchmark, tiny pilots, analysis, test evaluation, demo and documents.
   - **Colab:** the experiment matrix, run through `notebooks/colab_train.ipynb`, which writes its output to Google Drive.
@@ -21,7 +21,7 @@ Each entry records what was decided and why.
 
 ## D-004: Python 3.13 virtual environment (2026-11-27)
 - Homebrew Python 3.13.2 is the newest interpreter on the machine.
-- The students' existing venv already runs torch 2.14 on it.
+- An existing local venv already runs torch 2.14 on it.
 - `.venv` uses `python -m pip`. Exact versions are pinned in `requirements.txt`.
 - On Colab, the preinstalled torch is used. Each run records its library versions in `env.json`.
 
@@ -107,7 +107,7 @@ Pixel values are scaled to [0, 1]. Their mean and standard deviation are compute
 `scripts/env.sh` points the pip, matplotlib and torch caches into `.cache/`, so all work stays inside the project folder.
 
 ## D-020: Paper files (2026-11-27)
-- The camera-ready paper and its supplementary PDF were copied from the students' Downloads folder into `references/`. That folder is git-ignored and not redistributed.
+- The camera-ready paper and its supplementary PDF were copied from the local Downloads folder into `references/`. That folder is git-ignored and not redistributed.
 - SHA-256 of the paper: 5f794ffac5422299808f42e68e2164b1ba52da307104e1ee4c3216d01b49cc94
 - SHA-256 of the supplementary: e6cbeee6c18d3fa3006b10ff71a8744be6e2df5bb2957ed01aea6004f2d1610d
 
@@ -120,7 +120,7 @@ Pixel values are scaled to [0, 1]. Their mean and standard deviation are compute
 - **Projected time on MPS:** about 18 min for the core stages and about 49 min for all stages.
 
 ## D-022: Train locally instead of on Colab (2026-11-27). Supersedes D-002
-- After the benchmark showed the whole plan takes under an hour on the Mac's GPU, the students chose local training.
+- After the benchmark showed the whole plan takes under an hour on the Mac's GPU, we chose local training.
 - Every stage runs on the Mac, so no results transfer or ingest step is needed.
 - A Colab notebook stays an optional way to reproduce the runs on other hardware. It is not needed for the results.
 

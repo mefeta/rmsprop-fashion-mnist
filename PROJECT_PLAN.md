@@ -6,7 +6,7 @@ Two-student ML final project. Assignment option: apply a published algorithm or 
 Three choices change the original requirements:
 - **Project root:** `~/Desktop/ML Final Project/`, an empty folder created for the project. Every script quotes paths because the name has spaces.
 - **Batch size 8:** an optional extension (X2 below). It uses the same data and epochs as the core runs.
-- **Main training runs on Google Colab.** This replaces the spec's "no Colab" rule, so the work splits into three parts:
+- **Main training runs on Google Colab** (later replaced by local training, D-022). This replaces the spec's "no Colab" rule, so the work splits into three parts:
   1. **Local:** build, test, smoke test, benchmark, pilot, and package a resumable Colab notebook.
   2. **Colab:** click "Run all", then download one results zip.
   3. **Local:** ingest and validate the results, then analysis, test evaluation, demo, report, slides, study guide, and independent verification.
@@ -157,7 +157,7 @@ Every run uses 50k train / 10k validation, the same CNN, 10 epochs, seeds {42, 1
    - Checked with Streamlit's AppTest, a headless health check and a run with no internet.
 10. **Report and slides:**
     - `report/report.tex`: 6–8 pages.
-    - `presentation/slides.tex` (12 slides), plus `speaker_notes.md` for 8–12 minutes split between Student A and Student B.
+    - `presentation/slides.tex` (12 slides), plus `speaker_notes.md` for 8–12 minutes split between the two students.
     - `demo_script.md` with a fallback plan.
     - Both PDFs built with `scripts/build_docs.sh`, with no undefined references or citations.
 11. **Study guide:** `docs/study_guide.md` covers the concepts, a guide to each file and function, an explanation of every equation, and at least 30 Q&A. Some questions are about our own code and results.

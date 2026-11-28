@@ -3,7 +3,7 @@
 This is a step-by-step guide for the live demo on slide 11. Run every command from the project root.
 
 - **What the demo is.** A Streamlit dashboard (`demo/app.py`). It loads only saved results (`experiments/runs/`, `results/`) and the saved final model (`models/final_model.pt`). Nothing is trained during the demo, and it works without internet.
-- **Roles (only a suggestion).** [Student B] talks and clicks. [Student A] watches the time and keeps a second terminal ready for the fallback. This does not say who did which part of the work.
+- **Roles (only a suggestion).** Taha Yagız Yılmaz talks and clicks. Mustafa Efe Arslan watches the time and keeps a second terminal ready for the fallback.
 - **Two versions.**
   - The **short version** (2 minutes, Section 3) is the one for slide 11.
   - The **full tour** (about 6 minutes, Section 4) is for rehearsal and for questions.

@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-27.
+Last updated: 2026-11-28.
 
 ## Current status (2026-11-28, final)
 All mandatory deliverables are done and verified. Nothing is running.
@@ -14,9 +14,7 @@ All mandatory deliverables are done and verified. Nothing is running.
   - final independent review: no blockers, and all 12 findings resolved (docs/verification_report.md §9);
   - final smoke test passed.
 
-**Left for the students** (see the checklist in docs/study_guide.md §7):
-- replace the placeholders;
-- review everything and rehearse the demo.
+**Before submission** (see the checklist in docs/study_guide.md §7): review everything and rehearse the demo.
 
 ## Checklist
 Acceptance criteria for each phase are in PROJECT_PLAN.md.
@@ -40,11 +38,14 @@ Acceptance criteria for each phase are in PROJECT_PLAN.md.
 ## Failed or problematic experiments
 - None failed and none diverged. 7 runs were flagged unstable by the pre-registered spike rule, and all 7 were kept and reported (docs/results_analysis.md §1).
 
+## Important commands
+See README.md.
+
 ## Log
 - 2026-11-27: plan approved, with these choices:
   - project root: `~/Desktop/ML Final Project`
   - batch size 8: optional extension
-  - main training: Google Colab
+  - main training: Google Colab (later replaced by local training, D-022)
 - 2026-11-27: environment, data split, model, optimizers, runner and 52 tests done.
   - Smoke test passed on CPU and MPS.
   - Benchmark: MPS takes 1.4–1.8 s per epoch.
