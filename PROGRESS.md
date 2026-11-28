@@ -50,7 +50,7 @@ Acceptance criteria for each phase are in PROJECT_PLAN.md.
 - [x] P7 All stages run locally on MPS (finished 2026-11-27; see the status table)
 - [x] P8 Analysis: 111 runs; tables and figures regenerated; verify_results 6/6; docs/results_analysis.md; selection committed (b6492d1), then test evaluation (8009876)
 - [x] P9 Demo: Streamlit (AppTest passes for all 6 sections, headless health check ok), CLI fallback works offline, notebook runs headlessly with 0 errors
-- [ ] P10 Report, slides, speaker notes and demo script
+- [x] P10 Report (9 pages: 8 text + references, clean build), slides (12, clean build), speaker notes (~11 min), demo script
 - [x] P11 Study guide: 1,125 lines, 49 Q&A (23 general, 11 code, 15 results), checklist
 - [ ] P12 Final independent review and verification report
 
