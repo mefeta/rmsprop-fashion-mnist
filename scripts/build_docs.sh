@@ -23,5 +23,6 @@ build() {  # $1 = folder, $2 = file name without .tex, $3 = yes|no (run bibtex)
   echo "built $dir/$name.pdf ($(pdfinfo "$dir/$name.pdf" | grep Pages | tr -s ' '))"
 }
 
-build report report yes
-build presentation slides no
+TARGET="${1:-all}"   # all | report | slides
+if [ "$TARGET" = all ] || [ "$TARGET" = report ]; then build report report yes; fi
+if [ "$TARGET" = all ] || [ "$TARGET" = slides ]; then build presentation slides no; fi

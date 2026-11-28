@@ -11,8 +11,32 @@ We apply the experimental idea of Shi, Li, Hong & Sun, *RMSprop Converges with P
 Every number in the report comes from raw run records in `experiments/runs/`. The protocol was pre-registered in `docs/methodology.md` before any main run.
 
 ## Results
-<!-- RESULTS-SUMMARY: filled in from results/tables after all experiments finished. -->
-The results summary will be added once every experiment has finished and the analysis has been checked.
+There were 111 runs, all on an Apple M2 Pro GPU (MPS). Every run finished and **none diverged**. The full analysis is in `docs/results_analysis.md`; the numbers below come from `results/tables/`. Each value is the mean ± SD over 3 seeds.
+
+**The effect of β2 depends on batch size.** This is the main finding. Best validation accuracy with RMSprop, lr 1e-3, 10 epochs (`table_rmsprop_beta2_batch`):
+
+| batch size | β2 = 0.8 | 0.9 | 0.95 | 0.99 | 0.999 |
+|---|---|---|---|---|---|
+| 8 | 88.38 ± 0.35 | 89.37 ± 0.51 | 90.49 ± 0.26 | 91.35 ± 0.03 | 91.08 ± 0.33 |
+| 32 | 91.11 ± 0.24 | 91.56 ± 0.22 | 91.85 ± 0.25 | 91.86 ± 0.34 | 91.63 ± 0.04 |
+| 128 | 91.55 ± 0.45 | 91.45 ± 0.20 | 91.63 ± 0.27 | 91.66 ± 0.20 | 90.93 ± 0.29 |
+
+- **Batch size 8:** with β2 ≤ 0.95 the training loss rises after epoch 2 and the full-batch gradient norm grows. With β2 ≥ 0.99 both keep falling. So the behaviour changes between 0.95 and 0.99.
+- **Batch size 32:** the change is between 0.8 and 0.9.
+- **Batch size 128:** there is no change within this grid.
+- **Comparison with the paper:** these are the same intervals as the paper's CIFAR-10 Table 2, but here training gets worse instead of collapsing.
+- **β2 = 0.999** is slightly worse than 0.99 at every batch size.
+
+**Optimizers** (batch size 128):
+- With the same learning rate of 1e-3, RMSprop, Adam and Adam with β1 = 0 reach 91.5–91.7%, and SGD reaches 76.3%.
+- With the same tuning budget, SGD (lr 0.1) reaches 90.9%.
+- RMSprop and Adam with β1 = 0 reach nearly the same accuracy. RMSprop's final training loss is consistently a little higher, and the gap grows with β2.
+
+**Test set** (used once, after the selection was committed):
+- The selected configuration (RMSprop, β2 = 0.99, batch size 32, chosen on validation data) reaches **91.26 ± 0.17%** (`table_test_results`).
+- Shirt is the hardest class.
+
+These are empirical, finite-training results. They do not prove or disprove the paper's convergence theorems.
 
 ## Quick start
 macOS with Python 3.13 (Apple Silicon recommended). All commands run from the project folder; quote the path because it contains spaces.

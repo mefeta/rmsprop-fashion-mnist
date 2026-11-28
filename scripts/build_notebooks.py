@@ -62,6 +62,8 @@ The next cell recomputes one cell of the table directly from the raw `summary.js
 import json, statistics
 values = []
 for run_dir in sorted(Path("experiments/runs").iterdir()):
+    if not (run_dir / "summary.json").is_file():
+        continue
     s = json.loads((run_dir / "summary.json").read_text())
     if (s["optimizer"], s["beta2"], s["batch_size"], s["lr"], s["schedule"], s["epochs"]) == ("rmsprop", 0.99, 128, 0.001, "constant", 10) \\
             and s["status"] == "completed":
