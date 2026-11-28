@@ -61,7 +61,7 @@ bash scripts/setup.sh                      # create .venv and install the pinned
 | Tables, figures, key numbers | `bash scripts/generate_results.sh` | under 1 min |
 | Final-model selection (validation only) | `.venv/bin/python -m src.analysis select`, then commit `results/summaries/model_selection.json` | seconds |
 | Test-set evaluation (after the selection commit) | `.venv/bin/python -m src.evaluate` | seconds |
-| Report and slides (PDF) | `bash scripts/build_docs.sh` | about 1 min |
+| Report (PDF) | `bash scripts/build_docs.sh` | about 1 min |
 
 Notes:
 - **Resuming.** The runner skips finished runs and resumes unfinished ones, so any experiment command can be repeated safely.
@@ -80,7 +80,7 @@ Notes:
 | `results/` | Generated tables (CSV, Markdown, LaTeX, `macros.tex`), figures (PNG, PDF, sidecar CSV), summaries |
 | `models/` | The final selected model, used by the demo |
 | `docs/` | Paper and code analysis, methodology, results analysis, study guide, verification report, Colab guide |
-| `report/`, `presentation/` | LaTeX report, Beamer slides, speaker notes, demo script |
+| `report/` | LaTeX report |
 | `demo/app.py` | Streamlit dashboard |
 | `notebooks/` | Results walkthrough (also the demo fallback) and the optional Colab notebook |
 

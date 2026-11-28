@@ -33,3 +33,6 @@ dist/
 *.vrb
 *.fls
 *.synctex.gz
+
+# Presentation files are kept locally only
+presentation/

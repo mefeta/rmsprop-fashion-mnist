@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build report/report.pdf and presentation/slides.pdf with the installed TeX distribution.
+# Build report/report.pdf (and presentation/slides.pdf when it exists) with the installed TeX distribution.
 # BasicTeX has no latexmk, so this script runs: pdflatex -> bibtex -> pdflatex -> pdflatex.
 # It fails if LaTeX reports an error or any undefined citation or reference.
 set -euo pipefail
@@ -25,4 +25,4 @@ build() {  # $1 = folder, $2 = file name without .tex, $3 = yes|no (run bibtex)
 
 TARGET="${1:-all}"   # all | report | slides
 if [ "$TARGET" = all ] || [ "$TARGET" = report ]; then build report report yes; fi
-if [ "$TARGET" = all ] || [ "$TARGET" = slides ]; then build presentation slides no; fi
+if { [ "$TARGET" = all ] || [ "$TARGET" = slides ]; } && [ -f presentation/slides.tex ]; then build presentation slides no; fi
