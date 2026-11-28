@@ -6,8 +6,10 @@ splits/, so every experiment uses exactly the same split, locally or on Colab.
 Inside the training split a fixed, stratified 10,000-image "probe" subset is used to
 measure the full-batch loss and gradient norm in the same way for every run.
 
-The official 10,000-image test set is only loaded by load_test_data(). That function
-is used by the final evaluation after model selection (src/evaluate.py) and by the demo.
+The official 10,000-image test set is never used to choose anything. It is read in four places:
+- load_test_data(): the final evaluation in src/evaluate.py, after the model selection is committed;
+- the demo, the CLI demo and the notebook: displaying images and predictions of the final model;
+- the class-balance figure in src/plotting.py: test labels only, counted per class.
 
 Run `python -m src.data --create-split` once to download the data and create the split.
 """
