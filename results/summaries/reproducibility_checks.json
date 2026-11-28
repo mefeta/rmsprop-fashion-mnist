@@ -1,0 +1,39 @@
+{
+ "rerun_metrics_identical": true,
+ "rerun_steps_identical": true,
+ "prefix_40_vs_10_identical": [
+  {
+   "pair": "rmsprop_b2-0.99_bs128_lr0.001_const s123",
+   "epoch_rows_identical": true,
+   "step_logs_identical": true
+  },
+  {
+   "pair": "rmsprop_b2-0.99_bs128_lr0.001_const s2026",
+   "epoch_rows_identical": true,
+   "step_logs_identical": true
+  },
+  {
+   "pair": "rmsprop_b2-0.99_bs128_lr0.001_const s42",
+   "epoch_rows_identical": true,
+   "step_logs_identical": true
+  },
+  {
+   "pair": "rmsprop_b2-0.9_bs128_lr0.001_const s123",
+   "epoch_rows_identical": true,
+   "step_logs_identical": true
+  },
+  {
+   "pair": "rmsprop_b2-0.9_bs128_lr0.001_const s2026",
+   "epoch_rows_identical": true,
+   "step_logs_identical": true
+  },
+  {
+   "pair": "rmsprop_b2-0.9_bs128_lr0.001_const s42",
+   "epoch_rows_identical": true,
+   "step_logs_identical": true
+  }
+ ],
+ "final_model_test_acc_cpu": 0.9126,
+ "final_model_test_acc_mps_recorded": 0.9126,
+ "note": "prefix check compares the first 10 epochs of each 40-epoch run with the 10-epoch run of the same seed (NaN-aware)."
+}
