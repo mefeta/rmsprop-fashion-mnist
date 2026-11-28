@@ -44,7 +44,7 @@ Three choices change the original requirements:
    - Use full data in every stage. If the Colab benchmark projects the core stages at over 3 hours, one stratified subset is chosen for all stages before any main run, and reported.
 3. **Matched seeds:** the same seed gives identical starting weights (built on CPU, with a recorded hash) and an identical batch order, whichever optimizer is used.
 4. **Run identity:**
-   - Each run lives in `experiments/runs/<readable-id>-<config-hash>/` with config.json, metrics.csv, steps.csv, summary.json, env.json and log.txt. Checkpoints go to `checkpoints/<id>/{last,best}.pt`.
+   - Each run lives in `experiments/runs/<readable-id>-<config-hash>/` with config.json, metrics.csv, steps.csv, summary.json, env.json and log.txt. Checkpoints go to `experiments/checkpoints/<id>/{last,best,final}.pt`.
    - The device is left out of the run ID, so a config never runs twice; it is recorded in env.json. The analysis flags any comparison that mixes devices.
    - Completed runs are skipped. Partial runs resume exactly, with RNG and optimizer state restored. Failed and diverged runs are kept.
 5. **Numerics:** float32 only, with TF32 turned off. Deterministic algorithms are on: strictly on CPU, warn-only on CUDA (with `CUBLAS_WORKSPACE_CONFIG`) and on MPS.

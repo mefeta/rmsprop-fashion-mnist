@@ -10,8 +10,8 @@ Acceptance criteria for each phase are in PROJECT_PLAN.md.
 - [x] P0 Scaffold: folders, git, plan, progress and decisions files
 - [ ] P1 Research: docs/paper_analysis.md, docs/original_code_analysis.md, report/references.bib
 - [ ] P2 Environment and data: .venv, requirements.txt, dataset, split, dataset figures, data tests
-- [ ] P3 Model, optimizers and manual RMSprop, with tests
-- [ ] P4 Training, evaluation, metrics and runner, with tests
+- [x] P3 Model, optimizers and manual RMSprop, with tests (52 tests pass)
+- [x] P4 Training, metrics and runner, with tests (evaluate.py follows in P8)
 - [ ] P5 Smoke test, local CPU/MPS benchmark and pilot; docs/methodology.md committed
 - [ ] P6 Colab notebook, bundle and ingest script; pre-flight review; Colab run
 - [ ] P7 Ingest the Colab results

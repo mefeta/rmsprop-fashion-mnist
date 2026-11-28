@@ -1,0 +1,13 @@
+stage: C_main
+description: >
+  Stage C (RQ1, RQ2): torch.optim.RMSprop, beta2 (= PyTorch alpha) x batch size,
+  constant learning rate 1e-3, 10 epochs, 3 seeds. 30 runs.
+base:
+  epochs: 10
+  schedule: constant
+grid:
+  optimizer: [rmsprop]
+  beta2: [0.8, 0.9, 0.95, 0.99, 0.999]
+  batch_size: [32, 128]
+  lr: [0.001]
+  seed: [42, 123, 2026]

@@ -1,0 +1,56 @@
+{
+  "split_id": "fmnist-50k10k-seed0-0ed7f23a",
+  "sha256": "0ed7f23adb8191f9acfde233a5680f5bc60e700a5b295f34ad068dc502f12a69",
+  "seed": 0,
+  "source": "torchvision.datasets.FashionMNIST(train=True), the official 60,000-image training set",
+  "sizes": {
+    "train": 50000,
+    "val": 10000,
+    "probe": 10000
+  },
+  "per_class": {
+    "train": [
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000
+    ],
+    "val": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "probe": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "normalization": {
+    "mean": 0.2864430717286915,
+    "std": 0.35337298868256833,
+    "computed_on": "training split only (50,000 images); pixels scaled to [0, 1]; population std"
+  },
+  "created": "2026-11-28T00:47:24+00:00",
+  "note": "The official 10,000-image test set is not part of this split. It is used only after model selection."
+}

@@ -58,7 +58,7 @@ Pixel values are scaled to [0, 1]. Their mean and standard deviation are compute
 - Only experimental fields enter the hash. The device, stage name and logging settings do not.
 - When several stages request an identical configuration, it runs only once.
 - Completed runs are skipped.
-- Incomplete runs resume from `checkpoints/<id>/last.pt`, which holds the model, optimizer and RNG state.
+- Incomplete runs resume from `experiments/checkpoints/<id>/last.pt`, which holds the model, optimizer and RNG state.
 - Failed and diverged runs are kept.
 
 ## D-011: Numerical settings (2026-11-27)

@@ -1,0 +1,20 @@
+stage: X3_tuned_lr
+description: >
+  Extension X3, priority 3 (RQ4): every optimizer gets the same learning-rate tuning budget
+  (DECISIONS.md D-012 b). Seed 42 is tried on {1e-4, 1e-3, 1e-2}; if the best value is at an edge,
+  one extra x10 step is tried; then all 3 seeds are run at the chosen rate.
+base:
+  epochs: 10
+  schedule: constant
+  batch_size: 128
+procedure:
+  type: tune_lr
+  lr_grid: [0.0001, 0.001, 0.01]
+  extend_edge: true
+  tuning_seed: 42
+  final_seeds: [42, 123, 2026]
+  arms:
+    - {optimizer: rmsprop, beta2: 0.99}
+    - {optimizer: adam, beta1: 0.9, beta2: 0.999}
+    - {optimizer: sgd, momentum: 0.0}
+    - {optimizer: adam_b1zero, beta2: 0.99}

@@ -1,0 +1,14 @@
+stage: X1_rq5_sweep
+description: >
+  Extension X1, priority 1 (RQ5, H4): paper-style Adam (beta1 = 0, i.e. RMSprop plus bias correction)
+  at every beta2 of Stage C, batch size 128. Pairs with the Stage C RMSprop runs: same seeds, so the same
+  initial weights and the same batch order.
+base:
+  epochs: 10
+  schedule: constant
+grid:
+  optimizer: [adam_b1zero]
+  beta2: [0.8, 0.9, 0.95, 0.99, 0.999]
+  batch_size: [128]
+  lr: [0.001]
+  seed: [42, 123, 2026]

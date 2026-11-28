@@ -13,7 +13,9 @@ external/
 references/*.pdf
 
 # Model checkpoints (only models/ is tracked: the final selected model)
-checkpoints/
+experiments/**/checkpoints/
+experiments/checkpoints/
+experiments/benchmark/**/ckpt/
 
 # Transient outputs
 experiments/smoke/

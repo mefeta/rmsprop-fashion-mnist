@@ -1,0 +1,16 @@
+stage: pilot
+description: >
+  Local pilot on the full training split: 2 epochs, one seed, the two extreme beta2 values
+  at both main batch sizes, plus paper-style Adam at beta2 = 0.999.
+  It is used only to check timing, thresholds and the analysis code. It is never reported as a result.
+base:
+  epochs: 2
+  lr: 0.001
+  seed: 42
+groups:
+  - optimizer: [rmsprop]
+    beta2: [0.8, 0.999]
+    batch_size: [32, 128]
+  - optimizer: [adam_b1zero]
+    beta2: [0.999]
+    batch_size: [128]

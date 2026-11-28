@@ -1,0 +1,14 @@
+stage: X5_matched_updates
+description: >
+  Extension X5, priority 5 (RQ2): batch size 128 trained for 40 epochs (15,640 updates). That is about
+  the number of updates batch size 32 makes in 10 epochs (15,630), so the two batch sizes can be compared
+  at equal updates as well as at equal epochs.
+base:
+  schedule: constant
+grid:
+  optimizer: [rmsprop]
+  beta2: [0.9, 0.99]
+  batch_size: [128]
+  epochs: [40]
+  lr: [0.001]
+  seed: [42, 123, 2026]

@@ -1,0 +1,16 @@
+stage: smoke
+description: >
+  Tiny end-to-end check of the pipeline: 2,000 training images, 2 epochs.
+  This is not a result and is never reported.
+base:
+  epochs: 2
+  train_subset: 2000
+  probe_size: 500
+  log_every: 5
+  milestone_steps: [16]
+grid:
+  optimizer: [rmsprop, adam_b1zero]
+  beta2: [0.99]
+  batch_size: [64]
+  lr: [0.001]
+  seed: [42]

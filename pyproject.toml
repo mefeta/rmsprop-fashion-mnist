@@ -1,0 +1,14 @@
+[project]
+name = "rmsprop-fashion-mnist"
+version = "1.0.0"
+description = "Investigating RMSprop hyperparameter convergence on Fashion-MNIST (undergraduate final project)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+    "mps: needs Apple Metal (MPS); skipped on other machines",
+    "demo: Streamlit dashboard tests",
+]
