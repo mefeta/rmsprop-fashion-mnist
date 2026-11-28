@@ -1,0 +1,28 @@
+[19:59:47] === invocation 2026-11-28T00:59:47+00:00 device=mps configs=['configs/pilot.yaml']
+[19:59:47] stage pilot: 5 runs (5 to train)
+[19:59:47]   rmsprop_b2-0.8_bs32_lr0.001_const_e2_s42-9086a477: start on mps (stage pilot)
+[19:59:50]   rmsprop_b2-0.8_bs32_lr0.001_const_e2_s42-9086a477: epoch 1/2  step 1563  lr 0.001  train_loss 0.4519  val_acc 0.8853  probe_grad_norm 0.49  (1.9s train, 0.3s eval)
+[19:59:52]   rmsprop_b2-0.8_bs32_lr0.001_const_e2_s42-9086a477: epoch 2/2  step 3126  lr 0.001  train_loss 0.2954  val_acc 0.9007  probe_grad_norm 0.563  (1.8s train, 0.3s eval)
+[19:59:52]   rmsprop_b2-0.8_bs32_lr0.001_const_e2_s42-9086a477: finished: completed  best_val_acc=0.9007  time=5s
+[19:59:52] stage pilot: 4 runs left, about 0 min
+[19:59:52]   rmsprop_b2-0.8_bs128_lr0.001_const_e2_s42-85807a55: start on mps (stage pilot)
+[19:59:54]   rmsprop_b2-0.8_bs128_lr0.001_const_e2_s42-85807a55: epoch 1/2  step 391  lr 0.001  train_loss 0.5745  val_acc 0.8602  probe_grad_norm 1.12  (1.2s train, 0.3s eval)
+[19:59:56]   rmsprop_b2-0.8_bs128_lr0.001_const_e2_s42-85807a55: epoch 2/2  step 782  lr 0.001  train_loss 0.3507  val_acc 0.8850  probe_grad_norm 0.855  (1.2s train, 0.3s eval)
+[19:59:56]   rmsprop_b2-0.8_bs128_lr0.001_const_e2_s42-85807a55: finished: completed  best_val_acc=0.885  time=4s
+[19:59:56] stage pilot: 3 runs left, about 0 min
+[19:59:56]   rmsprop_b2-0.999_bs32_lr0.001_const_e2_s42-06470340: start on mps (stage pilot)
+[19:59:59]   rmsprop_b2-0.999_bs32_lr0.001_const_e2_s42-06470340: epoch 1/2  step 1563  lr 0.001  train_loss 0.4618  val_acc 0.8751  probe_grad_norm 1.08  (1.8s train, 0.3s eval)
+[20:00:01]   rmsprop_b2-0.999_bs32_lr0.001_const_e2_s42-06470340: epoch 2/2  step 3126  lr 0.001  train_loss 0.3081  val_acc 0.8962  probe_grad_norm 0.682  (1.9s train, 0.3s eval)
+[20:00:01]   rmsprop_b2-0.999_bs32_lr0.001_const_e2_s42-06470340: finished: completed  best_val_acc=0.8962  time=5s
+[20:00:01] stage pilot: 2 runs left, about 0 min
+[20:00:01]   rmsprop_b2-0.999_bs128_lr0.001_const_e2_s42-35eef696: start on mps (stage pilot)
+[20:00:03]   rmsprop_b2-0.999_bs128_lr0.001_const_e2_s42-35eef696: epoch 1/2  step 391  lr 0.001  train_loss 0.6274  val_acc 0.8632  probe_grad_norm 0.915  (1.2s train, 0.3s eval)
+[20:00:04]   rmsprop_b2-0.999_bs128_lr0.001_const_e2_s42-35eef696: epoch 2/2  step 782  lr 0.001  train_loss 0.3481  val_acc 0.8793  probe_grad_norm 0.964  (1.2s train, 0.3s eval)
+[20:00:04]   rmsprop_b2-0.999_bs128_lr0.001_const_e2_s42-35eef696: finished: completed  best_val_acc=0.8793  time=3s
+[20:00:04] stage pilot: 1 runs left, about 0 min
+[20:00:04]   adam_b1zero_b2-0.999_bs128_lr0.001_const_e2_s42-b0410911: start on mps (stage pilot)
+[20:00:07]   adam_b1zero_b2-0.999_bs128_lr0.001_const_e2_s42-b0410911: epoch 1/2  step 391  lr 0.001  train_loss 0.5805  val_acc 0.8411  probe_grad_norm 1.79  (1.2s train, 0.3s eval)
+[20:00:08]   adam_b1zero_b2-0.999_bs128_lr0.001_const_e2_s42-b0410911: epoch 2/2  step 782  lr 0.001  train_loss 0.3613  val_acc 0.8768  probe_grad_norm 0.965  (1.3s train, 0.3s eval)
+[20:00:08]   adam_b1zero_b2-0.999_bs128_lr0.001_const_e2_s42-b0410911: finished: completed  best_val_acc=0.8768  time=4s
+[20:00:08] stage pilot: 0 runs left, about 0 min
+[20:00:08] === done: {'completed': 5}

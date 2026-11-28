@@ -11,7 +11,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-VAL_ACC_THRESHOLDS = (0.85, 0.88)
+VAL_ACC_THRESHOLDS = (0.85, 0.88, 0.90)  # fixed after the local pilot, before any main run
 SPIKE_FACTOR = 2.0
 EARLY_STEPS = 1000
 EVAL_CHUNK = 2000

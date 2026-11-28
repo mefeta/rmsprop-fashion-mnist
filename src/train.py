@@ -99,8 +99,15 @@ def run_training(cfg: dict, run_dir, ckpt_dir, data: FashionMNISTData, device: t
                                          "steps_per_epoch": steps_per_epoch})
 
     last_path = ckpt_dir / "last.pt"
+    state = None
     if last_path.exists():
-        state = torch.load(last_path, map_location="cpu", weights_only=True)
+        try:
+            state = torch.load(last_path, map_location="cpu", weights_only=True)
+        except Exception as exc:  # e.g. a half-written file after a Colab disconnect: keep it, start again
+            aside = last_path.with_name(f"last.pt.unreadable-{int(time.time())}")
+            os.replace(last_path, aside)
+            log(f"could not read {last_path.name} ({exc!r}); moved it to {aside.name} and restarted the run")
+    if state is not None:
         if state["config_hash"] != cfg["config_hash"]:
             raise RuntimeError(f"{last_path} belongs to a different configuration")
         model.load_state_dict(state["model"])

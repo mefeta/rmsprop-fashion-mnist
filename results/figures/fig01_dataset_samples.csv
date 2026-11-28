@@ -1,0 +1,81 @@
+class_id,class_name,train_index
+0,T-shirt/top,51366
+0,T-shirt/top,4932
+0,T-shirt/top,942
+0,T-shirt/top,30990
+0,T-shirt/top,18837
+0,T-shirt/top,16564
+0,T-shirt/top,2439
+0,T-shirt/top,38436
+1,Trouser,33229
+1,Trouser,37596
+1,Trouser,55856
+1,Trouser,39891
+1,Trouser,48762
+1,Trouser,16260
+1,Trouser,32180
+1,Trouser,43542
+2,Pullover,10563
+2,Pullover,32890
+2,Pullover,18072
+2,Pullover,1345
+2,Pullover,50543
+2,Pullover,4880
+2,Pullover,5393
+2,Pullover,51614
+3,Dress,40306
+3,Dress,36828
+3,Dress,15512
+3,Dress,38702
+3,Dress,31427
+3,Dress,23108
+3,Dress,45862
+3,Dress,27879
+4,Coat,50779
+4,Coat,8480
+4,Coat,43278
+4,Coat,52648
+4,Coat,41451
+4,Coat,42198
+4,Coat,23527
+4,Coat,34921
+5,Sandal,33826
+5,Sandal,53215
+5,Sandal,21240
+5,Sandal,4386
+5,Sandal,15334
+5,Sandal,31428
+5,Sandal,40190
+5,Sandal,56254
+6,Shirt,2934
+6,Shirt,42305
+6,Shirt,19299
+6,Shirt,53182
+6,Shirt,5140
+6,Shirt,15663
+6,Shirt,36812
+6,Shirt,13296
+7,Sneaker,4597
+7,Sneaker,34318
+7,Sneaker,3471
+7,Sneaker,52215
+7,Sneaker,51229
+7,Sneaker,20449
+7,Sneaker,8983
+7,Sneaker,40023
+8,Bag,37665
+8,Bag,25188
+8,Bag,34579
+8,Bag,57089
+8,Bag,12159
+8,Bag,5603
+8,Bag,59790
+8,Bag,35148
+9,Ankle boot,3038
+9,Ankle boot,6455
+9,Ankle boot,56568
+9,Ankle boot,38240
+9,Ankle boot,30807
+9,Ankle boot,37680
+9,Ankle boot,21608
+9,Ankle boot,45801

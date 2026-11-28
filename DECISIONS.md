@@ -6,7 +6,7 @@ Each entry records what was decided and why.
 - `~/Desktop/ML Final Project/` is the project root. It is the empty folder created for this project.
 - The path contains spaces, so every script quotes it.
 
-## D-002: Main training on Google Colab (2026-11-27)
+## D-002: Main training on Google Colab (2026-11-27). Superseded by D-022
 - The original spec said "no Colab". The students then chose to run training on Colab.
 - The work is split:
   - **Local machine:** implementation, tests, smoke tests, benchmark, tiny pilots, analysis, test evaluation, demo and documents.
@@ -110,3 +110,16 @@ Pixel values are scaled to [0, 1]. Their mean and standard deviation are compute
 - The camera-ready paper and its supplementary PDF were copied from the students' Downloads folder into `references/`. That folder is git-ignored and not redistributed.
 - SHA-256 of the paper: 5f794ffac5422299808f42e68e2164b1ba52da307104e1ee4c3216d01b49cc94
 - SHA-256 of the supplementary: e6cbeee6c18d3fa3006b10ff71a8744be6e2df5bb2957ed01aea6004f2d1610d
+
+## D-021: Device for the main experiments (2026-11-27, based on the benchmark)
+- **Benchmark:** the local benchmark (`results/summaries/benchmark_local.md`) trained one full-data epoch per setting.
+  - MPS: 1.8 s per epoch at batch size 32 and 1.4 s at batch size 128.
+  - CPU: fastest with 4 threads, at 8.7 s and 7.2 s per epoch. 8 and 12 threads were slower.
+- **MPS is reproducible.** Two identical one-epoch runs on MPS gave bitwise identical metrics, logs and weights. After one epoch, CPU and MPS probe losses differ by about 1e-3.
+- **Device choice:** all main and extension runs use MPS. Results from different devices are never mixed in one comparison.
+- **Projected time on MPS:** about 18 min for the core stages and about 49 min for all stages.
+
+## D-022: Train locally instead of on Colab (2026-11-27). Supersedes D-002
+- After the benchmark showed the whole plan takes under an hour on the Mac's GPU, the students chose local training.
+- Every stage runs on the Mac, so no results transfer or ingest step is needed.
+- A Colab notebook stays an optional way to reproduce the runs on other hardware. It is not needed for the results.

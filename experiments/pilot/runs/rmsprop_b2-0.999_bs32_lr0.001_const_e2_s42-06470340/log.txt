@@ -1,0 +1,4 @@
+[2026-11-28T00:59:56+00:00] start on mps (stage pilot)
+[2026-11-28T00:59:59+00:00] epoch 1/2  step 1563  lr 0.001  train_loss 0.4618  val_acc 0.8751  probe_grad_norm 1.08  (1.8s train, 0.3s eval)
+[2026-11-28T01:00:01+00:00] epoch 2/2  step 3126  lr 0.001  train_loss 0.3081  val_acc 0.8962  probe_grad_norm 0.682  (1.9s train, 0.3s eval)
+[2026-11-28T01:00:01+00:00] finished: completed  best_val_acc=0.8962  time=5s
