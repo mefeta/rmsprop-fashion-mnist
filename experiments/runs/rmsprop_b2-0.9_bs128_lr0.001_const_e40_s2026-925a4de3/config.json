@@ -1,0 +1,33 @@
+{
+  "epochs": 40,
+  "schedule": "constant",
+  "eps": 1e-08,
+  "weight_decay": 0.0,
+  "momentum": 0.0,
+  "centered": false,
+  "beta1": null,
+  "beta2": 0.9,
+  "bias_correction": false,
+  "train_subset": null,
+  "model": "fashion_cnn",
+  "loss": "cross_entropy",
+  "protocol": 1,
+  "probe_size": 10000,
+  "log_every": 10,
+  "milestone_steps": [
+    391,
+    1955,
+    3910
+  ],
+  "optimizer": "rmsprop",
+  "batch_size": 128,
+  "lr": 0.001,
+  "seed": 2026,
+  "stage": "X5_matched_updates",
+  "split_id": "fmnist-50k10k-seed0-0ed7f23a",
+  "config_hash": "925a4de3",
+  "run_id": "rmsprop_b2-0.9_bs128_lr0.001_const_e40_s2026-925a4de3",
+  "init_hash": "0c962feeaa312d51",
+  "n_train": 50000,
+  "steps_per_epoch": 391
+}

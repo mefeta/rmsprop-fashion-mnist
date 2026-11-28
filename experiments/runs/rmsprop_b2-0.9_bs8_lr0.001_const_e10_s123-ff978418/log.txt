@@ -1,0 +1,12 @@
+[2026-11-28T01:33:38+00:00] start on mps (stage X2_small_batch)
+[2026-11-28T01:33:45+00:00] epoch 1/10  step 6250  lr 0.001  train_loss 0.4080  val_acc 0.8910  probe_grad_norm 0.431  (6.2s train, 0.3s eval)
+[2026-11-28T01:33:52+00:00] epoch 2/10  step 12500  lr 0.001  train_loss 0.3135  val_acc 0.8807  probe_grad_norm 1.66  (6.4s train, 0.3s eval)
+[2026-11-28T01:33:58+00:00] epoch 3/10  step 18750  lr 0.001  train_loss 0.3086  val_acc 0.8935  probe_grad_norm 0.997  (6.1s train, 0.3s eval)
+[2026-11-28T01:34:05+00:00] epoch 4/10  step 25000  lr 0.001  train_loss 0.3191  val_acc 0.8888  probe_grad_norm 1.14  (6.1s train, 0.3s eval)
+[2026-11-28T01:34:11+00:00] epoch 5/10  step 31250  lr 0.001  train_loss 0.3275  val_acc 0.8823  probe_grad_norm 2.71  (5.9s train, 0.3s eval)
+[2026-11-28T01:34:17+00:00] epoch 6/10  step 37500  lr 0.001  train_loss 0.3451  val_acc 0.8861  probe_grad_norm 1.34  (6.1s train, 0.3s eval)
+[2026-11-28T01:34:23+00:00] epoch 7/10  step 43750  lr 0.001  train_loss 0.3639  val_acc 0.8875  probe_grad_norm 6.42  (5.3s train, 0.3s eval)
+[2026-11-28T01:34:29+00:00] epoch 8/10  step 50000  lr 0.001  train_loss 0.3743  val_acc 0.8806  probe_grad_norm 6.95  (6.0s train, 0.3s eval)
+[2026-11-28T01:34:35+00:00] epoch 9/10  step 56250  lr 0.001  train_loss 0.3904  val_acc 0.8766  probe_grad_norm 13  (5.6s train, 0.3s eval)
+[2026-11-28T01:34:41+00:00] epoch 10/10  step 62500  lr 0.001  train_loss 0.4032  val_acc 0.8562  probe_grad_norm 6.79  (5.8s train, 0.3s eval)
+[2026-11-28T01:34:41+00:00] finished: completed  best_val_acc=0.8935  time=63s

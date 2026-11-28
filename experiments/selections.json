@@ -74,5 +74,131 @@
     "selected": 0.99,
     "first_resolved": "2026-11-28T01:18:18+00:00",
     "resolved": "2026-11-28T01:18:18+00:00"
+  },
+  "tuned_lr:rmsprop_b2-0.99_bs128": {
+    "rule": "best tuning-seed validation accuracy on the grid, one x10 extension at an edge (D-012 b)",
+    "arm": {
+      "optimizer": "rmsprop",
+      "beta2": 0.99
+    },
+    "tuning_seed": 42,
+    "lr_tried": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "per_lr": {
+      "0.0001": {
+        "status": "completed",
+        "best_val_acc": 0.8806
+      },
+      "0.001": {
+        "status": "completed",
+        "best_val_acc": 0.9143
+      },
+      "0.01": {
+        "status": "completed",
+        "best_val_acc": 0.8912
+      }
+    },
+    "selected": 0.001,
+    "first_resolved": "2026-11-28T01:43:11+00:00",
+    "resolved": "2026-11-28T01:43:11+00:00"
+  },
+  "tuned_lr:adam_b1-0.9-b2-0.999_bs128": {
+    "rule": "best tuning-seed validation accuracy on the grid, one x10 extension at an edge (D-012 b)",
+    "arm": {
+      "optimizer": "adam",
+      "beta1": 0.9,
+      "beta2": 0.999
+    },
+    "tuning_seed": 42,
+    "lr_tried": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "per_lr": {
+      "0.0001": {
+        "status": "completed",
+        "best_val_acc": 0.8805
+      },
+      "0.001": {
+        "status": "completed",
+        "best_val_acc": 0.9154
+      },
+      "0.01": {
+        "status": "completed",
+        "best_val_acc": 0.9001
+      }
+    },
+    "selected": 0.001,
+    "first_resolved": "2026-11-28T01:43:43+00:00",
+    "resolved": "2026-11-28T01:43:43+00:00"
+  },
+  "tuned_lr:sgd_m-0_bs128": {
+    "rule": "best tuning-seed validation accuracy on the grid, one x10 extension at an edge (D-012 b)",
+    "arm": {
+      "optimizer": "sgd",
+      "momentum": 0.0
+    },
+    "tuning_seed": 42,
+    "lr_tried": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "per_lr": {
+      "0.0001": {
+        "status": "completed",
+        "best_val_acc": 0.286
+      },
+      "0.001": {
+        "status": "completed",
+        "best_val_acc": 0.7682
+      },
+      "0.01": {
+        "status": "completed",
+        "best_val_acc": 0.8697
+      },
+      "0.1": {
+        "status": "completed",
+        "best_val_acc": 0.9123
+      }
+    },
+    "selected": 0.1,
+    "first_resolved": "2026-11-28T01:44:30+00:00",
+    "resolved": "2026-11-28T01:44:30+00:00"
+  },
+  "tuned_lr:adam_b1zero_b2-0.99_bs128": {
+    "rule": "best tuning-seed validation accuracy on the grid, one x10 extension at an edge (D-012 b)",
+    "arm": {
+      "optimizer": "adam_b1zero",
+      "beta2": 0.99
+    },
+    "tuning_seed": 42,
+    "lr_tried": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "per_lr": {
+      "0.0001": {
+        "status": "completed",
+        "best_val_acc": 0.8784
+      },
+      "0.001": {
+        "status": "completed",
+        "best_val_acc": 0.9153
+      },
+      "0.01": {
+        "status": "completed",
+        "best_val_acc": 0.8974
+      }
+    },
+    "selected": 0.001,
+    "first_resolved": "2026-11-28T01:45:34+00:00",
+    "resolved": "2026-11-28T01:45:34+00:00"
   }
 }
