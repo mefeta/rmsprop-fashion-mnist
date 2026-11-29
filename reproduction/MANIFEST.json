@@ -1,14 +1,11 @@
 {
  "description": "Files copied unchanged from the students' MLproj Colab package and its result downloads. sha256 per file.",
  "sources": {
-  "code, notebooks/colab_sweep.ipynb, notes": "MLproj Colab package (MLproj_colab.zip, sha256 0c2911c2dd69418b1f480f90754a863d7f820fc12e0a2456911e7366e356e3fb); identical to ~/Desktop/MLproj",
   "notebooks/colab_extra_runs.ipynb": "notebook for the extra runs (seeds 1-2, CIFAR-100 seed 1, SGD momentum 0); same code, new run lists only",
-  "runs/, logs/": "Colab download extra_results.zip (sha256 4262a819280abe1472ed4853aa0146236d95011befa841c5c0c5d501d8f8937c), 2026-11-29; its 29 seed-0 files are byte-identical to the earlier MLproj_results.zip (sha256 85161331dcd69ceab6ced632dc73b379208a2109bb7b5b543539153243c82a31)"
+  "runs/, logs/": "Colab download extra_results.zip (sha256 4262a819280abe1472ed4853aa0146236d95011befa841c5c0c5d501d8f8937c), 2026-11-29; its 29 seed-0 files are byte-identical to the earlier MLproj_results.zip (sha256 85161331dcd69ceab6ced632dc73b379208a2109bb7b5b543539153243c82a31)",
+  "notes": "MLproj Colab package (MLproj_colab.zip, sha256 0c2911c2dd69418b1f480f90754a863d7f820fc12e0a2456911e7366e356e3fb)"
  },
  "files": {
-  "code/common.py": "405e985bda41a980fdc76352d97ec22baf702fc45cf3989113010effc3d0e625",
-  "code/sweep.py": "a80dd9128ed3f0cf415e83ae31f6271592dbe2fb8e3a3abc7bde6e1dae805d02",
-  "code/train.py": "091ad48aae8914308ff9dcbdaab7cf841007dd6c91faa61dad2f816a889d0163",
   "logs/main/cifar100_rmsprop_bs16_b0.8_s0.log": "e03f4ace7fd587ff225b699a8f044880eb1a3b984a85499b37f5c1c14488e9e6",
   "logs/main/cifar100_rmsprop_bs16_b0.95_s0.log": "995a71c743e2597fe5c26549fb15e41e59e806259c8e967db23ac4ce58e45a4a",
   "logs/main/cifar100_rmsprop_bs16_b0.95_s1.log": "3e7f9678e9bf30f978a9cbbade2ebc0dbaa1dcdb31ff59aeeb09e8ac1bd5515c",
@@ -63,7 +60,6 @@
   "logs/sgd_momentum0/cifar10_sgd_bs16_b0_s0.log": "e7b03553ded9107386adade27e1f1a33988d217c3e994449a0eb2751d510fdae",
   "logs/sgd_momentum0/cifar10_sgd_bs32_b0_s0.log": "ed72c4c0ea2685efd933a5774efe30f213d124d37f446d1666895cd69c163294",
   "notebooks/colab_extra_runs.ipynb": "6943365aa053d581e548a3e05933e45ca3b061bb80da9af111a88ca35b28e3e1",
-  "notebooks/colab_sweep.ipynb": "6bf48dea49f2018af36fbbae8d93d36686a691ef9b02d19503a66f5fcac15ec8",
   "notes/colab_package_README.md": "5d0b5bea943dd3a13a613849d77be1c913ddbb6620d9095b250fe205f7401858",
   "notes/registered_prediction.md": "c16701b1199b17f27c1d03cd417f5a684588c28d17f3c604b134db7360c19541",
   "runs/main/cifar100_rmsprop_bs16_b0.8_s0.jsonl": "565653449d2b525bdebbf0444a12f2cd27b717036ad5d22623f589dc4ada3da9",
@@ -119,5 +115,14 @@
   "runs/main/cifar10_sgd_bs32_b0_s0.jsonl": "d2d0556bd95c85819d469507aff189a8425496cacd589ffd6ddccb38db08f984",
   "runs/sgd_momentum0/cifar10_sgd_bs16_b0_s0.jsonl": "0f14aaec4ce8e7579fe4afa959980562e743d930e39b693b421491eb5db319d0",
   "runs/sgd_momentum0/cifar10_sgd_bs32_b0_s0.jsonl": "750a4a6b2bf523f3a948ef90f45e9f400b1867171e50dd671eb5f3d4ade46594"
+ },
+ "training_code": {
+  "note": "Paths relative to the project root. Byte-identical to the code in MLproj_colab.zip that trained every run.",
+  "files": {
+   "src/cifar/train.py": "091ad48aae8914308ff9dcbdaab7cf841007dd6c91faa61dad2f816a889d0163",
+   "src/cifar/common.py": "405e985bda41a980fdc76352d97ec22baf702fc45cf3989113010effc3d0e625",
+   "src/cifar/sweep.py": "a80dd9128ed3f0cf415e83ae31f6271592dbe2fb8e3a3abc7bde6e1dae805d02",
+   "notebooks/cifar_colab_sweep.ipynb": "6bf48dea49f2018af36fbbae8d93d36686a691ef9b02d19503a66f5fcac15ec8"
+  }
  }
 }

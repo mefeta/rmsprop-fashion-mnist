@@ -145,4 +145,4 @@ Pixel values are scaled to [0, 1]. Their mean and standard deviation are compute
 - **SGD.** The first SGD runs used `train.py`'s default momentum of 0.9; the released code uses 0 (`docs/original_code_analysis.md`). We added SGD with momentum 0 (batch sizes 16 and 32, 10 epochs) in a separate folder, because run names do not include the momentum. Both are reported; only momentum 0 is compared with the paper.
 - **Seeds.** Seed 0 alone is not enough near a threshold (the paper's own SD at batch size 8, β2 = 0.95 is 32 points). Seeds 1–2 were added for CIFAR-10 on both sides of the paper's jumps and of the 90% cutoff (8 settings); seed 1 for CIFAR-100 on both sides of its 90% cutoff (6 settings).
 - **Correction before training.** The first list reused the CIFAR-10 settings for CIFAR-100, which put three CIFAR-100 runs far below the cutoff and missed the settings just above it. It was corrected before any of these runs started.
-- **Same code.** `reproduction/code/` was not changed; the notebooks only choose which runs to start.
+- **Same code.** The training code (now `src/cifar/`) was not changed; the notebooks only choose which runs to start.

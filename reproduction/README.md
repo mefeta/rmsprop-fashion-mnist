@@ -7,17 +7,22 @@ The Fashion-MNIST study in the rest of the project is the second part of the add
 
 | Path | Contents |
 |---|---|
-| `code/` | Training code: `train.py` (one run), `sweep.py` (a grid of runs, skips finished ones), `common.py` (run names, log reading) |
-| `notebooks/colab_sweep.ipynb` | Colab notebook for the first grid (seed 0, both datasets, SGD baselines) |
 | `notebooks/colab_extra_runs.ipynb` | Colab notebook for the extra runs: seeds 1–2, CIFAR-100 seed 1, SGD with momentum 0 |
 | `notes/registered_prediction.md` | Our CIFAR-100 prediction and its scoring rule, written before the CIFAR-100 runs |
 | `notes/colab_package_README.md` | Instructions that came with the Colab package |
 | `runs/main/` | One `.jsonl` file per run (one line per epoch): 49 RMSprop runs and 2 SGD runs with momentum 0.9 |
 | `runs/sgd_momentum0/` | 2 SGD runs with momentum 0 |
 | `logs/` | The console log of every run |
-| `MANIFEST.json` | SHA-256 of every file here, and where each file came from |
+| `MANIFEST.json` | SHA-256 of every file here and of the training code in `src/cifar/`, and where each file came from |
+
+The training code and the first notebook live in the main code tree:
+- `src/cifar/train.py` (one run), `src/cifar/sweep.py` (a grid of runs, skips finished ones), `src/cifar/common.py` (run names, log reading): byte-identical to the code that trained every run here;
+- `src/cifar/analysis/threshold.py` and `tables.py`: the registered scoring script and its tables; `src/cifar/toy/`: a toy example;
+- `notebooks/cifar_colab_sweep.ipynb`: the Colab notebook for the first grid (seed 0, both datasets, SGD baselines).
 
 The code is our own re-implementation of the paper's released setup. It does not copy the released code, which has no license.
+
+On Colab the code sat in `My Drive/MLproj/src/`, so the notebooks call `src/train.py`; in this repository the same files are in `src/cifar/`.
 
 ## Training setup (same for every run)
 
@@ -50,7 +55,8 @@ That is 53 runs in total; all finished and none produced NaN.
 - **Seeds.** Seed 0 covers every setting. Seeds 1–2 (CIFAR-10) and seed 1 (CIFAR-100) were added only next to the thresholds, where a single run is least reliable. Tables show the number of seeds behind each value.
 - **Epochs.** 20 epochs instead of the paper's 100, so the comparison with Table 2 is approximate. Table 3 (epoch 10) can be compared directly.
 - **Prediction timing.** The prediction note is dated 2026-11-27 in its text, before the CIFAR-100 runs. The Colab package had no git history, so this order cannot be checked independently.
-- **Same code for every run.** `code/` was not changed between the first grid and the extra runs; the notebooks only choose which runs to start.
+- **Same code for every run.** The training code was not changed between the first grid and the extra runs; the notebooks only choose which runs to start.
+- **Two scoring implementations agree.** `src/cifar/analysis/threshold.py` (the registered scoring script) brackets each threshold between grid points and interpolates β2*; `src/reproduction.py` uses the grid point. On these runs both give the same brackets and the verdict "fails".
 
 ## Analysis
 

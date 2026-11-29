@@ -90,7 +90,7 @@ Notes:
 - **Resuming.** The runner skips finished runs and resumes unfinished ones, so any experiment command can be repeated safely.
 - **Determinism.** Runs are deterministic on a given device. MPS and CPU results agree within about 1e-3 in loss, not bit for bit.
 - **Optional Colab path.** It is described in `docs/colab_guide.md`. The reported Fashion-MNIST results were produced locally on MPS.
-- **ResNet-18 / CIFAR runs.** They need a GPU; `reproduction/notebooks/` has the Colab notebooks and `reproduction/code/` the training code.
+- **ResNet-18 / CIFAR runs.** They need a GPU; the training code is in `src/cifar/`, and the Colab notebooks are `notebooks/cifar_colab_sweep.ipynb` and `reproduction/notebooks/colab_extra_runs.ipynb`. The registered scoring script `src/cifar/analysis/threshold.py --results <folder>` writes its output into the folder it reads, so run it on a copy of `reproduction/runs/main`.
 
 ## Repository layout
 | Path | Contents |

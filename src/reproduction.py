@@ -2,7 +2,7 @@
 
   python -m src.reproduction        tables, figures and key numbers from reproduction/runs/
 
-The runs were trained on Colab with the students' code in reproduction/code/ (their own
+The runs were trained on Colab with the students' code in src/cifar/ (their own
 re-implementation of the paper's released setup: torchvision ResNet-18 with its 1000-way output,
 Adam with beta1 = 0, lr 1e-3 divided by sqrt(epoch) after the first epoch, BatchNorm kept in eval
 mode as in the released code, no augmentation, 20 epochs). This module only reads the records:

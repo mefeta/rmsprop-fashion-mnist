@@ -39,6 +39,8 @@ def test_manifest_matches_the_copied_files():
     assert manifest["files"], "empty manifest"
     for rel, digest in manifest["files"].items():
         assert hashlib.sha256((rep.REPRO_DIR / rel).read_bytes()).hexdigest() == digest, rel
+    for rel, digest in manifest["training_code"]["files"].items():   # src/cifar/: the code that trained the runs
+        assert hashlib.sha256((rep.PROJECT_ROOT / rel).read_bytes()).hexdigest() == digest, rel
 
 
 def test_records_load_completely():
