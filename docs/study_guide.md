@@ -8,7 +8,7 @@
 3. The key technical point: torch RMSprop, Adam with β1 = 0, and the paper's algorithms
 4. Every equation used in the slides
 5. Guide to the code
-6. Instructor questions and answers (6A general, 6B our code, 6C our results)
+6. Instructor questions and answers (6A general, 6B our code, 6C our results, 6D the reproduction)
 7. Before-submission checklist
 
 ---
@@ -77,6 +77,13 @@ So every weight has its own $v$ and its own effective step size.
 9. The configuration chosen on validation data (RMSprop, β2 = 0.99, batch size 32, lr $10^{-3}$) reaches 91.26 ± 0.17% test accuracy `[table_test_results]`.
 10. All results are finite-time, empirical measurements.
     They cannot prove or disprove the paper's convergence theorems.
+
+**The reproduction part, in five sentences** (results_analysis §13, `reproduction/README.md`):
+1. We re-ran the paper's own experiment, ResNet-18 on CIFAR-10, in the setting of its released code (Adam with β1 = 0, lr 1e-3/√epoch, BatchNorm kept in eval mode), for 20 epochs instead of 100 (53 runs on Colab).
+2. The epoch-10 accuracies match the paper's Table 3: RMSprop β2 = 0.99 at batch size 16 reaches 95.86 ± 0.25% train / 69.95 ± 0.36% test (paper 95.41 / 70.02) `[table_repro_table3]`.
+3. Batch size 8 with β2 = 0.8 collapses to chance (10%), and the β2 threshold moves toward 1 as the batch shrinks: 0.95 (bs 32), 0.99 (bs 16), 0.99 (bs 8) `[table_repro_thresholds]`.
+4. SGD only matches the paper with momentum 0, as in the released code; with momentum 0.9 it is far better than the paper's SGD.
+5. Our prediction that CIFAR-100 needs a larger β2 than CIFAR-10 is not supported: with seed means, the thresholds are the same at every batch size.
 
 ---
 
@@ -1051,6 +1058,41 @@ So per update, larger batches make more progress, because each update uses more 
 Per epoch, batch size 32 matches or beats 128 for β2 ≥ 0.9, and batch size 8 is behind unless β2 ≥ 0.99 (results_analysis §3).
 This is why the number of updates is a confounder when we compare accuracy *between* batch sizes; it does not change the β2 ranking *within* one batch size.
 
+### 6D. Questions about the reproduction (ResNet-18, CIFAR)
+
+#### D1. Which part of your project is the reproduction, and which is the additional analysis?
+The reproduction re-runs the paper's own experiment: ResNet-18 on CIFAR-10, compared with its Tables 2 and 3 (`reproduction/`, results_analysis §13).
+The additional analysis has two parts: the CIFAR-100 prediction, and the Fashion-MNIST study with 111 runs (sections B–F of the demo).
+
+#### D2. Why did you copy the strange settings of the released code, like frozen BatchNorm?
+To reproduce the paper's numbers, we need the paper's setting, and the paper's numbers come from that code (`docs/original_code_analysis.md`).
+A "cleaner" ResNet would test a different setting. The frozen BatchNorm, the 1000-way output layer, Adam with β1 = 0 and the per-epoch learning-rate decay are all in the released code; we re-implemented them without copying its code (it has no license).
+
+#### D3. You trained 20 epochs, the paper 100. Is that still a reproduction?
+For Table 3, yes: it reports epoch 10, and our runs pass epoch 10, so the comparison is direct and matches within 0.5 points for RMSprop.
+For Table 2, only approximately: our values at β2 = 0.99 are close (97.5–99.7% vs 99.7–99.8%), but some middle settings were still improving at epoch 20 (bs 32, β2 = 0.9: 76.25% at epoch 10, 81.03% at epoch 20, paper 96.72% after 100). That is why our thresholds are one grid step higher at batch sizes 16 and 32.
+
+#### D4. How did you define the "threshold"?
+Per batch size, the smallest β2 whose final training accuracy reaches 90% of the best one in that row (seed means).
+We wrote this rule down before the CIFAR-100 runs (`reproduction/notes/registered_prediction.md`). Applied to the paper's own Table 2, it gives the paper's reading (0.99, 0.95, 0.9), which is a good check of the rule (`tests/test_reproduction.py`).
+
+#### D5. Why are there SGD runs with momentum 0.9 and with momentum 0?
+The first SGD runs used our training script's default, momentum 0.9. The released code uses momentum 0, although its README says "with momentum".
+With momentum 0 we match the paper's Table 3 (63.87% vs 65.89% train at batch size 16); with 0.9 we get 91.47%. We report both and compare only momentum 0 with the paper (D-025).
+
+#### D6. Why do some settings have 3 seeds and others only 1?
+Colab time was limited. Seed 0 covers the whole grid; extra seeds were added only next to the thresholds, where one run is least reliable (the paper's own SD at batch size 8, β2 = 0.95 is 32 points).
+On CIFAR-10, our seeds agree on which side of the cutoff each setting is, but single runs can vary a lot near it (bs 16, β2 = 0.9: 53.8–68.8%).
+
+#### D7. Your CIFAR-100 prediction failed. Is that a problem?
+No. A pre-stated prediction is useful because it can fail.
+With seed 0 alone it looked "partly" true, but a second seed moved two settings across the cutoff, and with seed means the thresholds are equal to CIFAR-10's.
+This fits the idea that the threshold depends on the number of mini-batches per epoch (the same 50,000 images for both datasets), not on the number of classes. With two seeds, a small effect is not excluded.
+
+#### D8. Does the reproduction explain why Fashion-MNIST did not collapse?
+Partly. In the paper's setting, the collapse at batch size 8, β2 = 0.8 happens by epoch 6, so 10 epochs would have been enough to see one. Training length alone is therefore an unlikely reason.
+The remaining differences (dataset, architecture with frozen BatchNorm, optimizer variant, schedule) were not separated.
+
 ---
 
 ## 7. Before-submission checklist
@@ -1105,6 +1147,8 @@ Tick every item yourselves.
 | D-021 Device for the main experiments | The benchmark showed MPS is fast and reproducible on this machine; devices are never mixed in one comparison. |
 | D-022 Train locally | The whole plan takes under an hour on the Mac's GPU, so Colab was not needed; it remains an optional way to reproduce the runs. |
 | D-023 Schedule labels and X4's per-update arm | The per-update $\eta_1/\sqrt t$ is not the paper's mini-batch schedule; its result was pre-declared as a scale effect; `adam_b1zero` is "Algorithm 2 style". |
+| D-024 Add a reproduction | The course also asks for a reproduction; the ResNet-18 / CIFAR runs re-create the paper's Tables 2–3 in the released-code setting, copied in unchanged with checksums. |
+| D-025 Extra Colab runs | SGD with momentum 0 (as in the released code) and more seeds next to the thresholds; the seed list was corrected before training. |
 
 ### 7.5 Final preparation
 - [ ] Practise all questions in §6 aloud, especially A6, A12, A13, B5, B6, C3, C5 and C10.

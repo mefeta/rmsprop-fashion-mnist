@@ -1,0 +1,76 @@
+[start] cifar10_sgd_bs32_b0_s0 on cuda, 1563 steps/epoch, bn=eval, head=official1000
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/MLproj/src/train.py", line 237, in <module>
+    main()
+    ~~~~^^
+  File "/content/drive/MyDrive/MLproj/src/train.py", line 182, in main
+    out = model(normalize(Xtr[idx]))
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torchvision/models/resnet.py", line 285, in forward
+    return self._forward_impl(x)
+           ~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torchvision/models/resnet.py", line 275, in _forward_impl
+    x = self.layer3(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torchvision/models/resnet.py", line 100, in forward
+    identity = self.downsample(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/batchnorm.py", line 210, in forward
+    return F.batch_norm(
+           ~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        self.eps,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py", line 2904, in batch_norm
+    return torch.batch_norm(
+           ~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<7 lines>...
+        torch.backends.cudnn.enabled,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+KeyboardInterrupt
+[start] cifar10_sgd_bs32_b0_s0 on cuda, 1563 steps/epoch, bn=eval, head=official1000
+[cifar10_sgd_bs32_b0_s0] ep   1 lr 1.00e-03 loss 2.2474 train  33.26 test  33.13 |g| 15.9 35s
+[cifar10_sgd_bs32_b0_s0] ep   2 lr 1.00e-03 loss 1.6778 train  43.07 test  42.92 |g| 15.9 29s
+[cifar10_sgd_bs32_b0_s0] ep   3 lr 7.07e-04 loss 1.5201 train  46.98 test  46.76 |g| 15.7 30s
+[cifar10_sgd_bs32_b0_s0] ep   4 lr 5.77e-04 loss 1.4416 train  46.59 test  45.80 |g| 16 31s
+[cifar10_sgd_bs32_b0_s0] ep   5 lr 5.00e-04 loss 1.3875 train  51.14 test  50.78 |g| 16.6 33s
+[cifar10_sgd_bs32_b0_s0] ep   6 lr 4.47e-04 loss 1.3453 train  52.84 test  52.06 |g| 17.3 32s
+[cifar10_sgd_bs32_b0_s0] ep   7 lr 4.08e-04 loss 1.3072 train  53.80 test  52.55 |g| 17.5 31s
+[cifar10_sgd_bs32_b0_s0] ep   8 lr 3.78e-04 loss 1.2766 train  54.55 test  53.23 |g| 18.2 31s
+[cifar10_sgd_bs32_b0_s0] ep   9 lr 3.54e-04 loss 1.2474 train  55.98 test  54.74 |g| 18.5 33s
+[cifar10_sgd_bs32_b0_s0] ep  10 lr 3.33e-04 loss 1.2222 train  55.13 test  54.11 |g| 19.1 33s
+[done] cifar10_sgd_bs32_b0_s0

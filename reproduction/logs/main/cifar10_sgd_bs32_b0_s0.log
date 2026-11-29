@@ -1,0 +1,12 @@
+[start] cifar10_sgd_bs32_b0_s0 on cuda, 1563 steps/epoch, bn=eval, head=official1000
+[cifar10_sgd_bs32_b0_s0] ep   1 lr 1.00e-03 loss 1.7320 train  49.75 test  48.91 |g| 9.15 41s
+[cifar10_sgd_bs32_b0_s0] ep   2 lr 1.00e-03 loss 1.2801 train  56.29 test  54.41 |g| 9.12 35s
+[cifar10_sgd_bs32_b0_s0] ep   3 lr 7.07e-04 loss 1.0761 train  65.76 test  63.03 |g| 9.47 35s
+[cifar10_sgd_bs32_b0_s0] ep   4 lr 5.77e-04 loss 0.9403 train  68.58 test  64.33 |g| 10.1 34s
+[cifar10_sgd_bs32_b0_s0] ep   5 lr 5.00e-04 loss 0.8523 train  71.52 test  66.15 |g| 10.6 37s
+[cifar10_sgd_bs32_b0_s0] ep   6 lr 4.47e-04 loss 0.7702 train  75.24 test  68.35 |g| 11.2 36s
+[cifar10_sgd_bs32_b0_s0] ep   7 lr 4.08e-04 loss 0.7030 train  77.13 test  68.97 |g| 11.7 35s
+[cifar10_sgd_bs32_b0_s0] ep   8 lr 3.78e-04 loss 0.6370 train  79.98 test  69.07 |g| 12.3 36s
+[cifar10_sgd_bs32_b0_s0] ep   9 lr 3.54e-04 loss 0.5794 train  82.90 test  69.98 |g| 12.9 37s
+[cifar10_sgd_bs32_b0_s0] ep  10 lr 3.33e-04 loss 0.5222 train  83.33 test  69.51 |g| 13.4 35s
+[done] cifar10_sgd_bs32_b0_s0

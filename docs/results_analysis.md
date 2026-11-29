@@ -1,6 +1,6 @@
 # Results analysis
 
-This document answers RQ1–RQ5 and checks H1–H4 from `docs/methodology.md`, using only the raw run records in `experiments/runs/`.
+This document answers RQ1–RQ5 and checks H1–H4 from `docs/methodology.md`, using only the raw run records in `experiments/runs/`. Section 13 adds the reproduction of the paper on CIFAR-10 and the CIFAR-100 extension, from `reproduction/runs/`.
 
 **How to trace a number.** Every number comes from a generated file named in brackets, for example `[table_rmsprop_beta2_batch]` means `results/tables/table_rmsprop_beta2_batch.csv` (or the `.md`/`.tex` version). Paired per-seed differences were computed with `src/analysis.py: paired_difference`.
 
@@ -19,6 +19,7 @@ This document answers RQ1–RQ5 and checks H1–H4 from `docs/methodology.md`, u
 5. **RMSprop vs paper-code-style Adam (β1 = 0).** They reach nearly the same accuracy. RMSprop's final training loss is consistently a little higher, and the gap grows with β2 (H4).
 6. **SGD.** At the shared learning rate of 1e-3 it is far behind (76.25%). With the same tuning budget it reaches 90.94%, close to the adaptive methods.
 7. **Test accuracy of the selected configuration:** 91.26 ± 0.17%. The configuration is RMSprop, β2 = 0.99, batch size 32, lr 1e-3, chosen on validation data only `[table_test_results]`.
+8. **Reproduction (Section 13).** With the paper's own setting (ResNet-18, CIFAR-10), the epoch-10 accuracies match the paper's Table 3, the accuracy jumps appear, and batch size 8 with β2 = 0.8 collapses to chance. Our CIFAR-100 prediction (it needs a larger β2) is **not supported**: with seed means, its thresholds equal CIFAR-10's.
 
 ## 1. Data, coverage and checks
 - **Coverage:** 111 unique runs; every planned run of stages C, D, E and extensions X1–X5 exists and completed `[table_coverage]`. Shared configurations were trained once and reused (D-010).
@@ -212,5 +213,28 @@ At batch size 128, X1 and X4 show that the optimizer variant and the schedule ch
 ## 12. Future work
 - More seeds, longer training with a decaying learning rate, and a finer β2 grid between 0.95 and 0.99 at batch size 8.
 - Implement the paper's Algorithm 1 initialization, to separate the effect of initialization from the effect of β2.
-- Other architectures (with BatchNorm) and harder datasets, for example CIFAR-10 with a small ResNet, to see whether our "softer" behaviour becomes the paper's collapse.
+- Other architectures and harder datasets. Section 13 does this for ResNet-18 on CIFAR-10 and CIFAR-100; the paper's collapse does appear there.
 - A wider SGD learning-rate range, and SGD with momentum.
+
+## 13. Reproduction: ResNet-18 on CIFAR-10, and the CIFAR-100 extension
+These runs re-create the paper's own experiment in the setting of its released code (ResNet-18 with BatchNorm in evaluation mode, Adam with β1 = 0, lr 1e-3/√epoch), trained on Colab for 20 epochs instead of 100. Setup, run list and provenance: `reproduction/README.md`; decisions D-024 and D-025. Numbers are from `[table_repro_table3]`, `[table_repro_table2]`, `[table_repro_cifar100]` and `[table_repro_thresholds]`; seeds per cell are given in brackets in those tables.
+
+### 13.1 Observations
+- **Records.** 53 runs, all finished, none with NaN.
+- **Table 3 (epoch 10) is reproduced.** RMSprop with β2 = 0.99 reaches 95.86 ± 0.25% train / 69.95 ± 0.36% test at batch size 16 (3 seeds; paper 95.41 / 70.02) and 97.71 / 70.09% at batch size 32 (1 seed; paper 97.92 / 70.44). SGD with momentum 0 reaches 63.87 / 61.24% (batch size 16; paper 65.89 / 62.62) and 55.13 / 54.11% (32; paper 57.87 / 56.18).
+- **SGD momentum matters.** With momentum 0.9 (the first runs), SGD reaches 91.47 / 70.82% and 83.33 / 69.51% at epoch 10, far from the paper. This supports the code analysis: the paper's "SGD" is plain SGD.
+- **Table 2 (final training accuracy).** After 20 epochs, batch size 8 with β2 = 0.8 collapses to chance (10.00%, stopped at epoch 11), as in the paper after 100 epochs. β2 = 0.99 reaches 97.50 ± 0.53% (bs 8), 99.01 ± 0.20% (bs 16) and 99.74% (bs 32), close to the paper's 99.7–99.8%. In between, our values are lower than the paper's at batch sizes 16 and 32 (for example bs 32, β2 = 0.9: 81.03 ± 1.14% vs 96.72%), and higher at batch size 8 with β2 = 0.9 (60.08%, 1 seed, vs 10.00%) and 0.95 (67.89 ± 2.14% vs 44.53 ± 32.09%).
+- **Thresholds (90%-of-best rule).** CIFAR-10: 0.99 (bs 8), 0.99 (bs 16), 0.95 (bs 32); all three seeds agree on each side of the cutoff. The same rule applied to the paper's Table 2 gives 0.99, 0.95 and 0.9. So the threshold moves towards 1 as the batch shrinks in both, and ours is one grid step higher at batch sizes 16 and 32.
+- **Seed spread near the threshold.** At batch size 16 with β2 = 0.9, the three seeds end at 68.8, 63.2 and 53.8% (SD 7.58), like the paper's large SDs at the same settings.
+- **CIFAR-100.** The accuracy also jumps: at batch size 8, from 28.63% (β2 = 0.95, 1 seed) to 88.49 ± 3.64% (0.99) and 97.17 ± 0.09% (0.999). Test accuracy stays low (at most 35.89%), because the setting has no augmentation and keeps BatchNorm frozen.
+- **The CIFAR-100 prediction.** The prediction was that CIFAR-100 needs a larger β2 than CIFAR-10 at the same batch size. With seed 0 only, the verdict was "partly" (higher threshold at batch size 8 only). Seed 1 moved two cells across the cutoff (bs 8, β2 = 0.99: 85.9% → 91.1%; bs 32, β2 = 0.9: 84.5% → 89.8%). With seed means, the CIFAR-100 thresholds equal CIFAR-10's at all three batch sizes, so by the registered scoring the prediction **fails**.
+
+### 13.2 Possible explanations (not tested)
+- **Shorter training.** Our thresholds are one step higher than the paper's at batch sizes 16 and 32, where several settings were still improving at epoch 20 (bs 32, β2 = 0.9: 76.25% at epoch 10, 81.03% at epoch 20). With 100 epochs they might pass the cutoff.
+- **The prediction.** The registered fallback reading is that the threshold is driven by the number of mini-batches per epoch (the same for both datasets, 50,000 images), not by how noisy the gradients are. Two seeds and a five-value grid cannot separate small differences, so a small effect is not excluded.
+
+### 13.3 Limitations
+- 20 epochs, not 100; Table 2 is compared only approximately.
+- 1–3 seeds per cell (3 only next to the CIFAR-10 thresholds, 2 for CIFAR-100); cells away from the thresholds have one seed.
+- The prediction note's date cannot be checked independently (the Colab package had no git history).
+- One GPU type is not guaranteed across Colab sessions, and the run files do not record the GPU model.

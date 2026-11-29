@@ -133,3 +133,13 @@ All review findings were resolved by rewording; no result changed. See `docs/res
 - **Benchmark timings:** the timings come from runs on a machine that was also doing other light work. They are descriptive only.
 - **"Unstable" rule:** the rule is relative. At very small losses (the X5 runs) it flags small absolute changes.
 - **Selection near-tie:** the final selection is a near-tie with β2 = 0.95, at batch size 32.
+
+## 11. Reproduction records (ResNet-18 / CIFAR, added 2026-11-29)
+The independent review in §9 took place before the reproduction was added, so it did not cover it. These checks did:
+- **Provenance:** every file in `reproduction/` matches its SHA-256 in `reproduction/MANIFEST.json` (`tests/test_reproduction.py`). The training code is identical to the Colab package that was uploaded, and the 29 seed-0 run files in the final download are byte-identical to the earlier download.
+- **Completeness:** all 53 runs finished (20 epochs, 10 for SGD, or the "dead" stop), and none has a non-finite value.
+- **Paper numbers:** the paper's Tables 2–3 in `src/reproduction.py` match the values copied from the PDF in `docs/paper_analysis.md` §9.
+- **Threshold rule:** applied to the paper's own Table 2, it gives the paper's reading (0.99, 0.95, 0.9), and the scoring function returns holds / partly / fails as written in the registered prediction (unit tests).
+- **Known gaps:** the SGD momentum is not stored in the run files (the folder is the record); one SGD start was interrupted by hand before any epoch was saved; the prediction note's date cannot be checked independently; the run files do not record the GPU model.
+- **Tests:** the full suite (77 tests) passes, and `scripts/verify_results.py` still passes 6/6.
+

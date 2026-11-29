@@ -1,0 +1,22 @@
+[start] cifar10_rmsprop_bs16_b0.99_s1 on cuda, 3125 steps/epoch, bn=eval, head=official1000
+[cifar10_rmsprop_bs16_b0.99_s1] ep   1 lr 1.00e-03 loss 1.6116 train  56.29 test  54.35 |g| 4.35 112s
+[cifar10_rmsprop_bs16_b0.99_s1] ep   2 lr 1.00e-03 loss 1.1583 train  63.09 test  59.86 |g| 4.47 108s
+[cifar10_rmsprop_bs16_b0.99_s1] ep   3 lr 7.07e-04 loss 0.8971 train  72.89 test  66.64 |g| 4.92 108s
+[cifar10_rmsprop_bs16_b0.99_s1] ep   4 lr 5.77e-04 loss 0.7325 train  79.46 test  69.65 |g| 5.7 108s
+[cifar10_rmsprop_bs16_b0.99_s1] ep   5 lr 5.00e-04 loss 0.5869 train  84.56 test  70.64 |g| 6.34 105s
+[cifar10_rmsprop_bs16_b0.99_s1] ep   6 lr 4.47e-04 loss 0.4613 train  88.62 test  70.57 |g| 7.37 106s
+[cifar10_rmsprop_bs16_b0.99_s1] ep   7 lr 4.08e-04 loss 0.3574 train  91.06 test  70.11 |g| 8.05 106s
+[cifar10_rmsprop_bs16_b0.99_s1] ep   8 lr 3.78e-04 loss 0.2924 train  93.92 test  70.84 |g| 9.73 105s
+[cifar10_rmsprop_bs16_b0.99_s1] ep   9 lr 3.54e-04 loss 0.2169 train  95.39 test  70.71 |g| 9.22 109s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  10 lr 3.33e-04 loss 0.1731 train  96.06 test  70.30 |g| 9.08 106s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  11 lr 3.16e-04 loss 0.1393 train  96.09 test  69.90 |g| 10.1 107s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  12 lr 3.02e-04 loss 0.1143 train  97.80 test  70.36 |g| 8.82 107s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  13 lr 2.89e-04 loss 0.0979 train  97.00 test  69.70 |g| 9.11 105s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  14 lr 2.77e-04 loss 0.1066 train  98.20 test  70.99 |g| 10.5 104s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  15 lr 2.67e-04 loss 0.0802 train  97.76 test  70.46 |g| 8.7 108s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  16 lr 2.58e-04 loss 0.0760 train  97.92 test  70.19 |g| 8.97 106s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  17 lr 2.50e-04 loss 0.0590 train  98.67 test  70.96 |g| 8.45 105s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  18 lr 2.43e-04 loss 0.0554 train  98.78 test  70.78 |g| 8.05 105s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  19 lr 2.36e-04 loss 0.0544 train  99.22 test  71.21 |g| 7.78 107s
+[cifar10_rmsprop_bs16_b0.99_s1] ep  20 lr 2.29e-04 loss 0.0531 train  98.86 test  70.61 |g| 8.21 99s
+[done] cifar10_rmsprop_bs16_b0.99_s1

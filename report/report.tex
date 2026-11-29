@@ -69,6 +69,7 @@
 
 % Numbers from the experiments: \res{key}. An unknown key prints ??key?? and warns.
 \input{../results/tables/macros.tex}
+\input{../results/tables/repro_macros.tex}
 
 \newcommand{\adamz}{Adam($\beta_1{=}0$)}
 \newcommand{\fig}[1]{../results/figures/#1.pdf}
@@ -79,8 +80,8 @@
 \begin{center}
   {\LARGE\bfseries Investigating RMSprop Hyperparameter Convergence\\[2pt] on Fashion-MNIST\par}
   \vspace{4pt}
-  {\large An empirical study of $\beta_2$, batch size and learning rate,
-  based on Shi, Li, Hong and Sun (ICLR 2021)\par}
+  {\large A reproduction of Shi, Li, Hong and Sun (ICLR 2021) on CIFAR-10,\\
+  and an empirical study of $\beta_2$, batch size and learning rate\par}
   \vspace{8pt}
   Mustafa Efe Arslan \qquad Taha Yagız Yılmaz\\[2pt]
   Machine Learning CS436/536, Binghamton University\\[2pt]
@@ -90,7 +91,9 @@
 \begin{abstract}
 RMSprop divides each gradient coordinate by the square root of a moving average of its recent squared values, with averaging weight $\beta_2$.
 \citet{shi2021rmsprop} proved that RMSprop does not diverge when $\beta_2$ is close enough to~1, and conjectured a practical threshold for $\beta_2$, which in their experiments moves towards~1 as the batch size decreases.
-We test this empirical picture on Fashion-MNIST with a small convolutional network in a pre-registered design (\res{runs-completed} runs: 35 configurations with three matched seeds each, plus six single-seed tuning runs).
+We first reproduce their CIFAR-10 experiment with ResNet-18 in the setting of their released code (\res{repro-runs} runs, 20 epochs): the epoch-10 accuracies match their Table~3, the small-$\beta_2$ collapse at batch size~8 appears, and the $\beta_2$ threshold moves towards~1 as the batch size decreases.
+Our pre-stated prediction that CIFAR-100 needs a larger $\beta_2$ than CIFAR-10 is not supported.
+We then test the picture on Fashion-MNIST with a small convolutional network in a pre-registered design (\res{runs-completed} runs: 35 configurations with three matched seeds each, plus six single-seed tuning runs).
 No run diverged.
 At batch size~8, with $\beta_2\le0.95$ the training loss is lowest at epoch 2--5 and then rises while the full-batch gradient norm grows, whereas with $\beta_2\ge0.99$ the training loss keeps falling and the gradient norm stays near its initial value; at batch size~128, $\beta_2$ between 0.8 and 0.99 makes no clear difference.
 The $\beta_2$ interval in which this loss trend changes coincides with the interval of the paper's CIFAR-10 accuracy jump, but our accuracy changes gradually: we saw no phase transition in the paper's sense and no collapse within 10 epochs (the paper trained for 100).
@@ -107,12 +110,14 @@ Adaptive optimizers such as RMSprop \citep{tieleman2012rmsprop} and Adam \citep{
 \citet{shi2021rmsprop} argue that the order of choices matters: the counterexamples fix $\beta_2$ first and then build a hard problem, whereas in practice the problem is fixed first and $\beta_2$ is tuned.
 For a fixed problem, they prove that RMSprop with a large enough $\beta_2$ does not diverge, and on CIFAR-10 they observe that accuracy jumps once $\beta_2$ passes a value that moves towards~1 for smaller batches.
 
-We ask whether this picture also appears on an easier task: Fashion-MNIST \citep{xiao2017fashion} with a small convolutional neural network (CNN).
+We first reproduce their CIFAR-10 experiment and extend it to CIFAR-100 (\cref{sec:repro}).
+We then ask whether this picture also appears on an easier task: Fashion-MNIST \citep{xiao2017fashion} with a small convolutional neural network (CNN).
 We study how $\beta_2$ influences RMSprop (RQ1), whether this effect changes with the batch size (RQ2), how much the learning rate matters and whether it interacts with $\beta_2$ (RQ3), how RMSprop compares with Adam and stochastic gradient descent (SGD) (RQ4), and whether Adam with $\beta_1=0$, the optimizer of the paper's code, behaves like PyTorch's RMSprop (RQ5).
 Our finite runs do not meet the theorems' assumptions, so they describe training behaviour but cannot prove or disprove convergence.
 Our contributions are:
 \begin{itemize}
-  \item a pre-registered experiment with \res{runs-completed} runs and matched seeds;
+  \item a reproduction of the paper's CIFAR-10 results (Tables 2--3) in the released-code setting, and a test of a pre-stated prediction on CIFAR-100;
+  \item a pre-registered Fashion-MNIST experiment with \res{runs-completed} runs and matched seeds;
   \item evidence that the effect of $\beta_2$ depends on the batch size in the direction the paper predicts; the interval in which our loss trend changes coincides with the interval of the paper's accuracy jump, but we observed no sudden jump (no phase transition in the paper's sense);
   \item an exact comparison of PyTorch's RMSprop with \adamz{}, an equal-budget comparison with Adam and SGD, and a test evaluation made after the selection was fixed.
 \end{itemize}
@@ -167,9 +172,7 @@ Condition~(4) implies
   1-\beta_2\;\le\;O\bigl(n^{-3.5}\bigr),
 \end{equation}
 so more mini-batches per epoch require a larger $\beta_2$.
-With the hidden constant set to~1 and our $n=391$ (batch size 128), $391^{3.5}\approx1.18\times10^{9}$, so $1-\beta_2\lesssim8.5\times10^{-10}$, i.e.\ $\beta_2\gtrsim0.99999999915$; for $n=1{,}563$ (batch size 32), the bound is $6.6\times10^{-12}$.
-Our largest value, $\beta_2=0.999$, has $1-\beta_2=10^{-3}$, about $1.2\times10^{6}$ times too large for $n=391$.
-The theorem shows that some $\beta_2<1$ works; it is not a recipe for choosing $\beta_2$.
+With the hidden constant set to~1 and $n=391$ (batch size 128 on Fashion-MNIST), this asks for $1-\beta_2\lesssim8.5\times10^{-10}$, about $10^{6}$ times smaller than for our largest value, $\beta_2=0.999$: the theorem shows that some $\beta_2<1$ works, but it is not a recipe for choosing $\beta_2$.
 
 \paragraph{Conjecture and experiments.}
 The authors conjecture a critical threshold $\beta_2^*$ such that RMSprop works well in practice only if $1>\beta_2\ge\beta_2^*$; the paper proves a sufficient condition for non-divergence, but no matching necessary condition.
@@ -191,12 +194,7 @@ PyTorch calls $\beta_2$ \texttt{alpha}.
   \hat v_t=v_t/(1-\beta_2^{\,t}),\qquad x_t=x_{t-1}-\frac{\eta\,g_t}{\sqrt{\hat v_t}+\epsilon}.
 \end{equation}
 
-\paragraph{The paper's Algorithm~1} ($\beta_1=0$), used in the theorems, instead starts from the special initialization $v_{1,-1}=\max_j\nabla f_j(x_0)^2/(1-\beta_2)$ (a coordinate-wise maximum over all mini-batches), without bias correction, and keeps the step size constant within each epoch $k$:
-\begin{equation}\label{eq:alg1}
-  v_{k,i}=\beta_2v_{k,i-1}+(1-\beta_2)\,g_{k,i}^2,\qquad
-  x_{k,i+1}=x_{k,i}-\frac{\eta_{k\cdot n}\,g_{k,i}}{\sqrt{v_{k,i}}+\epsilon},\qquad
-  \eta_{k\cdot n}=\eta_1/\sqrt{kn}.
-\end{equation}
+\paragraph{The paper's Algorithm~1} ($\beta_1=0$), used in the theorems, has the same update as \cref{eq:torch} but starts from the special initialization $v=\max_j\nabla f_j(x_0)^2/(1-\beta_2)$ (a coordinate-wise maximum over all mini-batches), without bias correction, and keeps the step size $\eta_1/\sqrt{kn}$ constant within each epoch~$k$.
 
 \paragraph{First step and an exact identity.}
 Since $v_1=(1-\beta_2)\,g_1^2$, PyTorch RMSprop's first step per weight is about
@@ -220,6 +218,61 @@ Unrolling \cref{eq:torch} gives the exponential moving average (EMA)
 The newest squared gradient has weight $1-\beta_2$, older ones fade geometrically, and the last $1/(1-\beta_2)$ updates carry about 63\% of the weight.
 This \emph{effective memory} is 5 updates at $\beta_2=0.8$, 100 at 0.99 and 1,000 at 0.999 (2.56 epochs at batch size 128); with a short memory, the step of each weight follows the noise of single mini-batches.
 We also wrote an educational RMSprop from scratch; unit tests confirm that it equals PyTorch's RMSprop and, with bias correction, PyTorch's \adamz{}, but it was not used in the experiments.
+
+%======================================================================
+\section{Reproduction on CIFAR-10, and CIFAR-100}\label{sec:repro}
+
+\paragraph{Setting.}
+We re-ran the paper's Tables~2--3 with our own re-implementation of its released setting: torchvision ResNet-18 trained from scratch with its 1000-way output layer, \adamz{} ($\epsilon=10^{-8}$), lr $10^{-3}$ in epoch~0 and $10^{-3}/\sqrt e$ in epoch $e\ge1$, batch normalization kept in evaluation mode as in the released code, no augmentation, and CIFAR-10's 50,000 training and 10,000 test images.
+Colab time limited each run to 20 epochs instead of 100 (SGD: 10, for Table~3).
+Seed~0 covers $\beta_2\in\{0.8,0.9,0.95,0.99\}$ (CIFAR-100: also 0.999) $\times$ batch size $\{8,16,32\}$; seeds 1--2 (CIFAR-100: seed~1) were added on both sides of each threshold.
+Our first SGD runs used momentum 0.9, so SGD with momentum~0, as in the released code, was added.
+All \res{repro-runs} runs (\res{repro-runs-cifar10} on CIFAR-10, \res{repro-runs-cifar100} on CIFAR-100) finished without non-finite values; as in the paper, we report training and test accuracy, and nothing is selected on test data.
+The \emph{threshold} of a batch size is the smallest $\beta_2$ whose final training accuracy reaches 90\% of the best in that row (seed means); applied to the paper's Table~2, this rule gives its own reading.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{Reproduction, ResNet-18 on CIFAR-10 (ours: mean $\pm$ SD over seeds). Top: training / test accuracy (\%) after 10 epochs against the paper's Table~3. Bottom: $\beta_2$ threshold (90\%-of-best rule) against the paper's Table~2 (100 epochs).}
+  \label{tab:repro}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Optimizer (batch size, seeds) & Ours & Paper & \\
+    \midrule
+    \adamz{}, $\beta_2=0.99$ (16, 3) & \res{repro-t3-rmsprop-bs16-train} / \res{repro-t3-rmsprop-bs16-test} & 95.41 / 70.02 & \\
+    \adamz{}, $\beta_2=0.99$ (32, 1) & \res{repro-t3-rmsprop-bs32-train} / \res{repro-t3-rmsprop-bs32-test} & 97.92 / 70.44 & \\
+    SGD, momentum 0 (16, 1) & \res{repro-t3-sgd-m0-bs16-train} / \res{repro-t3-sgd-m0-bs16-test} & 65.89 / 62.62 & \\
+    SGD, momentum 0 (32, 1) & \res{repro-t3-sgd-m0-bs32-train} / \res{repro-t3-sgd-m0-bs32-test} & 57.87 / 56.18 & \\
+    SGD, momentum 0.9 (16, 1) & \res{repro-t3-sgd-m0.9-bs16-train} / \res{repro-t3-sgd-m0.9-bs16-test} & -- & \\
+    \midrule
+    Threshold at batch size & 8 & 16 & 32\\
+    \midrule
+    Paper, CIFAR-10 (100 epochs) & \res{repro-thr-paper-bs8} & \res{repro-thr-paper-bs16} & \res{repro-thr-paper-bs32}\\
+    Ours, CIFAR-10 (20 epochs) & \res{repro-thr-cifar10-mean-bs8} & \res{repro-thr-cifar10-mean-bs16} & \res{repro-thr-cifar10-mean-bs32}\\
+    Ours, CIFAR-100, seed 0 only & \res{repro-thr-cifar100-seed0-bs8} & \res{repro-thr-cifar100-seed0-bs16} & \res{repro-thr-cifar100-seed0-bs32}\\
+    Ours, CIFAR-100, seed mean & \res{repro-thr-cifar100-mean-bs8} & \res{repro-thr-cifar100-mean-bs16} & \res{repro-thr-cifar100-mean-bs32}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{\fig{fig21_repro_cifar10_vs_paper}}
+  \caption{Reproduction (empirical): final training accuracy of ResNet-18 on CIFAR-10 against $\beta_2$; ours after 20 epochs (gray dots: seeds), the paper's Table~2 after 100 epochs.}
+  \label{fig:repro}
+\end{figure}
+
+\paragraph{Results.}
+The epoch-10 accuracies match the paper's Table~3 within 0.5 points for \adamz{} and 1.4--2.7 points for SGD with momentum~0 (\cref{tab:repro}); with momentum 0.9, SGD reaches \res{repro-t3-sgd-m0.9-bs16-train}\% training accuracy, far from the paper, which confirms that the paper's SGD has no momentum.
+At batch size~8, $\beta_2=0.8$ collapses to chance level (10\% from epoch~6), as in the paper (\cref{fig:repro}), and $\beta_2=0.99$ reaches \res{repro-c10-bs8-b0.99-mean}--\res{repro-c10-bs32-b0.99-mean}\% at the three batch sizes (paper: 99.74--99.80\%).
+In between, our 20-epoch values are lower than the paper's 100-epoch values at batch sizes 16 and 32 (e.g.\ \res{repro-c10-bs32-b0.9}\% against 96.72\% at batch size~32, $\beta_2=0.9$, still rising), so our thresholds are one grid step higher there; at all three batch sizes the threshold moves towards~1 as the batch size decreases, and all seeds agree on each side of every cutoff, although single runs vary much near it (batch size~16, $\beta_2=0.9$: 53.8--68.8\%).
+
+\paragraph{CIFAR-100 (additional analysis).}
+Before the CIFAR-100 runs, we predicted that CIFAR-100 needs a larger $\beta_2$ than CIFAR-10 at the same batch size, since 100 classes may make mini-batch gradients noisier relative to the full gradient, and fixed the scoring: it \emph{holds} if the CIFAR-100 threshold is higher at every batch size, holds \emph{partly} if it is higher at some and never lower, and \emph{fails} otherwise.
+The jump also appears on CIFAR-100 (batch size~8: \res{repro-c100-bs8-b0.95}\% at $\beta_2=0.95$, \res{repro-c100-bs8-b0.99}\% at 0.99 and \res{repro-c100-bs8-b0.999}\% at 0.999; the test accuracy stays below 36\%).
+With seed~0 alone, the verdict was ``\res{repro-verdict-seed0}'' (threshold 0.999 against 0.99 at batch size~8), but a second seed moved two settings across the cutoff, and with seed means the thresholds equal those of CIFAR-10 at every batch size: the prediction \res{repro-verdict-mean}.
+This fits the reading that the threshold depends on the number of mini-batches per epoch (equal for the two datasets) rather than on the number of classes; with two seeds, a small effect is not excluded.
+The remaining sections describe the Fashion-MNIST study.
 
 %======================================================================
 \section{Dataset}\label{sec:data}
@@ -272,9 +325,8 @@ PyTorch's default initialization runs after seeding, so a seed gives every optim
 \section{Experimental methodology}\label{sec:method}
 
 \paragraph{Pre-registration.}
-The protocol (questions, design, measurements, indicator thresholds, selection and reporting rules) was committed to git before any main run; changes need a dated log entry.
-The only one (2026-11-27, before any X4 run; decision D-023) relabelled our per-update schedule ``a per-update reading of $\eta_1/\sqrt t$'' instead of ``the theorems' schedule'', since the paper's mini-batch algorithms keep the step size constant within an epoch (\cref{eq:alg1}), and, because its average step is 18--32 times smaller, declared in advance that its result would be reported mainly as a step-size scale effect.
-The run plan did not change; the accuracy thresholds were fixed after a small pilot whose runs are excluded from all results.
+The protocol (questions, design, measurements, indicator thresholds, selection and reporting rules) was committed to git before any main run.
+Its only change (before any X4 run; decision D-023) relabelled our per-update schedule ``a per-update reading of $\eta_1/\sqrt t$'', since the paper's mini-batch algorithms keep the step size constant within an epoch; the run plan did not change, and the accuracy thresholds were fixed after a small pilot whose runs are excluded.
 
 \paragraph{Stages and matched seeds.}
 \Cref{tab:stages} lists the core stages C--E and the extensions X1--X5.
@@ -400,17 +452,9 @@ Hypothesis \emph{H3} (``the learning rate may interact with $\beta_2$'') is weak
   \label{fig:optim}
 \end{figure}
 
-\begin{table}[t]
-  \centering
-  \caption{RQ4 (X3): equal lr-tuning budget at batch size 128. Grid: seed-42 best validation accuracy (\%) per lr; the chosen lr is then run with three seeds.}
-  \label{tab:tuned}
-  \footnotesize
-  \resizebox{\linewidth}{!}{\input{\tab{table_tuned_lr}}}
-\end{table}
-
 At the common lr $10^{-3}$ (\cref{fig:optim}), RMSprop ($\beta_2=0.99$), \adamz{} and Adam reach \res{D-rmsprop-b0.99-bestval}\%, \res{D-adamb1zero-b0.99-bestval}\% and \res{D-adam-bestval}\%, while SGD without momentum reaches only \res{D-sgd-bestval}\% and never 88\%.
 This is unfair to SGD, which needs a much larger lr.
-Under the equal tuning budget (\cref{tab:tuned}), the adaptive methods keep lr $10^{-3}$, inside their grid; SGD's best value was at the edge, so the single allowed extension to lr \res{X3-sgd-lr} was used, giving \res{X3-sgd-tuned}\% (0.1 is again an edge; see \cref{sec:limitations}).
+Under the equal tuning budget (generated table \texttt{table\_tuned\_lr}), the adaptive methods keep lr $10^{-3}$, inside their grid; SGD's best value was at the edge, so the single allowed extension to lr \res{X3-sgd-lr} was used, giving \res{X3-sgd-tuned}\% (0.1 is again an edge; see \cref{sec:limitations}).
 With equal tuning, SGD is 0.5--0.7 points behind after 10 epochs; no optimizer is best in every setting.
 
 \subsection{RQ5: Adam with \texorpdfstring{$\beta_1=0$}{beta1=0} versus PyTorch RMSprop}\label{sec:rq5}
@@ -454,8 +498,7 @@ The seed-42 demonstration model (91.26\%) finds Shirt hardest (74.7\% correct), 
 
 \paragraph{Observations and possible explanations.}
 \Cref{sec:results} reports measurements; the explanations here are plausible but untested.
-A small $\beta_2$ makes $v$ follow only the last few mini-batches (about 5 updates at 0.8, \cref{eq:ema}), so each weight's step follows mini-batch noise; with many small, noisy batches, this seems to keep the weights moving in a relatively large region instead of settling, like the paper's bounded region that shrinks as $\beta_2\to1$ (\cref{eq:thm43}).
-This is only an analogy: our constant lr and finite runs do not meet the theorem's assumptions.
+A small $\beta_2$ makes $v$ follow only the last few mini-batches (about 5 updates at 0.8, \cref{eq:ema}), so each weight's step follows mini-batch noise; with many small, noisy batches, this may keep the weights moving in a relatively large region, like the paper's bounded region that shrinks as $\beta_2\to1$ (\cref{eq:thm43})---only an analogy, since our runs do not meet the theorem's assumptions.
 The batch-size dependence points in the direction of Remark~2 (a larger $n$ needs a larger $\beta_2$, \cref{eq:remark2}; $n$ is 6,250 at batch size~8 but 391 at~128), although the bound is far stricter than any value we tested.
 For $\beta_2=0.999$, two mechanisms could explain the slightly worse fit, and we did not separate them: PyTorch RMSprop has no bias correction, so its first update is about 31.6 times that of \adamz{} (\cref{eq:firststep}) and its updates stay more than 1.1 times larger for about 1,750 updates (\cref{eq:identity}); and a memory of about 1,000 updates adapts slowly to changing gradient sizes.
 The identity also fits RQ5: larger early steps match RMSprop's faster start, and the longer warm-up at large $\beta_2$ matches its growing final-loss gap.
@@ -463,8 +506,9 @@ The identity also fits RQ5: larger early steps match RMSprop's faster start, and
 \paragraph{Comparison with the paper.}
 As in \citet{shi2021rmsprop}, a larger $\beta_2$ helps more when the batches are smaller, the $\beta_2$ intervals in which our late-training loss trend changes ($[0.95,0.99]$ at batch size~8; $[0.8,0.9]$ at~32, in 2 of 3 seeds) coincide with the intervals of their accuracy jump in Table~2---a different quantity, and with only four shared grid points the match may be a coincidence---and adaptive methods lead SGD after 10 epochs (their Table~3), though with equal tuning our gap is much smaller.
 Three results differ: (i)~there is no sudden jump and no collapse within 10 epochs: their small-$\beta_2$ runs at batch size~8 ended at 10\% after 100 epochs, whereas ours end at \res{C-bs8-b0.8-finalval-mean} and \res{C-bs8-b0.9-finalval-mean}\% final validation accuracy ($\beta_2=0.8$, 0.9) and are still getting worse at epoch~10, so a collapse with longer training is not excluded; (ii)~$\beta_2=0.999$, outside their grid, is slightly worse than 0.99 for PyTorch RMSprop at a constant lr; (iii)~at batch size~128, which they did not test, $\beta_2$ between 0.8 and 0.99 has no clear effect.
-Possible, untested reasons are an easier dataset; a small CNN without batch normalization, against a ResNet-18 that, in the released code, keeps batch normalization in evaluation mode during training and has a 1000-way output layer; 10 against 100 epochs; the optimizer variant; the schedule; and hardware and seeds.
-At batch size 128, X1 and X4 show that the optimizer variant and the schedule change our accuracy very little, but none of these factors was tested at batch size~8, where the difference from the paper is largest, so we cannot say which of them matters.
+Possible, untested reasons are an easier dataset; a small CNN without batch normalization, against a ResNet-18 that, in the released code, keeps batch normalization in evaluation mode during training and has a 1000-way output layer; the optimizer variant; the schedule; and hardware and seeds.
+Training length alone is an unlikely reason: in our reproduction (\cref{sec:repro}), the released-code setting collapses to chance at batch size~8 by epoch~6.
+At batch size 128, X1 and X4 show that the optimizer variant and the schedule change our Fashion-MNIST accuracy very little, but none of these factors was tested at batch size~8, where the difference from the paper is largest, so we cannot say which of them matters.
 
 \paragraph{Empirical behaviour versus theoretical convergence.}
 No 10-epoch run approached a stationary point: the smallest seed-mean final gradient norms are about 0.4--0.5 (smallest single run 0.23).
@@ -478,17 +522,19 @@ A growing gradient norm for a small $\beta_2$ at small batch sizes is \emph{cons
 (ii)~The theory assumes a decreasing step size, the special initialization, fixed mini-batches, smooth losses and a $\beta_2$ extremely close to~1; we use a constant lr, a zero start without bias correction, re-formed mini-batches, ReLU and max-pooling, and practical values of $\beta_2$.
 (iii)~SGD's tuned lr is at the edge of the tried range, so SGD may be underestimated.
 (iv)~The relative ``unstable'' rule is oversensitive at very small losses (X5).
-(v)~All runs come from one machine. (vi)~The selected configuration is a near-tie with $\beta_2=0.95$.
+(v)~All Fashion-MNIST runs come from one machine. (vi)~The selected configuration is a near-tie with $\beta_2=0.95$.
+(vii)~The reproduction trains 20 instead of 100 epochs, with one to three seeds per setting (two on CIFAR-100), so its comparison with Table~2 is approximate; the run files do not record the Colab GPU model.
 
 %======================================================================
 \section{Conclusion}\label{sec:conclusion}
 
+In the released-code setting on CIFAR-10, we reproduce the paper's Table~3, the small-$\beta_2$ collapse at batch size~8 and a threshold that moves towards~1 for smaller batches; on CIFAR-100, the threshold is the same as on CIFAR-10, against our prediction.
 On Fashion-MNIST with a small CNN, $\beta_2$ matters mainly for small batches: at batch size~8, $\beta_2\le0.95$ gives a rising training loss and a growing gradient norm, while $\beta_2\ge0.99$ trains well; at batch size~128, $\beta_2$ between 0.8 and 0.99 hardly matters.
 The interval in which our loss trend changes coincides with the paper's CIFAR-10 accuracy-jump interval, but our accuracy changes gradually: we observed no phase transition in the paper's sense and no collapse within 10 epochs.
 \adamz{}, the optimizer of the paper's code, is PyTorch RMSprop with a built-in warm-up and reaches practically the same accuracy at batch size 128; tuned SGD comes within about one point.
 The selected configuration reaches \res{test-0-acc}\% test accuracy.
 These finite-time results are consistent with the paper's qualitative picture but do not test its theorems.
-Future work could add more seeds, a finer $\beta_2$ grid between 0.95 and 0.99 at batch size~8, and the paper's initialization.
+Future work could train the reproduction for 100 epochs, add more seeds, a finer $\beta_2$ grid between 0.95 and 0.99 at batch size~8, and the paper's initialization.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

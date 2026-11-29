@@ -1,0 +1,13 @@
+[start] cifar10_rmsprop_bs8_b0.8_s0 on cuda, 6250 steps/epoch, bn=eval, head=official1000
+[cifar10_rmsprop_bs8_b0.8_s0] ep   1 lr 1.00e-03 loss 1.7931 train  38.54 test  38.29 |g| 12.1 197s
+[cifar10_rmsprop_bs8_b0.8_s0] ep   2 lr 1.00e-03 loss 1.7746 train  35.41 test  35.37 |g| 58.5 194s
+[cifar10_rmsprop_bs8_b0.8_s0] ep   3 lr 7.07e-04 loss 1.8570 train  34.60 test  34.65 |g| 169 195s
+[cifar10_rmsprop_bs8_b0.8_s0] ep   4 lr 5.77e-04 loss 2.0468 train  27.01 test  26.21 |g| 281 194s
+[cifar10_rmsprop_bs8_b0.8_s0] ep   5 lr 5.00e-04 loss 2.3045 train  18.93 test  19.24 |g| 479 193s
+[cifar10_rmsprop_bs8_b0.8_s0] ep   6 lr 4.47e-04 loss 2.3575 train  10.00 test  10.00 |g| 174 193s
+[cifar10_rmsprop_bs8_b0.8_s0] ep   7 lr 4.08e-04 loss 2.3037 train  10.00 test  10.00 |g| 0.329 194s
+[cifar10_rmsprop_bs8_b0.8_s0] ep   8 lr 3.78e-04 loss 2.3028 train  10.00 test  10.00 |g| 0.325 199s
+[cifar10_rmsprop_bs8_b0.8_s0] ep   9 lr 3.54e-04 loss 2.3027 train  10.00 test  10.00 |g| 0.329 197s
+[cifar10_rmsprop_bs8_b0.8_s0] ep  10 lr 3.33e-04 loss 2.3027 train  10.00 test  10.00 |g| 0.327 196s
+[cifar10_rmsprop_bs8_b0.8_s0] ep  11 lr 3.16e-04 loss 2.3027 train  10.00 test  10.00 |g| 0.327 189s  STOP=dead
+[done] cifar10_rmsprop_bs8_b0.8_s0

@@ -1,9 +1,15 @@
 # Progress
 
-Last updated: 2026-11-28.
+Last updated: 2026-11-29.
 
-## Current status (2026-11-28, final)
-All mandatory deliverables are done and verified. Nothing is running.
+## Current status (2026-11-29)
+All deliverables are done and verified. Nothing is running.
+- **Reproduction added (D-024, D-025):** 53 ResNet-18 runs on CIFAR-10 and CIFAR-100 from Colab, in `reproduction/`. The paper's Table 3 is reproduced; the CIFAR-100 prediction is not supported. Analysis: `src/reproduction.py`, docs/results_analysis.md §13, report Section 5, demo section G.
+- **Documents:** report now 10 pages (9 text + references, slightly above the 6–8-page target because of the added reproduction); slides and speaker notes are kept locally only and do not yet include the reproduction.
+- **Verification:** 77 tests pass; `scripts/verify_results.py` 6/6; reproduction checks in docs/verification_report.md §11.
+
+### Earlier status (2026-11-28)
+All mandatory deliverables were done and verified.
 - **Experiments:** 111 runs, all completed on MPS; 0 diverged, 0 failed, 7 flagged unstable (listed in docs/results_analysis.md §1).
 - **Selection and test:** the selection was committed in b6492d1, then the test set was evaluated once (8009876). The selected configuration is RMSprop, β2 = 0.99, batch size 32, lr 1e-3, with test accuracy 91.26 ± 0.17%.
 - **Documents:** report (9 pages: 8 text + references), slides (12), speaker notes, demo script, study guide (49 Q&A), README.
@@ -31,6 +37,7 @@ Acceptance criteria for each phase are in PROJECT_PLAN.md.
 - [x] P10 Report (9 pages: 8 text + references, clean build), slides (12, clean build), speaker notes (~11 min), demo script
 - [x] P11 Study guide: 1,125 lines, 49 Q&A (23 general, 11 code, 15 results), checklist
 - [x] P12 Final independent review (no blockers; 3 MAJOR and 9 MINOR wording issues, all fixed), verification report, final smoke test
+- [x] P13 Reproduction: ResNet-18 on CIFAR-10 (Tables 2–3) and CIFAR-100 prediction, 53 Colab runs; tables, figures (fig21–fig23), report section, demo section, study guide 6D, tests
 
 ## Blockers
 - None.

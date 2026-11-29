@@ -2,6 +2,8 @@
 
 This protocol was written and committed to git **before any main experiment was run**. The commit history shows the date.
 
+> **Scope.** This protocol covers the Fashion-MNIST study. The ResNet-18 / CIFAR reproduction was added later (2026-11-29, DECISIONS.md D-024 and D-025) and is not part of this pre-registration; its setup, prediction and threshold rule are in `reproduction/README.md` and `reproduction/notes/registered_prediction.md`.
+
 - **What it fixes:** the research questions, the design, the measurements, the stability indicators and their thresholds, the selection rules and the reporting rules.
 - **Changes after that commit** are allowed only with a dated entry in the change log at the end of this file.
 - **Related files:**

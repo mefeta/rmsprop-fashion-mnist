@@ -2,12 +2,13 @@
 
 Run from the project root:   .venv/bin/streamlit run demo/app.py      (then open http://localhost:8501)
 
-It loads only precomputed results (experiments/runs/, results/) and the saved final model
+It loads only precomputed results (experiments/runs/, reproduction/runs/, results/) and the saved final model
 (models/final_model.pt). Nothing is trained here, and configurations that were never run are not shown.
 Sections marked "mathematical illustration" show formulas, not experimental data.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -28,7 +29,7 @@ TABLES = ROOT / "results" / "tables"
 MODEL_PATH = ROOT / "models" / "final_model.pt"
 SEED_COLORS = ["#2a78d6", "#eb6834", "#1baf7a"]
 SECTIONS = ["A. Project overview", "B. RMSprop and β2", "C. Experiment explorer", "D. Results comparison",
-            "E. Prediction demo", "F. Conclusions"]
+            "E. Prediction demo", "F. Conclusions", "G. Reproduction (ResNet-18, CIFAR)"]
 
 st.set_page_config(page_title="RMSprop β2 on Fashion-MNIST", layout="wide")
 
@@ -78,10 +79,11 @@ def overview() -> None:
         "**Paper:** Naichen Shi, Dawei Li, Mingyi Hong, Ruoyu Sun. *RMSprop Converges with Proper Hyper-Parameter.* "
         "ICLR 2021. [OpenReview](https://openreview.net/forum?id=3UDSdyIcBDA) · "
         "[original code](https://github.com/soundsinteresting/RMSprop)\n\n"
-        "**Objective:** apply the paper's experimental idea to a new dataset. We study how RMSprop's "
-        "second-moment parameter β2 affects training, and whether that depends on batch size and learning rate.\n\n"
-        "**Assignment option:** apply a published algorithm to a new dataset. The paper used MNIST and CIFAR-10; "
-        "we use Fashion-MNIST.")
+        "**Objective:** (1) reproduce the paper's CIFAR-10 experiment with ResNet-18 (section G), and "
+        "(2) additional analysis: a CIFAR-100 prediction (section G) and a study of how RMSprop's second-moment "
+        "parameter β2 affects training on a new dataset, Fashion-MNIST, together with batch size and learning rate "
+        "(sections B–F).\n\n"
+        "**Datasets:** the paper used MNIST and CIFAR-10; we reproduce CIFAR-10 and add CIFAR-100 and Fashion-MNIST.")
     col1, col2 = st.columns(2)
     with col1:
         st.subheader("Dataset")
@@ -229,7 +231,33 @@ def conclusions() -> None:
         st.info("docs/results_analysis.md has not been written yet.")
 
 
-PAGES = dict(zip(SECTIONS, [overview, rmsprop_section, explorer, comparison, prediction, conclusions]))
+def reproduction() -> None:
+    st.title("Reproduction: ResNet-18 on CIFAR-10, and CIFAR-100")
+    st.markdown("Trained on Colab in the setting of the paper's released code (Adam with β1 = 0, lr 1e-3/√epoch, "
+                "BatchNorm in evaluation mode, 1000-way output), 20 epochs instead of 100. Raw records: "
+                "`reproduction/runs/`; details: `reproduction/README.md`. Values are mean ± SD over seeds "
+                "(number of seeds in brackets).")
+    keys_path = ROOT / "results" / "summaries" / "reproduction_key_numbers.json"
+    if keys_path.exists():
+        keys = json.loads(keys_path.read_text())
+        st.markdown(f"**CIFAR-100 prediction** (CIFAR-100 needs a larger β2): verdict with seed 0 only "
+                    f"**{keys['repro-verdict-seed0']}**, with seed means **{keys['repro-verdict-mean']}**.")
+    tabs = st.tabs(["Table 3 (epoch 10)", "Table 2 (final)", "thresholds", "CIFAR-100", "curves"])
+    with tabs[0]:
+        show_table("table_repro_table3")
+    with tabs[1]:
+        show_table("table_repro_table2")
+        show_figure("fig21_repro_cifar10_vs_paper", "Ours after 20 epochs vs the paper's Table 2 after 100 epochs")
+    with tabs[2]:
+        show_table("table_repro_thresholds")
+    with tabs[3]:
+        show_table("table_repro_cifar100")
+        show_figure("fig22_cifar100_vs_cifar10", "CIFAR-100 vs CIFAR-10, with each row's 90%-of-best cutoff")
+    with tabs[4]:
+        show_figure("fig23_repro_bs8_curves", "CIFAR-10, batch size 8: training accuracy per epoch")
+
+
+PAGES = dict(zip(SECTIONS, [overview, rmsprop_section, explorer, comparison, prediction, conclusions, reproduction]))
 choice = st.sidebar.radio("Section", SECTIONS, key="section")
 st.sidebar.caption("Precomputed results only; nothing is trained during the demo.")
 PAGES[choice]()

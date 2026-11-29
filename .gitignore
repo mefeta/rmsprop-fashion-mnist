@@ -36,3 +36,6 @@ dist/
 
 # Presentation files are kept locally only
 presentation/
+
+# Colab training logs of the reproduction are records, not LaTeX artifacts
+!reproduction/logs/**/*.log

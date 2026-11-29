@@ -1,0 +1,16 @@
+{
+  "runs": 53,
+  "tables": [
+    "table_repro_cifar100",
+    "table_repro_table2",
+    "table_repro_table3",
+    "table_repro_thresholds"
+  ],
+  "figures": [
+    "fig21_repro_cifar10_vs_paper.png",
+    "fig22_cifar100_vs_cifar10.png",
+    "fig23_repro_bs8_curves.png"
+  ],
+  "verdict_seed0": "partly",
+  "verdict_mean": "fails"
+}

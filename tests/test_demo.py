@@ -8,7 +8,7 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 
 APP = str(Path(__file__).resolve().parent.parent / "demo" / "app.py")
 SECTIONS = ["A. Project overview", "B. RMSprop and β2", "C. Experiment explorer", "D. Results comparison",
-            "E. Prediction demo", "F. Conclusions"]
+            "E. Prediction demo", "F. Conclusions", "G. Reproduction (ResNet-18, CIFAR)"]
 
 
 @pytest.mark.demo

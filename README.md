@@ -2,15 +2,37 @@
 
 This is an undergraduate machine-learning final project by Mustafa Efe Arslan and Taha Yagız Yılmaz for the course Machine Learning CS436/536 at Binghamton University (instructor: Adnan Siraj Rakin).
 
-We apply the experimental idea of Shi, Li, Hong & Sun, *RMSprop Converges with Proper Hyper-Parameter* (ICLR 2021), to a dataset the paper did not use: **Fashion-MNIST**. We train a small CNN and ask four questions:
+The project has two parts, based on Shi, Li, Hong & Sun, *RMSprop Converges with Proper Hyper-Parameter* (ICLR 2021):
+1. **Reproduction:** we re-run the paper's own experiment (ResNet-18 on CIFAR-10, its Tables 2 and 3) in the setting of the authors' released code.
+2. **Additional analysis:** we test our prediction that CIFAR-100 needs a larger β2, and we apply the paper's idea to a dataset it did not use, **Fashion-MNIST**, in a larger pre-registered study.
+
+For the Fashion-MNIST study we train a small CNN and ask four questions:
 - How does RMSprop's second-moment parameter **β2** affect training?
 - Does that effect depend on **batch size**?
 - Does it depend on the **learning rate**?
 - How does RMSprop compare with **Adam**, **SGD**, and the "paper-code style" **Adam with β1 = 0** used in the authors' code?
 
-Every number in the report comes from raw run records in `experiments/runs/`. The protocol was pre-registered in `docs/methodology.md` before any main run.
+Every number in the report comes from raw run records: `reproduction/runs/` (ResNet-18 / CIFAR) and `experiments/runs/` (Fashion-MNIST). The Fashion-MNIST protocol was pre-registered in `docs/methodology.md` before any main run.
 
-## Results
+## Part 1: Reproduction (ResNet-18, CIFAR-10)
+53 runs on Google Colab GPUs, 20 epochs (the paper: 100), with the released code's setting: Adam with β1 = 0, lr 1e-3/√epoch, BatchNorm in evaluation mode. Details and provenance: `reproduction/README.md`; analysis: `docs/results_analysis.md` §13.
+
+**The paper's Table 3 (accuracy after 10 epochs) is reproduced** (`table_repro_table3`, train / test %):
+
+| CIFAR-10 | ours | paper |
+|---|---|---|
+| RMSprop β2 = 0.99, batch size 16 (3 seeds) | 95.86 ± 0.25 / 69.95 ± 0.36 | 95.41 / 70.02 |
+| RMSprop β2 = 0.99, batch size 32 (1 seed) | 97.71 / 70.09 | 97.92 / 70.44 |
+| SGD, momentum 0, batch size 16 | 63.87 / 61.24 | 65.89 / 62.62 |
+| SGD, momentum 0, batch size 32 | 55.13 / 54.11 | 57.87 / 56.18 |
+
+- **The accuracy jumps appear.** Batch size 8 with β2 = 0.8 collapses to chance (10%), as in the paper. By the 90%-of-best rule, the β2 threshold is 0.99 (batch size 8), 0.99 (16) and 0.95 (32), with all seeds agreeing; the paper's Table 2 gives 0.99, 0.95 and 0.9 after 100 epochs. Smaller batches need a β2 closer to 1 in both.
+- **SGD needs momentum 0 to match.** With momentum 0.9 it reaches 91.47% train accuracy at epoch 10, far above the paper's 65.89%; the released code uses plain SGD.
+
+## Part 2a: CIFAR-100 prediction
+Before the CIFAR-100 runs we predicted that CIFAR-100 needs a larger β2 than CIFAR-10 at the same batch size (`reproduction/notes/registered_prediction.md`). With seed 0 only, it looked partly true; a second seed moved two settings across the cutoff, and with seed means the CIFAR-100 thresholds equal CIFAR-10's at every batch size. **The prediction is not supported** (`table_repro_thresholds`).
+
+## Part 2b: Fashion-MNIST study
 There were 111 runs, all on an Apple M2 Pro GPU (MPS). Every run finished and **none diverged**. The full analysis is in `docs/results_analysis.md`; the numbers below come from `results/tables/`. Each value is the mean ± SD over 3 seeds.
 
 **The effect of β2 depends on batch size.** This is the main finding. Best validation accuracy with RMSprop, lr 1e-3, 10 epochs (`table_rmsprop_beta2_batch`):
@@ -61,12 +83,14 @@ bash scripts/setup.sh                      # create .venv and install the pinned
 | Tables, figures, key numbers | `bash scripts/generate_results.sh` | under 1 min |
 | Final-model selection (validation only) | `.venv/bin/python -m src.analysis select`, then commit `results/summaries/model_selection.json` | seconds |
 | Test-set evaluation (after the selection commit) | `.venv/bin/python -m src.evaluate` | seconds |
+| Reproduction tables and figures (ResNet-18 / CIFAR) | `.venv/bin/python -m src.reproduction` (also run by `generate_results.sh`) | seconds |
 | Report (PDF) | `bash scripts/build_docs.sh` | about 1 min |
 
 Notes:
 - **Resuming.** The runner skips finished runs and resumes unfinished ones, so any experiment command can be repeated safely.
 - **Determinism.** Runs are deterministic on a given device. MPS and CPU results agree within about 1e-3 in loss, not bit for bit.
-- **Optional Colab path.** It is described in `docs/colab_guide.md`. The reported results were produced locally on MPS.
+- **Optional Colab path.** It is described in `docs/colab_guide.md`. The reported Fashion-MNIST results were produced locally on MPS.
+- **ResNet-18 / CIFAR runs.** They need a GPU; `reproduction/notebooks/` has the Colab notebooks and `reproduction/code/` the training code.
 
 ## Repository layout
 | Path | Contents |
@@ -75,7 +99,8 @@ Notes:
 | `tests/` | pytest: data, model, optimizer equivalence, training and resume, runner, metrics, analysis, evaluation, dashboard |
 | `configs/` | One YAML per experiment stage (C, D, E and the extensions X1–X5), plus smoke and pilot |
 | `splits/` | Committed train/validation split with its SHA-256 and normalization statistics |
-| `experiments/runs/` | Raw records of every run: config, environment, per-epoch metrics, per-step logs, summary, log |
+| `reproduction/` | ResNet-18 / CIFAR reproduction: training code, Colab notebooks, the registered prediction, raw run records and logs |
+| `experiments/runs/` | Raw records of every Fashion-MNIST run: config, environment, per-epoch metrics, per-step logs, summary, log |
 | `experiments/selections.json` | Automatic, pre-declared selections (best α, tuned learning rates) |
 | `results/` | Generated tables (CSV, Markdown, LaTeX, `macros.tex`), figures (PNG, PDF, sidecar CSV), summaries |
 | `models/` | The final selected model, used by the demo |
@@ -87,13 +112,14 @@ Notes:
 Project management files: `PROJECT_PLAN.md`, `PROGRESS.md`, `DECISIONS.md`.
 
 ## Demo
-- **Dashboard:** `.venv/bin/streamlit run demo/app.py`, then open http://localhost:8501. It has six sections: overview, RMSprop and β2, experiment explorer, results comparison, prediction demo, conclusions.
+- **Dashboard:** `.venv/bin/streamlit run demo/app.py`, then open http://localhost:8501. It has seven sections: overview, RMSprop and β2, experiment explorer, results comparison, prediction demo, conclusions, and the ResNet-18 / CIFAR reproduction.
 - **Command-line fallback:** `.venv/bin/python -m src.demo_cli --index 0` (or `--random --save results/figures/demo_prediction.png`).
 - **Notebook fallback:** `notebooks/project_analysis.ipynb`.
 - **Offline use:** all three work without internet once the dataset and packages are installed.
 
 ## Data, code and licenses
 - **Fashion-MNIST** (Xiao, Rasul & Vollgraf, 2017) is downloaded with `torchvision`. It is MIT-licensed and is not redistributed in this repository.
+- **CIFAR-10 and CIFAR-100** (Krizhevsky, 2009) are downloaded with `torchvision` during training and are not redistributed.
 - **The original code** (https://github.com/soundsinteresting/RMSprop) has **no license**. It was only read and cited, at commit `d4eef8f`. Every line of code here was written independently from the paper's equations and the PyTorch documentation.
 - **The paper's PDFs** are kept locally in `references/` (git-ignored).
 
