@@ -17,8 +17,10 @@ python src/cifar/toy/demo.py --no-show --out reproduction/analysis/figures/demo_
 
 | File | Contents |
 |---|---|
-| `tables/table2_vs_paper.md` | Train/test accuracy per (batch, β2), mean ± SD over seeds, next to the paper's Table 2 |
+| `tables/table2_vs_paper.md` | Train/test accuracy per (batch, β2), mean ± sample SD (ddof = 1) over seeds, next to the paper's Table 2 |
 | `tables/table3_vs_paper.md` | Epoch-10 accuracy, RMSprop (β2 = 0.99) vs SGD (momentum 0), next to the paper's Table 3 |
 | `tables/thresholds.csv`, `tables/verdict.md` | β2 threshold per (dataset, batch) by the 90%-of-best rule, and the verdict on the CIFAR-100 prediction |
-| `tables/summary_cifar10.csv`, `summary_cifar100.csv` | Per-setting means, SDs and per-seed values |
+| `tables/summary_cifar10.csv`, `summary_cifar100.csv` | Per-setting means, sample SDs (0 for a single seed) and per-seed values |
 | `figures/` | Phase transition, threshold vs batch size, heatmaps, the Reddi phase map (paper Fig. 1) and the live-demo trajectories |
+
+Spreads are sample standard deviations (ddof = 1), the same convention as `src/reproduction.py` (changed on 2026-11-30; earlier versions of these files used the population SD). Means, thresholds and the verdict do not depend on it.

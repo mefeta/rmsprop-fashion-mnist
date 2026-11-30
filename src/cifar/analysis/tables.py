@@ -4,7 +4,7 @@
   python src/analysis/tables.py --results results --epochs 20
 
 Writes
-  results/summary_<dataset>.csv     mean/std per (opt, bs, beta2), plus per-seed values
+  results/summary_<dataset>.csv     mean / sample SD (ddof=1) per (opt, bs, beta2), plus per-seed values
   results/table2_vs_paper.md        CIFAR-10 table next to the paper's numbers
   results/table3_vs_paper.md        epoch-10 RMSprop(0.99) vs SGD
   figures/heatmap_<dataset>.png     train accuracy, batch size x beta2
@@ -29,8 +29,10 @@ def group(runs):
     for k, rs in g.items():
         tr = np.array([r["train_acc"] for r in rs])
         te = np.array([r["test_acc"] for r in rs])
-        out[k] = {"n": len(rs), "train": tr.mean(), "train_sd": tr.std(), "test": te.mean(),
-                  "test_sd": te.std(), "n_div": sum(r["status"] == "diverged" for r in rs),
+        # sample SD (ddof=1) over seeds, the same convention as src/reproduction.py; 0 for a single seed
+        sd = (lambda a: float(a.std(ddof=1)) if len(a) > 1 else 0.0)
+        out[k] = {"n": len(rs), "train": tr.mean(), "train_sd": sd(tr), "test": te.mean(),
+                  "test_sd": sd(te), "n_div": sum(r["status"] == "diverged" for r in rs),
                   "seeds_train": tr.tolist(), "runs": rs}
     return out
 

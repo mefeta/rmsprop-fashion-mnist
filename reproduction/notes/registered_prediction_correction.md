@@ -1,0 +1,7 @@
+# Correction to the registered prediction (added 2026-11-30, after the results)
+
+This note corrects `registered_prediction.md`, which is kept unchanged (its sha256 is recorded in `../MANIFEST.json`).
+
+- **Timing evidence.** The original note is timestamped 2026-11-27 20:02 EST inside the Colab package the runs were trained from (`MLproj_colab.zip`, sha256 0c2911c2…, recorded in `reproduction/MANIFEST.json`); the first CIFAR-100 result file in the results download (`MLproj_results.zip`, sha256 85161331…) is timestamped 2026-11-27 23:27 EST. These are file timestamps, not an external registration.
+- **The mechanism was a heuristic, not a consequence of the theorem.** Condition (4) of Theorem 4.3, the condition on β2, contains d, n and D1, not D0; D0 only sets the size of the region the iterates reach. "Larger D0/D1 tightens the condition" therefore misreads the theorem. The closest link is that more varied per-minibatch gradients would raise D1; we did not measure D0 or D1, and more classes do not by themselves establish noisier gradients.
+- **Result.** H3 was not supported at our tested resolution: with seed means, CIFAR-100's threshold falls in the same β2 grid range as CIFAR-10's at batch 8, 16 and 32. The same grid range does not establish identical true thresholds (at batch 8, β2 = 0.99 the two CIFAR-100 seeds, 85.9% and 91.1%, sit on both sides of the 87.5% cutoff), and the experiment does not distinguish minibatch-count and gradient-noise mechanisms. The "If it fails" line of the original note overstates what a failure would show.
