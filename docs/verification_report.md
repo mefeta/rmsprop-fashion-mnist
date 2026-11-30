@@ -7,6 +7,7 @@ Date: 2026-11-28. The checks were run in the final project state, on the local M
 ## 1. Automated tests
 - **Command:** `.venv/bin/python -m pytest -q`
 - **Result:** **68 passed** (about 17 s). The 68th test, added after the review of the demo, clicks the dashboard's "random image" button.
+- **Update, 2026-11-30:** the suite has since grown to 77 tests. Re-run on a second Mac (Python 3.15.1, PyTorch 2.15.0): **76 passed, 1 failed**. The failure is `test_normalization_uses_training_split_only`: the training-pixel standard deviation computed there (0.35337298869673517) differs from the stored value (0.35337298868256833) by 1.4 × 10⁻¹¹, above the test's 1 × 10⁻¹² tolerance, because a float64 sum depends on the order of summation, which differs between machines. The split's SHA-256 and the mean match. An independent review in an isolated copy found the same single failure, with 75 passed and 1 skipped (a test that needs MPS).
 - **Coverage:**
 
 | Test file | What it checks |

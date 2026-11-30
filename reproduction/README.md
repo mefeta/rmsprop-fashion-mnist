@@ -24,6 +24,10 @@ The code is our own re-implementation of the paper's released setup. It does not
 
 On Colab the code sat in `My Drive/MLproj/src/`, so the notebooks call `src/train.py`; in this repository the same files are in `src/cifar/`.
 
+**Rerunning the SGD baseline.** `train.py`'s default SGD momentum is 0.9; the released code uses 0. Pass it explicitly:
+`python src/cifar/sweep.py --dataset cifar10 --opt sgd --bs 16 32 --epochs 10 --stop-dead 0 --out <folder> -- --momentum 0`.
+The example in `sweep.py`'s docstring and the SGD cell of `notebooks/cifar_colab_sweep.ipynb` ran with the default, which produced the momentum-0.9 runs in `runs/main/`; both are left exactly as they ran.
+
 ## Training setup (same for every run)
 
 - torchvision ResNet-18 trained from scratch, with the 1000-way output layer and the ImageNet stem, as in the released code.
