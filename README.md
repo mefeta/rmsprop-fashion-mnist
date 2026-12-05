@@ -62,10 +62,11 @@ There were 111 runs, all on an Apple M2 Pro GPU (MPS). Every run finished and **
 These are empirical, finite-training results. They do not prove or disprove the paper's convergence theorems.
 
 ## Quick start
-macOS with Python 3.13 (Apple Silicon recommended). All commands run from the project folder; quote the path because it contains spaces.
+macOS with Python 3.13 (Apple Silicon recommended). All commands run from the repository root.
 
 ```bash
-cd ~/Desktop/"ML Final Project"
+git clone https://github.com/mefeta/rmsprop-fashion-mnist.git
+cd rmsprop-fashion-mnist
 bash scripts/setup.sh                      # create .venv and install the pinned requirements
 .venv/bin/python -m src.data --create-split   # download Fashion-MNIST, verify the committed split
 .venv/bin/python -m pytest -q              # run the unit tests
