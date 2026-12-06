@@ -22,7 +22,7 @@ This document answers RQ1–RQ5 and checks H1–H4 from `docs/methodology.md`, u
 8. **Reproduction (Section 13).** With the paper's own setting (ResNet-18, CIFAR-10), the epoch-10 accuracies match the paper's Table 3, the accuracy jumps appear, and batch size 8 with β2 = 0.8 collapses to chance. Our CIFAR-100 prediction (it needs a larger β2) is **not supported**: with seed means, its thresholds equal CIFAR-10's.
 
 ## 1. Data, coverage and checks
-- **Coverage:** 111 unique runs; every planned run of stages C, D, E and extensions X1–X5 exists and completed `[table_coverage]`. Shared configurations were trained once and reused (D-010).
+- **Coverage:** 111 unique runs; every planned run of stages C, D, E and extensions X1–X5 exists and completed `[table_coverage]`. Shared configurations were trained once and reused.
 - **Hardware:** every run used the local Apple M2 Pro GPU (MPS), with PyTorch 2.15.0 and float32.
 - **Independent checks:** `scripts/verify_results.py` passes 6/6 (`results/summaries/verification_checks.json`):
   - summaries match their per-epoch CSVs;
@@ -154,11 +154,11 @@ Results at batch size 128 `[table_schedules]` (`fig19`):
   - same accuracy as a constant rate: RMSprop 91.60 ± 0.19 / 91.61 ± 0.15 vs 91.45 ± 0.20 / 91.66 ± 0.20 at β2 = 0.9 / 0.99; Adam β1 = 0 about 91.6 in both cases;
   - a slightly higher final training loss (about 0.18 vs 0.16), because the steps are smaller late in training;
   - smoother training (max spike ratio 1.03–1.04 vs 1.08–1.13).
-- **Per-update 1/√t reading:** much worse, 84.55 ± 0.09% and 85.03 ± 0.15%, with final training loss about 0.43. As pre-declared (D-023), this is mainly a step-size *scale* effect: its average learning rate is 18–32× smaller.
+- **Per-update 1/√t reading:** much worse, 84.55 ± 0.09% and 85.03 ± 0.15%, with final training loss about 0.43. As declared in advance (methodology change log), this is mainly a step-size *scale* effect: its average learning rate is 18–32× smaller.
 - None of this reproduces the theoretical setting.
 
 ## 8. Final model and test set
-- **Selection** (rule D-012 c): RMSprop, β2 = 0.99, batch size 32, lr 1e-3, constant, 10 epochs, with mean best validation accuracy 91.86 ± 0.34%. It was effectively tied with β2 = 0.95 (91.85 ± 0.25%); the rule picks the higher mean.
+- **Selection** (selection rule (c), methodology §9): RMSprop, β2 = 0.99, batch size 32, lr 1e-3, constant, 10 epochs, with mean best validation accuracy 91.86 ± 0.34%. It was effectively tied with β2 = 0.95 (91.85 ± 0.25%); the rule picks the higher mean.
 - **Order:** the selection was committed (commit b6492d1) before the test set was first loaded.
 - **Test accuracy** of the best-validation checkpoints `[table_test_results]`:
 
@@ -187,7 +187,7 @@ Results at batch size 128 `[table_schedules]` (`fig19`):
 2. **β2 = 0.999,** which is not in the paper's grid, is slightly worse than 0.99 for torch RMSprop at a constant learning rate.
 3. **Batch size 128,** which is not in the paper, shows no β2 effect in 0.8–0.99.
 
-**Possible reasons for the differences.** These are not tested here; see `docs/original_code_analysis.md` §9:
+**Possible reasons for the differences.** These are not tested here; see also the discussion in the extended report (`report/report.pdf`):
 - an easier dataset;
 - a small CNN without BatchNorm, against ResNet-18 with BatchNorm frozen in eval mode and a 1000-way output;
 - 10 against 100 epochs;

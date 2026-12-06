@@ -676,7 +676,7 @@ def figure_schedules(df):
     ax2.set_title("RMSprop β2 = 0.99, batch size 128")
     fig.suptitle("Constant vs decreasing learning rate (extension X4)", y=1.03)
     return save_figure(fig, "fig19_schedules", pd.DataFrame(rows),
-                       note="Base lr 1e-3. The per-update schedule has an 18-32x smaller average step (DECISIONS.md D-023).")
+                       note="Base lr 1e-3. The per-update schedule has an 18-32x smaller average step (declared in advance).")
 
 
 def figure_equal_updates(df):

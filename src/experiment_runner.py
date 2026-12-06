@@ -4,11 +4,11 @@
   python -m src.experiment_runner --config configs/main_experiments.yaml --dry-run
   python -m src.experiment_runner --status                 # all stages, in the planned order
 
-- A run's identity is its canonical configuration, i.e. the experimental fields only (DECISIONS.md D-010).
+- A run's identity is its canonical configuration, i.e. the experimental fields only.
   An identical configuration requested by two stages is trained once.
 - Finished runs (completed or diverged) are skipped. Unfinished ones resume from their last checkpoint.
   Failed runs (exceptions) are retried, and their failure record is kept.
-- The pre-declared selection rules (DECISIONS.md D-012) are applied automatically and logged
+- The pre-declared selection rules (docs/methodology.md §9) are applied automatically and logged
   in <output-root>/selections.json.
 
 Output layout under --output-root (default experiments/):
@@ -244,7 +244,7 @@ class Runner:
         self.trained += 1
         self.run_times.append(time.time() - t0)
 
-    # --- selections (DECISIONS.md D-012)
+    # --- selections (docs/methodology.md §9)
     def record_selection(self, name: str, result: dict) -> None:
         if self.dry_run:
             return
@@ -331,7 +331,7 @@ class Runner:
 
     def run_tune_lr(self, stage: dict) -> list[str]:
         """(b) Tuned learning rate: best seed-`tuning_seed` validation accuracy on the grid, one extra
-        x10 step if the winner is on the edge, then all final seeds at the chosen rate (D-012 b)."""
+        x10 step if the winner is on the edge, then all final seeds at the chosen rate (selection rule (b))."""
         proc, pending = stage["procedure"], []
         for arm in proc["arms"]:
             base = {**stage.get("base", {}), **arm, "stage": stage["stage"]}

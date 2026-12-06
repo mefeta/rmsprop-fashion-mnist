@@ -2,7 +2,7 @@
 
   python -m src.reproduction        tables, figures and key numbers from reproduction/runs/
 
-The runs were trained on Colab with the students' code in src/cifar/ (their own
+The runs were trained on Colab with our code in src/cifar/ (our own
 re-implementation of the paper's released setup: torchvision ResNet-18 with its 1000-way output,
 Adam with beta1 = 0, lr 1e-3 divided by sqrt(epoch) after the first epoch, BatchNorm kept in eval
 mode as in the released code, no augmentation, 20 epochs). This module only reads the records:
@@ -35,7 +35,7 @@ CHANCE = {"cifar10": 10.0, "cifar100": 1.0}
 BATCH_SIZES = (8, 16, 32)
 CUTOFF = 0.9          # registered rule: 90% of the best accuracy in the row
 
-# Shi et al. (2021), ResNet-18 on CIFAR-10, mean over 3 seeds (copied in docs/paper_analysis.md §9.3-9.4).
+# Shi et al. (2021), ResNet-18 on CIFAR-10, mean over 3 seeds (from the paper's Tables 2 and 3).
 # Table 2: after 100 epochs. Table 3: after 10 epochs (only batch sizes 16 and 32).
 PAPER_TABLE2 = {  # (train acc, test acc)
     8: {0.8: (10.00, 10.00), 0.9: (10.00, 10.00), 0.95: (44.53, 42.02), 0.99: (99.74, 70.23), "sgd": (100.00, 70.37)},

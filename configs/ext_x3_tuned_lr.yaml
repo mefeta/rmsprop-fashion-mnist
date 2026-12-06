@@ -1,7 +1,7 @@
 stage: X3_tuned_lr
 description: >
   Extension X3, priority 3 (RQ4): every optimizer gets the same learning-rate tuning budget
-  (DECISIONS.md D-012 b). Seed 42 is tried on {1e-4, 1e-3, 1e-2}; if the best value is at an edge,
+  (selection rule (b), docs/methodology.md §9). Seed 42 is tried on {1e-4, 1e-3, 1e-2}; if the best value is at an edge,
   one extra x10 step is tried; then all 3 seeds are run at the chosen rate.
 base:
   epochs: 10

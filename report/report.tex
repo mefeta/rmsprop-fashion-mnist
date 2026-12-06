@@ -326,7 +326,7 @@ PyTorch's default initialization runs after seeding, so a seed gives every optim
 
 \paragraph{Pre-registration.}
 The protocol (questions, design, measurements, indicator thresholds, selection and reporting rules) was committed to git before any main run.
-Its only change (before any X4 run; decision D-023) relabelled our per-update schedule ``a per-update reading of $\eta_1/\sqrt t$'', since the paper's mini-batch algorithms keep the step size constant within an epoch; the run plan did not change, and the accuracy thresholds were fixed after a small pilot whose runs are excluded.
+Its only change (before any X4 run) relabelled our per-update schedule ``a per-update reading of $\eta_1/\sqrt t$'', since the paper's mini-batch algorithms keep the step size constant within an epoch; the run plan did not change, and the accuracy thresholds were fixed after a small pilot whose runs are excluded.
 
 \paragraph{Stages and matched seeds.}
 \Cref{tab:stages} lists the core stages C--E and the extensions X1--X5.
@@ -476,7 +476,7 @@ Hypothesis \emph{H4} (``they may behave differently despite their similarity'') 
 
 At batch size 128, the per-epoch schedule of the paper's released code, lr$/\sqrt{\max(1,e)}$ in epoch $e$ (counted from~0), matches the constant rate in accuracy: RMSprop reaches \res{X4-rmsprop-b0.9-upstreamepochinvsqrt}\% and \res{X4-rmsprop-b0.99-upstreamepochinvsqrt}\% at $\beta_2=0.9$ and 0.99 (constant rate: \res{X4-rmsprop-b0.9-constant}\% and \res{X4-rmsprop-b0.99-constant}\%), and \adamz{} reaches \res{X4-adamb1zero-b0.99-upstreamepochinvsqrt}\% at $\beta_2=0.99$ (constant: \res{X4-adamb1zero-b0.99-constant}\%).
 Its final training loss is slightly higher (about 0.18 against 0.16) and its training smoother (max loss spike 1.03--1.04 against 1.08--1.13).
-The per-update reading of $\eta_1/\sqrt t$ reaches only \res{X4-rmsprop-b0.9-iterinvsqrt}\% and \res{X4-rmsprop-b0.99-iterinvsqrt}\% (final training loss about 0.43); as declared in advance (D-023), this is mainly an effect of the step-size scale, since its average lr is 18--32 times smaller.
+The per-update reading of $\eta_1/\sqrt t$ reaches only \res{X4-rmsprop-b0.9-iterinvsqrt}\% and \res{X4-rmsprop-b0.99-iterinvsqrt}\% (final training loss about 0.43); as declared in advance, this is mainly an effect of the step-size scale, since its average lr is 18--32 times smaller.
 None of them reproduces the theoretical setting.
 
 \subsection{Final model and test results}\label{sec:test}

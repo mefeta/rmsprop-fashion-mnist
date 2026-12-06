@@ -2,13 +2,11 @@
 
 This protocol was written and committed to git **before any main experiment was run**. The commit history shows the date.
 
-> **Scope.** This protocol covers the Fashion-MNIST study. The ResNet-18 / CIFAR reproduction was added later (2026-11-29, DECISIONS.md D-024 and D-025) and is not part of this pre-registration; its setup, prediction and threshold rule are in `reproduction/README.md` and `reproduction/notes/registered_prediction.md`.
+> **Scope.** This protocol covers the Fashion-MNIST study. The ResNet-18 / CIFAR reproduction was added later (2026-11-29) and is not part of this pre-registration; its setup, prediction and threshold rule are in `reproduction/README.md` and `reproduction/notes/registered_prediction.md`.
 
 - **What it fixes:** the research questions, the design, the measurements, the stability indicators and their thresholds, the selection rules and the reporting rules.
 - **Changes after that commit** are allowed only with a dated entry in the change log at the end of this file.
-- **Related files:**
-  - `DECISIONS.md`: every decision and its reason;
-  - `docs/paper_analysis.md`: the paper.
+- **Paper:** Shi, Li, Hong & Sun, *RMSprop Converges with Proper Hyper-Parameter*, ICLR 2021.
 
 ## 1. Goal
 We apply the experimental idea of Shi, Li, Hong & Sun (ICLR 2021), "RMSprop Converges with Proper Hyper-Parameter", to a dataset the paper did not use: Fashion-MNIST.
@@ -48,7 +46,7 @@ The hypotheses are treated as open questions, not as expected conclusions:
 - Bag
 - Ankle boot
 
-**Split** (DECISIONS.md D-006):
+**Split**:
 - The official 60,000-image training set is split into 50,000 training images (5,000 per class) and 10,000 validation images (1,000 per class).
 - The split is stratified, with numpy `default_rng(0)`.
 - Split id: `fmnist-50k10k-seed0-0ed7f23a`. The SHA-256 of the indices is stored in `splits/fashion_mnist_split_seed0.json` and checked every time data is loaded.
@@ -109,7 +107,7 @@ Learning-rate schedules (`src/optimizers.py`):
 | Epochs | 10 (40 in extension X5) |
 | Seeds | 42, 123 and 2026 |
 | Precision | float32 only; TF32 off; deterministic algorithms on |
-| Device | All main and extension runs use the same device: the local Apple M2 Pro GPU (MPS) with PyTorch 2.15.0 (DECISIONS.md D-021, D-022). |
+| Device | All main and extension runs use the same device: the local Apple M2 Pro GPU (MPS) with PyTorch 2.15.0. |
 | Concurrency | One training process at a time |
 
 **Matched comparisons:** within a batch size, the same seed means identical initial weights and an identical sequence of mini-batches for every optimizer and every β2.
@@ -179,7 +177,7 @@ Seeds: three for every configuration. In X3 the tuning runs use seed 42 only.
 
 A run that plateaus at poor accuracy does not count as successfully optimized. The thresholds 85/88/90% were fixed after the local 2-epoch pilot, which reached 0.877–0.901 validation accuracy. Pilot runs (`experiments/pilot/`) are excluded from all results.
 
-## 9. Selection rules and test-set protocol (fixed in advance; DECISIONS.md D-012, D-013)
+## 9. Selection rules and test-set protocol (fixed in advance; the code and run records call these rules D-012 and D-013)
 - **(a) "Best α" for Stage D:** among RMSprop runs at batch size 128, lr 1e-3, constant learning rate, the β2 with the highest mean best-epoch validation accuracy over the 3 seeds.
   - A β2 with any diverged seed is not eligible.
   - Applied automatically by the runner and logged in `experiments/selections.json`.
@@ -199,7 +197,7 @@ A run that plateaus at poor accuracy does not count as successfully optimized. T
      - their tuned-learning-rate versions, if X3 completed.
   3. Test results are never used to change any choice.
 
-## 10. Reporting rules (DECISIONS.md D-014)
+## 10. Reporting rules
 - **Statistics:** mean ± sample SD (ddof = 1) over seeds, with each seed shown. No p-values: with n = 3 they would be misleading.
 - **"Consistent" difference:** two configurations differ consistently only if the difference has the same sign in all three matched seeds (same initial weights and batch order).
 - **What gets reported:** missing, failed, diverged and incomplete runs are reported as such and never filled in.
@@ -220,7 +218,7 @@ Projected wall-clock time on MPS, using upper bounds of the run counts:
 | Core stages C + D + E | about 18 min |
 | All stages | about 49 min |
 
-That is well inside the planned 90-minute budget for the main experiments, so no subset is needed (D-008). CPU with 4 threads would take about 91 min (core) and 245 min (all).
+That is well inside the planned 90-minute budget for the main experiments, so no subset is needed. CPU with 4 threads would take about 91 min (core) and 245 min (all).
 
 ## 12. Known limitations, stated in advance
 - **Scope:** one dataset, one small architecture, 3 seeds, 10 epochs, and a five-value β2 grid.
@@ -233,5 +231,6 @@ That is well inside the planned 90-minute budget for the main experiments, so no
 - 2026-11-27: first version, committed before any main run. The 90% threshold was added after the pilot, before this commit.
 - 2026-11-27, before any X4 run (source: `docs/original_code_analysis.md` §10, N1–N4):
   - **Corrected:** the description of `iter_invsqrt` is not "the theorems' schedule" but a per-update reading of η1/√t. The run plan is unchanged.
-  - **Pre-declared:** because its average step size is 18–32× smaller than the other schedules, X4's per-update arm will be reported as mainly a step-size scale effect (DECISIONS.md D-023).
+  - **Pre-declared:** because its average step size is 18–32× smaller than the other schedules, X4's per-update arm will be reported as mainly a step-size scale effect.
   - **Clarified:** `adam_b1zero` corresponds to the paper's Algorithm 2.
+- 2026-12-05 (after all runs; no change to the protocol): planning files, study notes and the decision log were removed from the repository; references to them were dropped from this file. They remain in the git history at commit 578f5de.

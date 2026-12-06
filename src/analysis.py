@@ -1,7 +1,7 @@
 """Analysis of the raw run records.
 
   python -m src.analysis all        check records, coverage, tables, key numbers and figures (no test set)
-  python -m src.analysis select     final-model selection -> results/summaries/model_selection.json (D-012 c, d)
+  python -m src.analysis select     final-model selection -> results/summaries/model_selection.json (selection rules (c), (d), docs/methodology.md §9)
   python -m src.analysis coverage   expected vs finished runs for every stage
 
 Only experiments/runs/ is read. Pilot and smoke-test outputs are never used. Statistics follow
@@ -391,7 +391,7 @@ def make_tables(df: pd.DataFrame, keys: KeyNumbers) -> dict[str, pd.DataFrame]:
         write_table(t4, "table_rmsprop_vs_adam_b1zero", "Paired differences RMSprop − Adam(β1 = 0) at batch size 128, "
                     "lr 1e-3 (matched seeds: same initial weights and batch order).")
 
-    # T6: tuned learning rate (X3): same tuning budget for every optimizer (rule D-012 b)
+    # T6: tuned learning rate (X3): same tuning budget for every optimizer (selection rule (b))
     selections_path = EXPERIMENTS_DIR / "selections.json"
     tuned_rows = []
     if selections_path.exists():
@@ -489,7 +489,7 @@ def make_tables(df: pd.DataFrame, keys: KeyNumbers) -> dict[str, pd.DataFrame]:
     return tables
 
 
-# ----------------------------------------------------------------------------- selection (D-012 c, d)
+# ----------------------------------------------------------------------------- selection (rules (c), (d))
 def candidates_for_selection(df: pd.DataFrame) -> pd.DataFrame:
     ten = df[(df["epochs"] == 10) & df["train_subset"].isna()]
     agg = aggregate(ten, ["config_key"], ["best_val_acc"])
@@ -530,7 +530,7 @@ def select_final_model(df: pd.DataFrame) -> dict:
     demo = group[group["seed"] == 42]["run_id"].iloc[0]
     selection = {
         "rule": "highest mean best-epoch validation accuracy over 3 completed seeds among 10-epoch configurations; "
-                "tie -> lower SD (DECISIONS.md D-012 c); demo model = seed 42 best-validation checkpoint (D-012 d)",
+                "tie -> lower SD (selection rule (c)); demo model = seed 42 best-validation checkpoint (rule (d))",
         "created": utc_now(),
         "selected": {"config_key": best["config_key"], "best_val_acc_mean": best["best_val_acc_mean"],
                      "best_val_acc_sd": best["best_val_acc_sd"], "run_ids": sorted(group["run_id"]),
@@ -608,7 +608,7 @@ def main(argv=None) -> int:
         print(f"selected {selection['selected']['config_key']}: best val acc "
               f"{pct(selection['selected']['best_val_acc_mean'], selection['selected']['best_val_acc_sd'])}")
         print(f"demo run {selection['demo_run_id']}; wrote {SELECTION_PATH.relative_to(PROJECT_ROOT)}")
-        print("Commit this file BEFORE running src/evaluate.py (test isolation, D-013).")
+        print("Commit this file BEFORE running src/evaluate.py (test isolation, docs/methodology.md §9).")
     else:
         run_all(make_figures=args.command == "all")
     return 0

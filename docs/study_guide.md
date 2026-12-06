@@ -1087,7 +1087,7 @@ On CIFAR-10, our seeds agree on which side of the cutoff each setting is, but si
 #### D7. Your CIFAR-100 prediction failed. Is that a problem?
 No. A pre-stated prediction is useful because it can fail.
 With seed 0 alone it looked "partly" true, but a second seed moved two settings across the cutoff, and with seed means the thresholds are equal to CIFAR-10's.
-This fits the idea that the threshold depends on the number of mini-batches per epoch (the same 50,000 images for both datasets), not on the number of classes. With two seeds, a small effect is not excluded.
+This fits the idea that the threshold depends on the number of mini-batches per epoch (both datasets have 50,000 training images, so the count is equal), not on the number of classes. With two seeds, a small effect is not excluded.
 
 #### D8. Does the reproduction explain why Fashion-MNIST did not collapse?
 Partly. In the paper's setting, the collapse at batch size 8, β2 = 0.8 happens by epoch 6, so 10 epochs would have been enough to see one. Training length alone is therefore an unlikely reason.

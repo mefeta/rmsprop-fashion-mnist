@@ -2,7 +2,7 @@ stage: D_optimizers
 description: >
   Stage D (RQ4, RQ5): optimizers compared at batch size 128 with the same fixed learning rate 1e-3.
   The RMSprop runs are reused from Stage C. "best_alpha" is chosen automatically from Stage C
-  (DECISIONS.md D-012 a). This is a fixed-learning-rate comparison; the tuned comparison is extension X3.
+  (selection rule (a), docs/methodology.md §9). This is a fixed-learning-rate comparison; the tuned comparison is extension X3.
 base:
   epochs: 10
   schedule: constant

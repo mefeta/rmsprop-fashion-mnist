@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # cuBLAS reads this once, before the first CUDA call; it is needed for deterministic
-# matrix products on GPUs (DECISIONS.md D-011). Harmless on CPU and MPS.
+# matrix products on GPUs. Harmless on CPU and MPS.
 os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
 import numpy as np  # noqa: E402

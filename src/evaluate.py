@@ -1,4 +1,4 @@
-"""Final evaluation on the official TEST set (DECISIONS.md D-013, methodology §9).
+"""Final evaluation on the official TEST set (docs/methodology.md §9).
 
   python -m src.evaluate                 # requires results/summaries/model_selection.json to be committed
   python -m src.evaluate --allow-uncommitted   # code testing only; never for the reported numbers

@@ -24,7 +24,7 @@ from src.experiment_runner import finalize
 from src.train import run_training
 from src.utils import EXPERIMENTS_DIR, RESULTS_DIR, environment_info, resolve_device, utc_now, write_json
 
-# Upper bounds of the planned run counts (PROJECT_PLAN.md): (stage, batch size, runs, epochs).
+# Upper bounds of the planned run counts: (stage, batch size, runs, epochs).
 PLAN = [
     ("C main", 32, 15, 10), ("C main", 128, 15, 10),
     ("D optimizers", 128, 12, 10), ("E lr sweep", 128, 12, 10),

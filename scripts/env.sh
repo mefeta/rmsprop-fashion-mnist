@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sourced by the other scripts. Defines the project root and the virtual-env
-# Python, and keeps tool caches inside the project (DECISIONS.md D-019).
+# Python, and keeps tool caches inside the project.
 # BASH_SOURCE works in bash; zsh sets $0 to the sourced file instead.
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
 export PROJECT_ROOT

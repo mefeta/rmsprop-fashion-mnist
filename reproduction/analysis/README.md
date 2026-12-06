@@ -23,4 +23,4 @@ python src/cifar/toy/demo.py --no-show --out reproduction/analysis/figures/demo_
 | `tables/summary_cifar10.csv`, `summary_cifar100.csv` | Per-setting means, sample SDs (0 for a single seed) and per-seed values |
 | `figures/` | Phase transition, threshold vs batch size, heatmaps, the Reddi phase map (paper Fig. 1) and the live-demo trajectories |
 
-Spreads are sample standard deviations (ddof = 1), the same convention as `src/reproduction.py` (changed on 2026-11-30; earlier versions of these files used the population SD). Means, thresholds and the verdict do not depend on it.
+Spreads are sample standard deviations (ddof = 1), the same convention as `src/reproduction.py`.

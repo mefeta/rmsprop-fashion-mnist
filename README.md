@@ -1,6 +1,6 @@
 # Investigating RMSprop Hyperparameter Convergence on Fashion-MNIST
 
-This is an undergraduate machine-learning final project by Mustafa Efe Arslan and Taha Yagız Yılmaz for the course Machine Learning CS436/536 at Binghamton University (instructor: Adnan Siraj Rakin).
+This is an undergraduate machine-learning final project by Mustafa Efe Arslan and Taha Yağız Yılmaz for the course Machine Learning CS436/536 at Binghamton University (instructor: Adnan Siraj Rakin).
 
 The project has two parts, based on Shi, Li, Hong & Sun, *RMSprop Converges with Proper Hyper-Parameter* (ICLR 2021):
 1. **Reproduction:** we re-run the paper's own experiment (ResNet-18 on CIFAR-10, its Tables 2 and 3) in the setting of the authors' released code.
@@ -13,6 +13,23 @@ For the Fashion-MNIST study we train a small CNN and ask four questions:
 - How does RMSprop compare with **Adam**, **SGD**, and the "paper-code style" **Adam with β1 = 0** used in the authors' code?
 
 Every number in the report comes from raw run records: `reproduction/runs/` (ResNet-18 / CIFAR) and `experiments/runs/` (Fashion-MNIST). The Fashion-MNIST protocol was pre-registered in `docs/methodology.md` before any main run.
+
+## Team and contributions
+| Member | GitHub | Contribution |
+|---|---|---|
+| Taha Yağız Yılmaz | [tahayilmaz22](https://github.com/tahayilmaz22) | Wrote the ResNet-18 / CIFAR-10 and CIFAR-100 reproduction code: training (`src/cifar/train.py`), sweep runner (`src/cifar/sweep.py`), shared settings (`src/cifar/common.py`) and the Colab notebook (`notebooks/cifar_colab_sweep.ipynb`), matching the released code's setting. Wrote the Reddi counter-example phase map and demo (`src/cifar/toy/`), the registered scoring scripts (`src/cifar/analysis/`), the CIFAR-100 prediction and its dated correction, the presentation, and the 4-page IEEE report. |
+| Mustafa Efe Arslan | [mefeta](https://github.com/mefeta) | Set up the repository, tooling and tests. Designed and ran the Fashion-MNIST study (data split, CNN, optimizers, manual RMSprop, training loop, runner, pre-registered methodology, 111 runs, analysis, figures and the one-time test evaluation). Ran the CIFAR experiments on Google Colab. Wrote the extended report, the Streamlit demo and the verification report. |
+
+**Note on the commit history.** Taha's CIFAR training code (`train.py`, `sweep.py`, `common.py`) first entered the repository in Efe's commit `16af4cc` (under `reproduction/code/`), because Efe ran it on Colab. Taha's own commit `0a363c8` adds the same code with the notebook and analysis scripts; Efe merged it in `e835812` ("Merge Taha's CIFAR reproduction code") and made it the reproduction code location in `efd3173`.
+
+## Original code and important changes
+- **Original code:** https://github.com/soundsinteresting/RMSprop (commit `d4eef8f`), forked as the base of this project at https://github.com/tahayilmaz22/RMSprop. It has no license, so it is not copied here; our code is a re-implementation of its setting.
+- **Released-code setting, not the paper's text.** The reproduction follows what the released code does: Adam with β1 = 0 (RMSprop with bias correction), BatchNorm kept in evaluation mode, the 1000-way torchvision ResNet-18 head, lr 10⁻³/√epoch updated once per epoch, no augmentation.
+- **SGD without momentum.** Our first SGD runs used momentum 0.9; the released code uses none, so SGD was re-run with momentum 0. Both sets are kept, and only momentum 0 is compared with the paper.
+- **20 epochs instead of 100** (Colab time), so thresholds are compared with the paper's Table 2 only approximately.
+- **CIFAR-100 prediction:** scored as not supported; a dated correction (`reproduction/notes/registered_prediction_correction.md`) explains why its stated mechanism was a heuristic. The original prediction file is unchanged.
+- **Statistics:** tables report the sample SD (n − 1) over seeds.
+- **Reports:** the submitted 4-page IEEE report is `report/ieee/report.pdf`; the extended 10-page report with every analysis is `report/report.pdf`.
 
 ## Part 1: Reproduction (ResNet-18, CIFAR-10)
 53 runs on Google Colab GPUs, 20 epochs (the paper: 100), with the released code's setting: Adam with β1 = 0, lr 1e-3/√epoch, BatchNorm in evaluation mode. Details and provenance: `reproduction/README.md`; analysis: `docs/results_analysis.md` §13.
@@ -105,12 +122,10 @@ Notes:
 | `experiments/selections.json` | Automatic, pre-declared selections (best α, tuned learning rates) |
 | `results/` | Generated tables (CSV, Markdown, LaTeX, `macros.tex`), figures (PNG, PDF, sidecar CSV), summaries |
 | `models/` | The final selected model, used by the demo |
-| `docs/` | Paper and code analysis, methodology, results analysis, study guide, verification report, Colab guide |
-| `report/` | LaTeX report |
+| `docs/` | Pre-registered methodology, results analysis, verification report, Colab guide |
+| `report/` | LaTeX reports: `ieee/` is the submitted 4-page IEEE version, `report.tex` the extended version |
 | `demo/app.py` | Streamlit dashboard |
 | `notebooks/` | Results walkthrough (also the demo fallback) and the optional Colab notebook |
-
-Project management files: `PROJECT_PLAN.md`, `PROGRESS.md`, `DECISIONS.md`.
 
 ## Demo
 - **Dashboard:** `.venv/bin/streamlit run demo/app.py`, then open http://localhost:8501. It has seven sections: overview, RMSprop and β2, experiment explorer, results comparison, prediction demo, conclusions, and the ResNet-18 / CIFAR reproduction.
@@ -121,7 +136,7 @@ Project management files: `PROJECT_PLAN.md`, `PROGRESS.md`, `DECISIONS.md`.
 ## Data, code and licenses
 - **Fashion-MNIST** (Xiao, Rasul & Vollgraf, 2017) is downloaded with `torchvision`. It is MIT-licensed and is not redistributed in this repository.
 - **CIFAR-10 and CIFAR-100** (Krizhevsky, 2009) are downloaded with `torchvision` during training and are not redistributed.
-- **The original code** (https://github.com/soundsinteresting/RMSprop) has **no license**. It was only read and cited, at commit `d4eef8f`. Every line of code here was written independently from the paper's equations and the PyTorch documentation.
+- **The original code** (https://github.com/soundsinteresting/RMSprop) has **no license**. It is forked at https://github.com/tahayilmaz22/RMSprop (commit `d4eef8f`) and only read and cited here. Every line of code in this repository was written independently from the paper's equations and the PyTorch documentation.
 - **The paper's PDFs** are kept locally in `references/` (git-ignored).
 
 ## Citation

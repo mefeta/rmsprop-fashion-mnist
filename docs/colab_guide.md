@@ -1,8 +1,8 @@
-# Optional: reproduce the experiments on Google Colab
+# Optional: rerun the Fashion-MNIST experiments on Google Colab
 
-The results in the report were produced **locally** on the Mac's Apple GPU (MPS). The students chose this after the benchmark showed that every stage takes under an hour there (DECISIONS.md D-021, D-022).
+This guide covers only the Fashion-MNIST study. Its results were produced **locally** on the GPU of an Apple M2 Pro Mac (MPS); we chose this after the benchmark showed that every stage takes under an hour there. The ResNet-18 / CIFAR reproduction, by contrast, was trained on Google Colab with its own notebook, `notebooks/cifar_colab_sweep.ipynb` (see `reproduction/README.md`).
 
-Use Colab only if you want to rerun the experiments on different hardware. Colab results agree with the local results within a small numerical tolerance, not bit for bit. So keep them separate: never put Colab runs and local runs into the same comparison.
+Use this guide only if you want to rerun the Fashion-MNIST experiments on different hardware. Colab results agree with the local results within a small numerical tolerance, not bit for bit. So keep them separate: never put Colab runs and local runs into the same comparison.
 
 ## Steps
 1. **Build the code bundle on the Mac** (in the project folder):

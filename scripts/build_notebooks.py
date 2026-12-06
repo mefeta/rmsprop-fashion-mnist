@@ -6,7 +6,7 @@
   the notebook fallback for the demo. Open it in VS Code with the .venv kernel, or execute it headlessly
   (see docs/verification_report.md).
 - notebooks/colab_train.ipynb: an OPTIONAL reproduction of the experiments on Google Colab
-  (docs/colab_guide.md). The reported results were produced locally on Apple MPS (DECISIONS.md D-022).
+  (docs/colab_guide.md). The reported results were produced locally on Apple MPS.
 """
 from pathlib import Path
 
@@ -109,7 +109,7 @@ colab.cells = [
     md("""
 # OPTIONAL: reproduce the experiments on Google Colab
 
-The reported results were produced locally on an Apple M2 Pro GPU (DECISIONS.md D-022). This notebook
+The reported results were produced locally on an Apple M2 Pro GPU. This notebook
 reproduces them on other hardware, and its results will agree only within a numerical tolerance, not
 bitwise. **Never mix its runs with the local runs in one comparison.** Step-by-step instructions are in
 `docs/colab_guide.md`.
