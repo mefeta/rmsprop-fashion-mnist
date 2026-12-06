@@ -187,7 +187,7 @@ Results at batch size 128 `[table_schedules]` (`fig19`):
 2. **β2 = 0.999,** which is not in the paper's grid, is slightly worse than 0.99 for torch RMSprop at a constant learning rate.
 3. **Batch size 128,** which is not in the paper, shows no β2 effect in 0.8–0.99.
 
-**Possible reasons for the differences.** These are not tested here; see also the discussion in the extended report (`report/report.pdf`):
+**Possible reasons for the differences.** These are not tested here:
 - an easier dataset;
 - a small CNN without BatchNorm, against ResNet-18 with BatchNorm frozen in eval mode and a 1000-way output;
 - 10 against 100 epochs;

@@ -17,8 +17,8 @@ Every number in the report comes from raw run records: `reproduction/runs/` (Res
 ## Team and contributions
 | Member | GitHub | Contribution |
 |---|---|---|
-| Taha Yağız Yılmaz | [tahayilmaz22](https://github.com/tahayilmaz22) | Wrote the ResNet-18 / CIFAR-10 and CIFAR-100 reproduction code: training (`src/cifar/train.py`), sweep runner (`src/cifar/sweep.py`), shared settings (`src/cifar/common.py`) and the Colab notebook (`notebooks/cifar_colab_sweep.ipynb`), matching the released code's setting. Wrote the Reddi counter-example phase map and demo (`src/cifar/toy/`), the registered scoring scripts (`src/cifar/analysis/`), the CIFAR-100 prediction and its dated correction, the presentation, and the 4-page IEEE report. |
-| Mustafa Efe Arslan | [mefeta](https://github.com/mefeta) | Set up the repository, tooling and tests. Designed and ran the Fashion-MNIST study (data split, CNN, optimizers, manual RMSprop, training loop, runner, pre-registered methodology, 111 runs, analysis, figures and the one-time test evaluation). Ran the CIFAR experiments on Google Colab. Wrote the extended report, the Streamlit demo and the verification report. |
+| Taha Yağız Yılmaz | [tahayilmaz22](https://github.com/tahayilmaz22) | Wrote the ResNet-18 / CIFAR-10 and CIFAR-100 reproduction code: training (`src/cifar/train.py`), sweep runner (`src/cifar/sweep.py`), shared settings (`src/cifar/common.py`) and the Colab notebook (`notebooks/cifar_colab_sweep.ipynb`), matching the released code's setting. Wrote the Reddi counter-example phase map and demo (`src/cifar/toy/`), the registered scoring scripts (`src/cifar/analysis/`), the CIFAR-100 prediction and its dated correction, the presentation, and the final 4-page IEEE report. |
+| Mustafa Efe Arslan | [mefeta](https://github.com/mefeta) | Set up the repository, tooling and tests. Designed and ran the Fashion-MNIST study (data split, CNN, optimizers, manual RMSprop, training loop, runner, pre-registered methodology, 111 runs, analysis, figures and the one-time test evaluation). Ran the CIFAR experiments on Google Colab. Wrote the first draft of the report, the Streamlit demo and the verification report. |
 
 **Note on the commit history.** Taha's CIFAR training code (`train.py`, `sweep.py`, `common.py`) first entered the repository in Efe's commit `16af4cc` (under `reproduction/code/`), because Efe ran it on Colab. Taha's own commit `0a363c8` adds the same code with the notebook and analysis scripts; Efe merged it in `e835812` ("Merge Taha's CIFAR reproduction code") and made it the reproduction code location in `efd3173`.
 
@@ -29,7 +29,7 @@ Every number in the report comes from raw run records: `reproduction/runs/` (Res
 - **20 epochs instead of 100** (Colab time), so thresholds are compared with the paper's Table 2 only approximately.
 - **CIFAR-100 prediction:** scored as not supported; a dated correction (`reproduction/notes/registered_prediction_correction.md`) explains why its stated mechanism was a heuristic. The original prediction file is unchanged.
 - **Statistics:** tables report the sample SD (n − 1) over seeds.
-- **Reports:** the submitted 4-page IEEE report is `report/ieee/report.pdf`; the extended 10-page report with every analysis is `report/report.pdf`.
+- **Report:** `report.pdf` (IEEE format, 4 pages).
 
 ## Part 1: Reproduction (ResNet-18, CIFAR-10)
 53 runs on Google Colab GPUs, 20 epochs (the paper: 100), with the released code's setting: Adam with β1 = 0, lr 1e-3/√epoch, BatchNorm in evaluation mode. Details and provenance: `reproduction/README.md`; analysis: `docs/results_analysis.md` §13.
@@ -102,7 +102,6 @@ bash scripts/setup.sh                      # create .venv and install the pinned
 | Final-model selection (validation only) | `.venv/bin/python -m src.analysis select`, then commit `results/summaries/model_selection.json` | seconds |
 | Test-set evaluation (after the selection commit) | `.venv/bin/python -m src.evaluate` | seconds |
 | Reproduction tables and figures (ResNet-18 / CIFAR) | `.venv/bin/python -m src.reproduction` (also run by `generate_results.sh`) | seconds |
-| Report (PDF) | `bash scripts/build_docs.sh` | about 1 min |
 
 Notes:
 - **Resuming.** The runner skips finished runs and resumes unfinished ones, so any experiment command can be repeated safely.
@@ -123,7 +122,7 @@ Notes:
 | `results/` | Generated tables (CSV, Markdown, LaTeX, `macros.tex`), figures (PNG, PDF, sidecar CSV), summaries |
 | `models/` | The final selected model, used by the demo |
 | `docs/` | Pre-registered methodology, results analysis, verification report, Colab guide |
-| `report/` | LaTeX reports: `ieee/` is the submitted 4-page IEEE version, `report.tex` the extended version |
+| `report.pdf` | The report (IEEE format, 4 pages) |
 | `demo/app.py` | Streamlit dashboard |
 | `notebooks/` | Results walkthrough (also the demo fallback) and the optional Colab notebook |
 
