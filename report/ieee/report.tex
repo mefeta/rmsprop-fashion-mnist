@@ -52,11 +52,13 @@ Reddi et al.~\cite{reddi2018convergence} built simple convex problems on which R
 Shi et al.~\cite{shi2021rmsprop} resolved the contradiction by reversing the order of the quantifiers: the counter-example picks the problem after $\beta_2$, whereas a practitioner fixes the problem and then chooses $\beta_2$.
 For a fixed problem, they proved that a sufficiently large $\beta_2$ makes RMSprop converge, and their experiments suggest a sharp threshold that grows as the batch size decreases.
 
-This project asks three questions.
-(i)~Do Shi et al.'s CIFAR-10 results reproduce in the setting of their released code?
-(ii)~Does CIFAR-100, a harder dataset with the same number and size of images, and hence the same number of mini-batches per epoch, need a larger $\beta_2$, as we predicted before running it?
-(iii)~Does the interaction between $\beta_2$ and batch size carry over to a different dataset and model, and how does our optimizer configuration compare with the original one on the same machine and test set?
-The original code is at \url{https://github.com/soundsinteresting/RMSprop}, forked as the base of this project at \url{https://github.com/tahayilmaz22/RMSprop}; our code, run records and an extended report are at \url{https://github.com/mefeta/rmsprop-fashion-mnist}.
+This project has three objectives:
+(i)~to reproduce Shi et al.'s CIFAR-10 results in the setting of their released code;
+(ii)~to test our prediction, stated before the runs, that CIFAR-100, a harder dataset with the same number and size of images and hence the same number of mini-batches per epoch, needs a larger $\beta_2$;
+(iii)~to examine whether the interaction between $\beta_2$ and batch size carries over to a different dataset and model, and to compare our optimizer configuration with the original one on the same machine and test set.
+The original code is at \url{https://github.com/soundsinteresting/RMSprop}, forked as the base of this project at \url{https://github.com/tahayilmaz22/RMSprop}.
+Its repository has no license, which by default reserves all rights to its authors, so we did not copy any of its code: we used it only as a reference and re-implemented its training setting from the paper and the PyTorch documentation.
+Our code, run records and an extended report are at \url{https://github.com/mefeta/rmsprop-fashion-mnist}.
 
 \section{Background}
 Training minimizes a finite sum $f(x)=\sum_{j=1}^{n} f_j(x)$, where $f_j$ is the loss on mini-batch~$j$ and $n$ is the number of mini-batches in one epoch, so a smaller batch size means a larger~$n$.
